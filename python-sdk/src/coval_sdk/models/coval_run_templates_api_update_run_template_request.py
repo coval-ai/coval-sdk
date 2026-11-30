@@ -36,7 +36,7 @@ class CovalRunTemplatesAPIUpdateRunTemplateRequest(BaseModel):
     test_set_ids: Optional[Annotated[List[Annotated[str, Field(strict=True)]], Field(min_length=1)]] = Field(default=None, description="Test sets containing test cases. Omit to leave unchanged.")
     metric_ids: Optional[List[StrictStr]] = Field(default=None, description="Metrics to evaluate (null = no change, [] = use agent defaults)")
     mutation_ids: Optional[List[StrictStr]] = Field(default=None, description="Mutations for A/B testing (null = no change, [] = clear)")
-    iteration_count: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = Field(default=None, description="Number of times to run each test case")
+    iteration_count: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = Field(default=None, description="Number of times to run each test case")
     concurrency: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = Field(default=None, description="Number of simulations to run concurrently")
     sub_sample_size: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Number of test cases to randomly sample")
     sub_sample_seed: Optional[StrictInt] = Field(default=None, description="Random seed for reproducible sub-sampling")

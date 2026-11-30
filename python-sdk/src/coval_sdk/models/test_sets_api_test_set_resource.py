@@ -30,6 +30,7 @@ class TestSetsAPITestSetResource(BaseModel):
     """
     Test set resource representation. 
     """ # noqa: E501
+    prompt: Optional[StrictStr] = Field(default=None, description="Instructions prepended to the test case prompt in the simulator system prompt. Null means no shared instructions are set.")
     created_at: Optional[datetime] = Field(description="Authoring timestamp; null when unknown.")
     created_by: Optional[StrictStr] = Field(description="Canonical author user ID; null when unknown.")
     updated_at: Optional[datetime] = Field(description="Authoring timestamp; null when unknown.")
@@ -47,7 +48,7 @@ class TestSetsAPITestSetResource(BaseModel):
     create_time: datetime = Field(description="Timestamp when test set was created")
     update_time: Optional[datetime] = Field(default=None, description="Timestamp when test set was last updated")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["created_at", "created_by", "updated_at", "updated_by", "name", "id", "slug", "display_name", "description", "test_set_type", "test_set_metadata", "parameters", "test_case_count", "tags", "create_time", "update_time"]
+    __properties: ClassVar[List[str]] = ["prompt", "created_at", "created_by", "updated_at", "updated_by", "name", "id", "slug", "display_name", "description", "test_set_type", "test_set_metadata", "parameters", "test_case_count", "tags", "create_time", "update_time"]
 
     @field_validator('slug')
     def slug_validate_regular_expression(cls, value):
@@ -113,6 +114,11 @@ class TestSetsAPITestSetResource(BaseModel):
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
 
+        # set to None if prompt (nullable) is None
+        # and model_fields_set contains the field
+        if self.prompt is None and "prompt" in self.model_fields_set:
+            _dict['prompt'] = None
+
         # set to None if created_at (nullable) is None
         # and model_fields_set contains the field
         if self.created_at is None and "created_at" in self.model_fields_set:
@@ -165,6 +171,7 @@ class TestSetsAPITestSetResource(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "prompt": obj.get("prompt"),
             "created_at": obj.get("created_at"),
             "created_by": obj.get("created_by"),
             "updated_at": obj.get("updated_at"),

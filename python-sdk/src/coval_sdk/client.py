@@ -19,6 +19,7 @@ from coval_sdk.api import (
   AlertEventsApi,
   AlertsApi,
   AudioApi,
+  ClusteringApi,
   ConversationCommentsApi,
   ConversationsApi,
   DashboardsApi,
@@ -73,6 +74,7 @@ API_PROPERTY_NAMES = (
   "alert_events",
   "alerts",
   "audio",
+  "clustering",
   "conversation_comments",
   "conversations",
   "dashboards",
@@ -292,6 +294,7 @@ class CovalClient:
     self.alert_events = AlertEventsApi(self.api_client)
     self.alerts = AlertsApi(self.api_client)
     self.audio = AudioApi(self.api_client)
+    self.clustering = ClusteringApi(self.api_client)
     self.conversation_comments = ConversationCommentsApi(self.api_client)
     self.conversations = ConversationsApi(self.api_client)
     self.dashboards = DashboardsApi(self.api_client)

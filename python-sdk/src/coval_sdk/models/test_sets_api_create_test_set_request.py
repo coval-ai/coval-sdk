@@ -30,6 +30,7 @@ class TestSetsAPICreateTestSetRequest(BaseModel):
     """
     Request body for creating a test set
     """ # noqa: E501
+    prompt: Optional[StrictStr] = Field(default=None, description="Instructions prepended to the test case prompt in the simulator system prompt. Omit or pass null or an empty string to leave the prompt unset.")
     test_cases: Optional[Annotated[List[TestSetsAPIInitialTestCaseInput], Field(max_length=50)]] = Field(default=None, description="Initial cases saved atomically with the set. Omitted or [] creates an empty set; null is invalid.")
     display_name: Annotated[str, Field(min_length=1, strict=True, max_length=100)] = Field(description="Human-readable test set name")
     slug: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=100)]] = Field(default=None, description="URL-friendly identifier containing only lowercase letters, numbers, dashes, and underscores (auto-generated from display_name if not provided)")
@@ -39,7 +40,7 @@ class TestSetsAPICreateTestSetRequest(BaseModel):
     parameters: Optional[Dict[str, Any]] = Field(default=None, description="Test case parameterization")
     tags: Optional[List[StrictStr]] = Field(default=None, description="Tags to associate with this test set. Null or omitted creates the test set with no tags. Pass [] for an empty tag list.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["test_cases", "display_name", "slug", "description", "test_set_type", "test_set_metadata", "parameters", "tags"]
+    __properties: ClassVar[List[str]] = ["prompt", "test_cases", "display_name", "slug", "description", "test_set_type", "test_set_metadata", "parameters", "tags"]
 
     @field_validator('slug')
     def slug_validate_regular_expression(cls, value):
@@ -107,6 +108,11 @@ class TestSetsAPICreateTestSetRequest(BaseModel):
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
 
+        # set to None if prompt (nullable) is None
+        # and model_fields_set contains the field
+        if self.prompt is None and "prompt" in self.model_fields_set:
+            _dict['prompt'] = None
+
         # set to None if description (nullable) is None
         # and model_fields_set contains the field
         if self.description is None and "description" in self.model_fields_set:
@@ -129,6 +135,7 @@ class TestSetsAPICreateTestSetRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "prompt": obj.get("prompt"),
             "test_cases": [TestSetsAPIInitialTestCaseInput.from_dict(_item) for _item in obj["test_cases"]] if obj.get("test_cases") is not None else None,
             "display_name": obj.get("display_name"),
             "slug": obj.get("slug"),

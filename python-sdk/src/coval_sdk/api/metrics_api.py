@@ -20,6 +20,9 @@ from datetime import datetime
 from pydantic import Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, Dict, List, Optional
 from typing_extensions import Annotated
+from coval_sdk.models.copy_metric_catalog_entry201_response import CopyMetricCatalogEntry201Response
+from coval_sdk.models.coval_metric_catalog_api_copy_catalog_request import CovalMetricCatalogAPICopyCatalogRequest
+from coval_sdk.models.coval_metric_catalog_api_list_catalog_response import CovalMetricCatalogAPIListCatalogResponse
 from coval_sdk.models.coval_metrics_api_baseline import CovalMetricsAPIBaseline
 from coval_sdk.models.coval_metrics_api_baseline_history_response import CovalMetricsAPIBaselineHistoryResponse
 from coval_sdk.models.coval_metrics_api_baseline_status import CovalMetricsAPIBaselineStatus
@@ -53,6 +56,7 @@ from coval_sdk.models.coval_metrics_api_test_sql_metric_response import CovalMet
 from coval_sdk.models.coval_metrics_api_update_metric_baseline_request import CovalMetricsAPIUpdateMetricBaselineRequest
 from coval_sdk.models.coval_metrics_api_update_metric_flow_request import CovalMetricsAPIUpdateMetricFlowRequest
 from coval_sdk.models.coval_metrics_api_update_metric_request import CovalMetricsAPIUpdateMetricRequest
+from coval_sdk.models.get_metric_catalog_entry200_response import GetMetricCatalogEntry200Response
 
 from coval_sdk.api_client import ApiClient, RequestSerialized
 from coval_sdk.api_response import ApiResponse
@@ -346,6 +350,310 @@ class MetricsApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/metrics/outputs:batchGet',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def copy_metric_catalog_entry(
+        self,
+        entry_id: Annotated[str, Field(min_length=1, strict=True)],
+        coval_metric_catalog_api_copy_catalog_request: CovalMetricCatalogAPICopyCatalogRequest,
+        x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> CopyMetricCatalogEntry201Response:
+        """Copy a reviewed Catalog entry into the workspace
+
+        Requires metrics:write. Rechecks active status, preset and expected revision before creating a workspace metric with authenticated attribution and ordinary metric validation, including organization-specific model access, model compatibility and thinking support for the selected preset. A model requiring unavailable Enterprise access returns 403; an invalid runtime configuration returns 400. The selected Custom Trace and Catalog-backed configurations must satisfy their public type-specific validation. Agent Judge dependencies must be executable and visible in the target workspace and enable get_dependency_metric_outputs; registered built-in dependency aliases follow normal metric persistence. Unsupported public types or unavailable dependencies return 400 before saving. A changed entry returns 409; inspect the latest entry and confirm a fresh proposal. Does not attach the metric to an agent or change defaults.
+
+        :param entry_id: (required)
+        :type entry_id: str
+        :param coval_metric_catalog_api_copy_catalog_request: (required)
+        :type coval_metric_catalog_api_copy_catalog_request: CovalMetricCatalogAPICopyCatalogRequest
+        :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
+        :type x_coval_workspace_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._copy_metric_catalog_entry_serialize(
+            entry_id=entry_id,
+            coval_metric_catalog_api_copy_catalog_request=coval_metric_catalog_api_copy_catalog_request,
+            x_coval_workspace_id=x_coval_workspace_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "CopyMetricCatalogEntry201Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def copy_metric_catalog_entry_with_http_info(
+        self,
+        entry_id: Annotated[str, Field(min_length=1, strict=True)],
+        coval_metric_catalog_api_copy_catalog_request: CovalMetricCatalogAPICopyCatalogRequest,
+        x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[CopyMetricCatalogEntry201Response]:
+        """Copy a reviewed Catalog entry into the workspace
+
+        Requires metrics:write. Rechecks active status, preset and expected revision before creating a workspace metric with authenticated attribution and ordinary metric validation, including organization-specific model access, model compatibility and thinking support for the selected preset. A model requiring unavailable Enterprise access returns 403; an invalid runtime configuration returns 400. The selected Custom Trace and Catalog-backed configurations must satisfy their public type-specific validation. Agent Judge dependencies must be executable and visible in the target workspace and enable get_dependency_metric_outputs; registered built-in dependency aliases follow normal metric persistence. Unsupported public types or unavailable dependencies return 400 before saving. A changed entry returns 409; inspect the latest entry and confirm a fresh proposal. Does not attach the metric to an agent or change defaults.
+
+        :param entry_id: (required)
+        :type entry_id: str
+        :param coval_metric_catalog_api_copy_catalog_request: (required)
+        :type coval_metric_catalog_api_copy_catalog_request: CovalMetricCatalogAPICopyCatalogRequest
+        :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
+        :type x_coval_workspace_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._copy_metric_catalog_entry_serialize(
+            entry_id=entry_id,
+            coval_metric_catalog_api_copy_catalog_request=coval_metric_catalog_api_copy_catalog_request,
+            x_coval_workspace_id=x_coval_workspace_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "CopyMetricCatalogEntry201Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def copy_metric_catalog_entry_without_preload_content(
+        self,
+        entry_id: Annotated[str, Field(min_length=1, strict=True)],
+        coval_metric_catalog_api_copy_catalog_request: CovalMetricCatalogAPICopyCatalogRequest,
+        x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Copy a reviewed Catalog entry into the workspace
+
+        Requires metrics:write. Rechecks active status, preset and expected revision before creating a workspace metric with authenticated attribution and ordinary metric validation, including organization-specific model access, model compatibility and thinking support for the selected preset. A model requiring unavailable Enterprise access returns 403; an invalid runtime configuration returns 400. The selected Custom Trace and Catalog-backed configurations must satisfy their public type-specific validation. Agent Judge dependencies must be executable and visible in the target workspace and enable get_dependency_metric_outputs; registered built-in dependency aliases follow normal metric persistence. Unsupported public types or unavailable dependencies return 400 before saving. A changed entry returns 409; inspect the latest entry and confirm a fresh proposal. Does not attach the metric to an agent or change defaults.
+
+        :param entry_id: (required)
+        :type entry_id: str
+        :param coval_metric_catalog_api_copy_catalog_request: (required)
+        :type coval_metric_catalog_api_copy_catalog_request: CovalMetricCatalogAPICopyCatalogRequest
+        :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
+        :type x_coval_workspace_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._copy_metric_catalog_entry_serialize(
+            entry_id=entry_id,
+            coval_metric_catalog_api_copy_catalog_request=coval_metric_catalog_api_copy_catalog_request,
+            x_coval_workspace_id=x_coval_workspace_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "CopyMetricCatalogEntry201Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _copy_metric_catalog_entry_serialize(
+        self,
+        entry_id,
+        coval_metric_catalog_api_copy_catalog_request,
+        x_coval_workspace_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if entry_id is not None:
+            _path_params['entry_id'] = entry_id
+        # process the query parameters
+        # process the header parameters
+        if x_coval_workspace_id is not None:
+            _header_params['X-Coval-Workspace-Id'] = x_coval_workspace_id
+        # process the form parameters
+        # process the body parameter
+        if coval_metric_catalog_api_copy_catalog_request is not None:
+            _body_params = coval_metric_catalog_api_copy_catalog_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'Coval_Metric_Catalog_API_ApiKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/metrics/catalog/{entry_id}/copy',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -3002,7 +3310,7 @@ class MetricsApi:
     ) -> CovalMetricsAPIGetMetricResponse:
         """Get metric
 
-        Retrieve a specific metric by ID.
+        Retrieve an accessible metric by ID. This can include automatically attached metrics referenced in evaluation results that do not appear in `GET /metrics`. 
 
         :param metric_id: 22-character metric ID (required)
         :type metric_id: str
@@ -3081,7 +3389,7 @@ class MetricsApi:
     ) -> ApiResponse[CovalMetricsAPIGetMetricResponse]:
         """Get metric
 
-        Retrieve a specific metric by ID.
+        Retrieve an accessible metric by ID. This can include automatically attached metrics referenced in evaluation results that do not appear in `GET /metrics`. 
 
         :param metric_id: 22-character metric ID (required)
         :type metric_id: str
@@ -3160,7 +3468,7 @@ class MetricsApi:
     ) -> RESTResponseType:
         """Get metric
 
-        Retrieve a specific metric by ID.
+        Retrieve an accessible metric by ID. This can include automatically attached metrics referenced in evaluation results that do not appear in `GET /metrics`. 
 
         :param metric_id: 22-character metric ID (required)
         :type metric_id: str
@@ -3951,6 +4259,282 @@ class MetricsApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/metrics/{metric_id}/baselines/{baseline_id}/history',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def get_metric_catalog_entry(
+        self,
+        entry_id: Annotated[str, Field(min_length=1, strict=True)],
+        x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> GetMetricCatalogEntry200Response:
+        """Read an active Metric Catalog entry
+
+        Requires metrics:read. Returns an active copyable entry whose manager has a supported public metric type. Inactive, deleted, unsupported, or non-copyable entries return 404, including in staging.
+
+        :param entry_id: (required)
+        :type entry_id: str
+        :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
+        :type x_coval_workspace_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_metric_catalog_entry_serialize(
+            entry_id=entry_id,
+            x_coval_workspace_id=x_coval_workspace_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "GetMetricCatalogEntry200Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_metric_catalog_entry_with_http_info(
+        self,
+        entry_id: Annotated[str, Field(min_length=1, strict=True)],
+        x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[GetMetricCatalogEntry200Response]:
+        """Read an active Metric Catalog entry
+
+        Requires metrics:read. Returns an active copyable entry whose manager has a supported public metric type. Inactive, deleted, unsupported, or non-copyable entries return 404, including in staging.
+
+        :param entry_id: (required)
+        :type entry_id: str
+        :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
+        :type x_coval_workspace_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_metric_catalog_entry_serialize(
+            entry_id=entry_id,
+            x_coval_workspace_id=x_coval_workspace_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "GetMetricCatalogEntry200Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_metric_catalog_entry_without_preload_content(
+        self,
+        entry_id: Annotated[str, Field(min_length=1, strict=True)],
+        x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Read an active Metric Catalog entry
+
+        Requires metrics:read. Returns an active copyable entry whose manager has a supported public metric type. Inactive, deleted, unsupported, or non-copyable entries return 404, including in staging.
+
+        :param entry_id: (required)
+        :type entry_id: str
+        :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
+        :type x_coval_workspace_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_metric_catalog_entry_serialize(
+            entry_id=entry_id,
+            x_coval_workspace_id=x_coval_workspace_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "GetMetricCatalogEntry200Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_metric_catalog_entry_serialize(
+        self,
+        entry_id,
+        x_coval_workspace_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if entry_id is not None:
+            _path_params['entry_id'] = entry_id
+        # process the query parameters
+        # process the header parameters
+        if x_coval_workspace_id is not None:
+            _header_params['X-Coval-Workspace-Id'] = x_coval_workspace_id
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'Coval_Metric_Catalog_API_ApiKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/metrics/catalog/{entry_id}',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -4872,6 +5456,321 @@ class MetricsApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/metrics/{metric_id}/baselines',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def list_metric_catalog_entries(
+        self,
+        x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
+        search: Optional[Annotated[str, Field(strict=True, max_length=500)]] = None,
+        page_size: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Maximum number of entries to return; pages may be smaller to stay within the response size limit.")] = None,
+        page_token: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=8192)]], Field(description="Continuation token, valid for 300 seconds after issuance and bound to the same organization, workspace, search and requested page_size. An invalid, expired or mismatched token returns 400; restart without a token.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> CovalMetricCatalogAPIListCatalogResponse:
+        """Search active Metric Catalog entries
+
+        Requires metrics:read. Returns public descriptions and preset choices without private configurations. Only managers with a supported public metric type are exposed. Follow next_page_token with the same search, page size and workspace until it is null before concluding an entry is absent. Pages may contain fewer entries than page_size to stay within the response size limit. Each token expires 300 seconds after issuance and is bound to the authenticated organization/workspace, search and requested page_size. An invalid, expired or mismatched token returns 400; restart without a token. A changed Catalog returns 409; restart the search.
+
+        :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
+        :type x_coval_workspace_id: str
+        :param search:
+        :type search: str
+        :param page_size: Maximum number of entries to return; pages may be smaller to stay within the response size limit.
+        :type page_size: int
+        :param page_token: Continuation token, valid for 300 seconds after issuance and bound to the same organization, workspace, search and requested page_size. An invalid, expired or mismatched token returns 400; restart without a token.
+        :type page_token: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_metric_catalog_entries_serialize(
+            x_coval_workspace_id=x_coval_workspace_id,
+            search=search,
+            page_size=page_size,
+            page_token=page_token,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CovalMetricCatalogAPIListCatalogResponse",
+            '400': "CovalMetricCatalogAPIErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def list_metric_catalog_entries_with_http_info(
+        self,
+        x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
+        search: Optional[Annotated[str, Field(strict=True, max_length=500)]] = None,
+        page_size: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Maximum number of entries to return; pages may be smaller to stay within the response size limit.")] = None,
+        page_token: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=8192)]], Field(description="Continuation token, valid for 300 seconds after issuance and bound to the same organization, workspace, search and requested page_size. An invalid, expired or mismatched token returns 400; restart without a token.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[CovalMetricCatalogAPIListCatalogResponse]:
+        """Search active Metric Catalog entries
+
+        Requires metrics:read. Returns public descriptions and preset choices without private configurations. Only managers with a supported public metric type are exposed. Follow next_page_token with the same search, page size and workspace until it is null before concluding an entry is absent. Pages may contain fewer entries than page_size to stay within the response size limit. Each token expires 300 seconds after issuance and is bound to the authenticated organization/workspace, search and requested page_size. An invalid, expired or mismatched token returns 400; restart without a token. A changed Catalog returns 409; restart the search.
+
+        :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
+        :type x_coval_workspace_id: str
+        :param search:
+        :type search: str
+        :param page_size: Maximum number of entries to return; pages may be smaller to stay within the response size limit.
+        :type page_size: int
+        :param page_token: Continuation token, valid for 300 seconds after issuance and bound to the same organization, workspace, search and requested page_size. An invalid, expired or mismatched token returns 400; restart without a token.
+        :type page_token: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_metric_catalog_entries_serialize(
+            x_coval_workspace_id=x_coval_workspace_id,
+            search=search,
+            page_size=page_size,
+            page_token=page_token,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CovalMetricCatalogAPIListCatalogResponse",
+            '400': "CovalMetricCatalogAPIErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def list_metric_catalog_entries_without_preload_content(
+        self,
+        x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
+        search: Optional[Annotated[str, Field(strict=True, max_length=500)]] = None,
+        page_size: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Maximum number of entries to return; pages may be smaller to stay within the response size limit.")] = None,
+        page_token: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=8192)]], Field(description="Continuation token, valid for 300 seconds after issuance and bound to the same organization, workspace, search and requested page_size. An invalid, expired or mismatched token returns 400; restart without a token.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Search active Metric Catalog entries
+
+        Requires metrics:read. Returns public descriptions and preset choices without private configurations. Only managers with a supported public metric type are exposed. Follow next_page_token with the same search, page size and workspace until it is null before concluding an entry is absent. Pages may contain fewer entries than page_size to stay within the response size limit. Each token expires 300 seconds after issuance and is bound to the authenticated organization/workspace, search and requested page_size. An invalid, expired or mismatched token returns 400; restart without a token. A changed Catalog returns 409; restart the search.
+
+        :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
+        :type x_coval_workspace_id: str
+        :param search:
+        :type search: str
+        :param page_size: Maximum number of entries to return; pages may be smaller to stay within the response size limit.
+        :type page_size: int
+        :param page_token: Continuation token, valid for 300 seconds after issuance and bound to the same organization, workspace, search and requested page_size. An invalid, expired or mismatched token returns 400; restart without a token.
+        :type page_token: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_metric_catalog_entries_serialize(
+            x_coval_workspace_id=x_coval_workspace_id,
+            search=search,
+            page_size=page_size,
+            page_token=page_token,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CovalMetricCatalogAPIListCatalogResponse",
+            '400': "CovalMetricCatalogAPIErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _list_metric_catalog_entries_serialize(
+        self,
+        x_coval_workspace_id,
+        search,
+        page_size,
+        page_token,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if search is not None:
+            
+            _query_params.append(('search', search))
+            
+        if page_size is not None:
+            
+            _query_params.append(('page_size', page_size))
+            
+        if page_token is not None:
+            
+            _query_params.append(('page_token', page_token))
+            
+        # process the header parameters
+        if x_coval_workspace_id is not None:
+            _header_params['X-Coval-Workspace-Id'] = x_coval_workspace_id
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'Coval_Metric_Catalog_API_ApiKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/metrics/catalog',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -6586,7 +7485,7 @@ class MetricsApi:
         page_token: Annotated[Optional[StrictStr], Field(description="Pagination token from previous response")] = None,
         order_by: Annotated[Optional[StrictStr], Field(description="Sort order (e.g., `create_time desc`, `metric_name asc`)")] = None,
         filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax. Values may be unquoted or double-quoted. Values containing spaces must be quoted. Example: `metric_type=METRIC_LLM_BINARY` ")] = None,
-        include_builtin: Annotated[Optional[StrictBool], Field(description="Include built-in metrics in the response. By default, only organization-specific metrics are returned. Set to `true` to also include Coval's built-in evaluation metrics. ")] = None,
+        include_builtin: Annotated[Optional[StrictBool], Field(description="Include active Coval-owned metric definitions when available. Organization-owned copies of built-in metrics already appear without this parameter. Automatically attached metrics may still be absent from the list. A known metric ID may be retrieved directly when the metric remains accessible. ")] = None,
         tag_filters: Annotated[Optional[Annotated[List[StrictStr], Field(max_length=20)]], Field(description="Filter metrics by tags. A resource matches when it has ALL the listed tags (AND-semantics).  Repeat the parameter for each tag (e.g., `?tag_filters=production&tag_filters=llm`). ")] = None,
         _request_timeout: Union[
             None,
@@ -6603,7 +7502,7 @@ class MetricsApi:
     ) -> CovalMetricsAPIListMetricsResponse:
         """List metrics
 
-        Retrieve a paginated list of evaluation metrics.
+        Retrieve a paginated list of active metrics available in the requested workspace. Organization-owned copies of built-in metrics appear in this list. Metrics attached automatically by Coval may be absent from the list. For analytics, follow `next_page_token` until it is empty. If a result's metric ID is absent, request it with `GET /metrics/{metric_id}`. Availability depends on the metric's current state and the caller's access. 
 
         :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
         :type x_coval_workspace_id: str
@@ -6615,7 +7514,7 @@ class MetricsApi:
         :type order_by: str
         :param filter: Filter expression syntax. Values may be unquoted or double-quoted. Values containing spaces must be quoted. Example: `metric_type=METRIC_LLM_BINARY` 
         :type filter: str
-        :param include_builtin: Include built-in metrics in the response. By default, only organization-specific metrics are returned. Set to `true` to also include Coval's built-in evaluation metrics. 
+        :param include_builtin: Include active Coval-owned metric definitions when available. Organization-owned copies of built-in metrics already appear without this parameter. Automatically attached metrics may still be absent from the list. A known metric ID may be retrieved directly when the metric remains accessible. 
         :type include_builtin: bool
         :param tag_filters: Filter metrics by tags. A resource matches when it has ALL the listed tags (AND-semantics).  Repeat the parameter for each tag (e.g., `?tag_filters=production&tag_filters=llm`). 
         :type tag_filters: List[str]
@@ -6680,7 +7579,7 @@ class MetricsApi:
         page_token: Annotated[Optional[StrictStr], Field(description="Pagination token from previous response")] = None,
         order_by: Annotated[Optional[StrictStr], Field(description="Sort order (e.g., `create_time desc`, `metric_name asc`)")] = None,
         filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax. Values may be unquoted or double-quoted. Values containing spaces must be quoted. Example: `metric_type=METRIC_LLM_BINARY` ")] = None,
-        include_builtin: Annotated[Optional[StrictBool], Field(description="Include built-in metrics in the response. By default, only organization-specific metrics are returned. Set to `true` to also include Coval's built-in evaluation metrics. ")] = None,
+        include_builtin: Annotated[Optional[StrictBool], Field(description="Include active Coval-owned metric definitions when available. Organization-owned copies of built-in metrics already appear without this parameter. Automatically attached metrics may still be absent from the list. A known metric ID may be retrieved directly when the metric remains accessible. ")] = None,
         tag_filters: Annotated[Optional[Annotated[List[StrictStr], Field(max_length=20)]], Field(description="Filter metrics by tags. A resource matches when it has ALL the listed tags (AND-semantics).  Repeat the parameter for each tag (e.g., `?tag_filters=production&tag_filters=llm`). ")] = None,
         _request_timeout: Union[
             None,
@@ -6697,7 +7596,7 @@ class MetricsApi:
     ) -> ApiResponse[CovalMetricsAPIListMetricsResponse]:
         """List metrics
 
-        Retrieve a paginated list of evaluation metrics.
+        Retrieve a paginated list of active metrics available in the requested workspace. Organization-owned copies of built-in metrics appear in this list. Metrics attached automatically by Coval may be absent from the list. For analytics, follow `next_page_token` until it is empty. If a result's metric ID is absent, request it with `GET /metrics/{metric_id}`. Availability depends on the metric's current state and the caller's access. 
 
         :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
         :type x_coval_workspace_id: str
@@ -6709,7 +7608,7 @@ class MetricsApi:
         :type order_by: str
         :param filter: Filter expression syntax. Values may be unquoted or double-quoted. Values containing spaces must be quoted. Example: `metric_type=METRIC_LLM_BINARY` 
         :type filter: str
-        :param include_builtin: Include built-in metrics in the response. By default, only organization-specific metrics are returned. Set to `true` to also include Coval's built-in evaluation metrics. 
+        :param include_builtin: Include active Coval-owned metric definitions when available. Organization-owned copies of built-in metrics already appear without this parameter. Automatically attached metrics may still be absent from the list. A known metric ID may be retrieved directly when the metric remains accessible. 
         :type include_builtin: bool
         :param tag_filters: Filter metrics by tags. A resource matches when it has ALL the listed tags (AND-semantics).  Repeat the parameter for each tag (e.g., `?tag_filters=production&tag_filters=llm`). 
         :type tag_filters: List[str]
@@ -6774,7 +7673,7 @@ class MetricsApi:
         page_token: Annotated[Optional[StrictStr], Field(description="Pagination token from previous response")] = None,
         order_by: Annotated[Optional[StrictStr], Field(description="Sort order (e.g., `create_time desc`, `metric_name asc`)")] = None,
         filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax. Values may be unquoted or double-quoted. Values containing spaces must be quoted. Example: `metric_type=METRIC_LLM_BINARY` ")] = None,
-        include_builtin: Annotated[Optional[StrictBool], Field(description="Include built-in metrics in the response. By default, only organization-specific metrics are returned. Set to `true` to also include Coval's built-in evaluation metrics. ")] = None,
+        include_builtin: Annotated[Optional[StrictBool], Field(description="Include active Coval-owned metric definitions when available. Organization-owned copies of built-in metrics already appear without this parameter. Automatically attached metrics may still be absent from the list. A known metric ID may be retrieved directly when the metric remains accessible. ")] = None,
         tag_filters: Annotated[Optional[Annotated[List[StrictStr], Field(max_length=20)]], Field(description="Filter metrics by tags. A resource matches when it has ALL the listed tags (AND-semantics).  Repeat the parameter for each tag (e.g., `?tag_filters=production&tag_filters=llm`). ")] = None,
         _request_timeout: Union[
             None,
@@ -6791,7 +7690,7 @@ class MetricsApi:
     ) -> RESTResponseType:
         """List metrics
 
-        Retrieve a paginated list of evaluation metrics.
+        Retrieve a paginated list of active metrics available in the requested workspace. Organization-owned copies of built-in metrics appear in this list. Metrics attached automatically by Coval may be absent from the list. For analytics, follow `next_page_token` until it is empty. If a result's metric ID is absent, request it with `GET /metrics/{metric_id}`. Availability depends on the metric's current state and the caller's access. 
 
         :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
         :type x_coval_workspace_id: str
@@ -6803,7 +7702,7 @@ class MetricsApi:
         :type order_by: str
         :param filter: Filter expression syntax. Values may be unquoted or double-quoted. Values containing spaces must be quoted. Example: `metric_type=METRIC_LLM_BINARY` 
         :type filter: str
-        :param include_builtin: Include built-in metrics in the response. By default, only organization-specific metrics are returned. Set to `true` to also include Coval's built-in evaluation metrics. 
+        :param include_builtin: Include active Coval-owned metric definitions when available. Organization-owned copies of built-in metrics already appear without this parameter. Automatically attached metrics may still be absent from the list. A known metric ID may be retrieved directly when the metric remains accessible. 
         :type include_builtin: bool
         :param tag_filters: Filter metrics by tags. A resource matches when it has ALL the listed tags (AND-semantics).  Repeat the parameter for each tag (e.g., `?tag_filters=production&tag_filters=llm`). 
         :type tag_filters: List[str]
@@ -7790,7 +8689,7 @@ class MetricsApi:
     ) -> CovalMetricsAPITestMetricResponse:
         """Trigger test metric execution
 
-        Trigger execution of a metric against one or more simulation outputs for testing purposes. This is an asynchronous operation that returns immediately.  Provide exactly one of `simulation_output_id` (single, deprecated) or `simulation_output_ids` (batch, up to 100 IDs per call). Batch requests are best-effort: individual simulation outputs that cannot be queued are reported in `results` with a non-`QUEUED` status instead of failing the whole call.  The response contains one entry per requested simulation output in `results`, each with its own `status` and, when queued, a `metric_output_ulid`.  **Retrieving results:** for each queued entry, poll `GET /v1/conversations/simulated/{simulation_id}/metrics/{metric_output_id}` using the entry's `simulation_output_id` as `simulation_id` and its 26-char `metric_output_ulid` as `metric_output_id`. The response includes a `status` field (`IN QUEUE`, `IN PROGRESS`, `COMPLETED`, `FAILED`) — poll until it is terminal. Test results belong to the simulation they ran against, so they are not available on the conversations endpoint. 
+        Trigger execution of a metric against one or more simulation outputs for testing purposes. This is an asynchronous operation that returns immediately.  Provide exactly one of `simulation_output_id` (single, deprecated) or `simulation_output_ids` (batch, up to 100 IDs per call). Batch requests are best-effort: individual simulation outputs that cannot be queued are reported in `results` with a non-`QUEUED` status instead of failing the whole call.  The response contains one entry per requested simulation output in `results`, each with its own `status` and, when queued, a `metric_output_ulid`.  To retrieve results, collect `metric_output_ulid` from each `QUEUED` entry in this operation's `results` array. Poll `POST /v1/metrics/outputs:batchGet` with those ULIDs in the request's `metric_output_ids` array. Match each entry in the response's `metric_outputs` array by `metric_output_id`. Poll while the output status is `IN QUEUE` or `IN PROGRESS`. Terminal statuses are `COMPLETED`, `FAILED`, `SKIPPED`, and `CANCELLED`. 
 
         :param metric_id: The metric ID (22-character ShortUUID) (required)
         :type metric_id: str
@@ -7869,7 +8768,7 @@ class MetricsApi:
     ) -> ApiResponse[CovalMetricsAPITestMetricResponse]:
         """Trigger test metric execution
 
-        Trigger execution of a metric against one or more simulation outputs for testing purposes. This is an asynchronous operation that returns immediately.  Provide exactly one of `simulation_output_id` (single, deprecated) or `simulation_output_ids` (batch, up to 100 IDs per call). Batch requests are best-effort: individual simulation outputs that cannot be queued are reported in `results` with a non-`QUEUED` status instead of failing the whole call.  The response contains one entry per requested simulation output in `results`, each with its own `status` and, when queued, a `metric_output_ulid`.  **Retrieving results:** for each queued entry, poll `GET /v1/conversations/simulated/{simulation_id}/metrics/{metric_output_id}` using the entry's `simulation_output_id` as `simulation_id` and its 26-char `metric_output_ulid` as `metric_output_id`. The response includes a `status` field (`IN QUEUE`, `IN PROGRESS`, `COMPLETED`, `FAILED`) — poll until it is terminal. Test results belong to the simulation they ran against, so they are not available on the conversations endpoint. 
+        Trigger execution of a metric against one or more simulation outputs for testing purposes. This is an asynchronous operation that returns immediately.  Provide exactly one of `simulation_output_id` (single, deprecated) or `simulation_output_ids` (batch, up to 100 IDs per call). Batch requests are best-effort: individual simulation outputs that cannot be queued are reported in `results` with a non-`QUEUED` status instead of failing the whole call.  The response contains one entry per requested simulation output in `results`, each with its own `status` and, when queued, a `metric_output_ulid`.  To retrieve results, collect `metric_output_ulid` from each `QUEUED` entry in this operation's `results` array. Poll `POST /v1/metrics/outputs:batchGet` with those ULIDs in the request's `metric_output_ids` array. Match each entry in the response's `metric_outputs` array by `metric_output_id`. Poll while the output status is `IN QUEUE` or `IN PROGRESS`. Terminal statuses are `COMPLETED`, `FAILED`, `SKIPPED`, and `CANCELLED`. 
 
         :param metric_id: The metric ID (22-character ShortUUID) (required)
         :type metric_id: str
@@ -7948,7 +8847,7 @@ class MetricsApi:
     ) -> RESTResponseType:
         """Trigger test metric execution
 
-        Trigger execution of a metric against one or more simulation outputs for testing purposes. This is an asynchronous operation that returns immediately.  Provide exactly one of `simulation_output_id` (single, deprecated) or `simulation_output_ids` (batch, up to 100 IDs per call). Batch requests are best-effort: individual simulation outputs that cannot be queued are reported in `results` with a non-`QUEUED` status instead of failing the whole call.  The response contains one entry per requested simulation output in `results`, each with its own `status` and, when queued, a `metric_output_ulid`.  **Retrieving results:** for each queued entry, poll `GET /v1/conversations/simulated/{simulation_id}/metrics/{metric_output_id}` using the entry's `simulation_output_id` as `simulation_id` and its 26-char `metric_output_ulid` as `metric_output_id`. The response includes a `status` field (`IN QUEUE`, `IN PROGRESS`, `COMPLETED`, `FAILED`) — poll until it is terminal. Test results belong to the simulation they ran against, so they are not available on the conversations endpoint. 
+        Trigger execution of a metric against one or more simulation outputs for testing purposes. This is an asynchronous operation that returns immediately.  Provide exactly one of `simulation_output_id` (single, deprecated) or `simulation_output_ids` (batch, up to 100 IDs per call). Batch requests are best-effort: individual simulation outputs that cannot be queued are reported in `results` with a non-`QUEUED` status instead of failing the whole call.  The response contains one entry per requested simulation output in `results`, each with its own `status` and, when queued, a `metric_output_ulid`.  To retrieve results, collect `metric_output_ulid` from each `QUEUED` entry in this operation's `results` array. Poll `POST /v1/metrics/outputs:batchGet` with those ULIDs in the request's `metric_output_ids` array. Match each entry in the response's `metric_outputs` array by `metric_output_id`. Poll while the output status is `IN QUEUE` or `IN PROGRESS`. Terminal statuses are `COMPLETED`, `FAILED`, `SKIPPED`, and `CANCELLED`. 
 
         :param metric_id: The metric ID (22-character ShortUUID) (required)
         :type metric_id: str

@@ -20,6 +20,12 @@ import { mapValues } from '../runtime.js';
  */
 export interface TestSetsAPITestSetVersionResource {
     /**
+     * Instructions prepended to the test case prompt in the simulator system prompt. Null means this version has no shared instructions.
+     * @type {string}
+     * @memberof TestSetsAPITestSetVersionResource
+     */
+    prompt?: string | null;
+    /**
      * Resource name
      * @type {string}
      * @memberof TestSetsAPITestSetVersionResource
@@ -120,6 +126,7 @@ export function TestSetsAPITestSetVersionResourceFromJSONTyped(json: any, ignore
     }
     return {
         
+        'prompt': json['prompt'] == null ? undefined : json['prompt'],
         'name': json['name'],
         'ulid': json['ulid'],
         'version_number': json['version_number'],
@@ -145,6 +152,7 @@ export function TestSetsAPITestSetVersionResourceToJSONTyped(value?: TestSetsAPI
 
     return {
         
+        'prompt': value['prompt'],
         'name': value['name'],
         'ulid': value['ulid'],
         'version_number': value['version_number'],

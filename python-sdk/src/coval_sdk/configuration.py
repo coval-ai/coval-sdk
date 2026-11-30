@@ -115,16 +115,18 @@ AuthSettings = TypedDict(
         "Coval_Agents_API_ApiKeyAuth": APIKeyAuthSetting,
         "Coval_Alerts_API_ApiKeyAuth": APIKeyAuthSetting,
         "Coval_API_Keys_API_ApiKeyAuth": APIKeyAuthSetting,
+        "Coval_Clustering_API_ApiKeyAuth": APIKeyAuthSetting,
         "Coval_Uploaded_Conversations_API_ApiKeyAuth": APIKeyAuthSetting,
         "Coval_Dashboards_API_ApiKeyAuth": APIKeyAuthSetting,
+        "Python_Metrics_API_InternalApiKeyAuth": APIKeyAuthSetting,
+        "Python_Metrics_API_ApiKeyAuth": APIKeyAuthSetting,
         "Coval_Metrics_API_ApiKeyAuth": APIKeyAuthSetting,
+        "Coval_Metric_Catalog_API_ApiKeyAuth": APIKeyAuthSetting,
         "Coval_Agent_Mutations_API_ApiKeyAuth": APIKeyAuthSetting,
         "Coval_Organization_API_ApiKeyAuth": APIKeyAuthSetting,
         "Coval_Personas_API_ApiKeyAuth": APIKeyAuthSetting,
         "Python_Audio_Analysis_API_InternalApiKeyAuth": APIKeyAuthSetting,
         "Python_Audio_Analysis_API_ApiKeyAuth": APIKeyAuthSetting,
-        "Python_Metrics_API_InternalApiKeyAuth": APIKeyAuthSetting,
-        "Python_Metrics_API_ApiKeyAuth": APIKeyAuthSetting,
         "Coval_Reports_API_ApiKeyAuth": APIKeyAuthSetting,
         "Coval_Reviews_API_ApiKeyAuth": APIKeyAuthSetting,
         "Coval_Run_Templates_API_ApiKeyAuth": APIKeyAuthSetting,
@@ -592,6 +594,15 @@ conf = coval_sdk.Configuration(
                     'Coval_API_Keys_API_ApiKeyAuth',
                 ),
             }
+        if 'Coval_Clustering_API_ApiKeyAuth' in self.api_key:
+            auth['Coval_Clustering_API_ApiKeyAuth'] = {
+                'type': 'api_key',
+                'in': 'header',
+                'key': 'X-API-Key',
+                'value': self.get_api_key_with_prefix(
+                    'Coval_Clustering_API_ApiKeyAuth',
+                ),
+            }
         if 'Coval_Uploaded_Conversations_API_ApiKeyAuth' in self.api_key:
             auth['Coval_Uploaded_Conversations_API_ApiKeyAuth'] = {
                 'type': 'api_key',
@@ -610,6 +621,24 @@ conf = coval_sdk.Configuration(
                     'Coval_Dashboards_API_ApiKeyAuth',
                 ),
             }
+        if 'Python_Metrics_API_InternalApiKeyAuth' in self.api_key:
+            auth['Python_Metrics_API_InternalApiKeyAuth'] = {
+                'type': 'api_key',
+                'in': 'header',
+                'key': 'X-Coval-Internal-Api-Key',
+                'value': self.get_api_key_with_prefix(
+                    'Python_Metrics_API_InternalApiKeyAuth',
+                ),
+            }
+        if 'Python_Metrics_API_ApiKeyAuth' in self.api_key:
+            auth['Python_Metrics_API_ApiKeyAuth'] = {
+                'type': 'api_key',
+                'in': 'header',
+                'key': 'X-API-Key',
+                'value': self.get_api_key_with_prefix(
+                    'Python_Metrics_API_ApiKeyAuth',
+                ),
+            }
         if 'Coval_Metrics_API_ApiKeyAuth' in self.api_key:
             auth['Coval_Metrics_API_ApiKeyAuth'] = {
                 'type': 'api_key',
@@ -617,6 +646,15 @@ conf = coval_sdk.Configuration(
                 'key': 'X-API-Key',
                 'value': self.get_api_key_with_prefix(
                     'Coval_Metrics_API_ApiKeyAuth',
+                ),
+            }
+        if 'Coval_Metric_Catalog_API_ApiKeyAuth' in self.api_key:
+            auth['Coval_Metric_Catalog_API_ApiKeyAuth'] = {
+                'type': 'api_key',
+                'in': 'header',
+                'key': 'X-API-Key',
+                'value': self.get_api_key_with_prefix(
+                    'Coval_Metric_Catalog_API_ApiKeyAuth',
                 ),
             }
         if 'Coval_Agent_Mutations_API_ApiKeyAuth' in self.api_key:
@@ -662,24 +700,6 @@ conf = coval_sdk.Configuration(
                 'key': 'x-api-key',
                 'value': self.get_api_key_with_prefix(
                     'Python_Audio_Analysis_API_ApiKeyAuth',
-                ),
-            }
-        if 'Python_Metrics_API_InternalApiKeyAuth' in self.api_key:
-            auth['Python_Metrics_API_InternalApiKeyAuth'] = {
-                'type': 'api_key',
-                'in': 'header',
-                'key': 'X-Coval-Internal-Api-Key',
-                'value': self.get_api_key_with_prefix(
-                    'Python_Metrics_API_InternalApiKeyAuth',
-                ),
-            }
-        if 'Python_Metrics_API_ApiKeyAuth' in self.api_key:
-            auth['Python_Metrics_API_ApiKeyAuth'] = {
-                'type': 'api_key',
-                'in': 'header',
-                'key': 'X-API-Key',
-                'value': self.get_api_key_with_prefix(
-                    'Python_Metrics_API_ApiKeyAuth',
                 ),
             }
         if 'Coval_Reports_API_ApiKeyAuth' in self.api_key:

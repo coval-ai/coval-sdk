@@ -20,6 +20,12 @@ import { mapValues } from '../runtime.js';
  */
 export interface TestSetsAPIUpdateTestSetRequest {
     /**
+     * Instructions prepended to the test case prompt in the simulator system prompt. Pass null or an empty string to clear it. Omit to leave it unchanged.
+     * @type {string}
+     * @memberof TestSetsAPIUpdateTestSetRequest
+     */
+    prompt?: string | null;
+    /**
      * Human-readable test set name
      * @type {string}
      * @memberof TestSetsAPIUpdateTestSetRequest
@@ -80,6 +86,7 @@ export function TestSetsAPIUpdateTestSetRequestFromJSONTyped(json: any, ignoreDi
     }
     return {
         
+        'prompt': json['prompt'] == null ? undefined : json['prompt'],
         'display_name': json['display_name'] == null ? undefined : json['display_name'],
         'slug': json['slug'] == null ? undefined : json['slug'],
         'description': json['description'] == null ? undefined : json['description'],
@@ -101,6 +108,7 @@ export function TestSetsAPIUpdateTestSetRequestToJSONTyped(value?: TestSetsAPIUp
 
     return {
         
+        'prompt': value['prompt'],
         'display_name': value['display_name'],
         'slug': value['slug'],
         'description': value['description'],

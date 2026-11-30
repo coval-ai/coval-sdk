@@ -21,6 +21,12 @@ import { mapValues } from '../runtime.js';
  */
 export interface TestSetsAPITestSetResource {
     /**
+     * Instructions prepended to the test case prompt in the simulator system prompt. Null means no shared instructions are set.
+     * @type {string}
+     * @memberof TestSetsAPITestSetResource
+     */
+    prompt?: string | null;
+    /**
      * Authoring timestamp; null when unknown.
      * @type {Date}
      * @memberof TestSetsAPITestSetResource
@@ -144,6 +150,7 @@ export function TestSetsAPITestSetResourceFromJSONTyped(json: any, ignoreDiscrim
     }
     return {
         
+        'prompt': json['prompt'] == null ? undefined : json['prompt'],
         'created_at': (json['created_at'] == null ? null : new Date(json['created_at'])),
         'created_by': json['created_by'],
         'updated_at': (json['updated_at'] == null ? null : new Date(json['updated_at'])),
@@ -174,6 +181,7 @@ export function TestSetsAPITestSetResourceToJSONTyped(value?: Omit<TestSetsAPITe
 
     return {
         
+        'prompt': value['prompt'],
         'name': value['name'],
         'id': value['id'],
         'slug': value['slug'],

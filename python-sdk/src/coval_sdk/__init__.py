@@ -29,6 +29,7 @@ __all__ = [
     "AlertEventsApi",
     "AlertsApi",
     "AudioApi",
+    "ClusteringApi",
     "ConversationCommentsApi",
     "ConversationsApi",
     "DashboardsApi",
@@ -70,6 +71,7 @@ __all__ = [
     "ApiKeyError",
     "ApiAttributeError",
     "ApiException",
+    "CopyMetricCatalogEntry201Response",
     "CovalAPIKeysAPIApiKeyResource",
     "CovalAPIKeysAPIApiKeyResourceUnmasked",
     "CovalAPIKeysAPIApiKeyStatus",
@@ -134,6 +136,43 @@ __all__ = [
     "CovalAlertsAPITestEvaluateAlertRequest",
     "CovalAlertsAPITestEvaluateAlertResponse",
     "CovalAlertsAPIUpdateAlertRequest",
+    "CovalClusteringAPIAgent",
+    "CovalClusteringAPIChange",
+    "CovalClusteringAPIClusteringAssignment",
+    "CovalClusteringAPIClusteringAssignments",
+    "CovalClusteringAPIClusteringRunHistory",
+    "CovalClusteringAPIClusteringRunResult",
+    "CovalClusteringAPIClusteringRunSummary",
+    "CovalClusteringAPIContender",
+    "CovalClusteringAPIConversationClusteringCallTopicHierarchyV1",
+    "CovalClusteringAPIConversationClusteringCallTopicParentV1",
+    "CovalClusteringAPIConversationClusteringCallTopicProvenanceV1",
+    "CovalClusteringAPIConversationClusteringClusterOutputV1",
+    "CovalClusteringAPIConversationClusteringClusterSimulationOutputV1",
+    "CovalClusteringAPIConversationClusteringFailureGroupV2",
+    "CovalClusteringAPIConversationClusteringFailureIssueV2",
+    "CovalClusteringAPIConversationClusteringFailureLensOutputV2",
+    "CovalClusteringAPIConversationClusteringLensOutputV1",
+    "CovalClusteringAPIConversationClusteringRunLensType",
+    "CovalClusteringAPIDenominators",
+    "CovalClusteringAPIEnded",
+    "CovalClusteringAPIErrorCode",
+    "CovalClusteringAPIErrorDetail",
+    "CovalClusteringAPIErrorInfo",
+    "CovalClusteringAPIErrorResponse",
+    "CovalClusteringAPIFirstFit",
+    "CovalClusteringAPIFrozen",
+    "CovalClusteringAPILens",
+    "CovalClusteringAPILensOneOff",
+    "CovalClusteringAPIOutput",
+    "CovalClusteringAPIParent",
+    "CovalClusteringAPIPlacement",
+    "CovalClusteringAPIPool",
+    "CovalClusteringAPIPromotion",
+    "CovalClusteringAPISeries",
+    "CovalClusteringAPIStageCounts",
+    "CovalClusteringAPITopic",
+    "CovalClusteringAPITrends",
     "CovalConversationsAPIConversationMetricValue",
     "CovalConversationsAPIConversationMetricValueValue",
     "CovalConversationsAPIConversationProgress",
@@ -199,6 +238,28 @@ __all__ = [
     "CovalDashboardsAPIWidgetConfig",
     "CovalDashboardsAPIWidgetResource",
     "CovalDashboardsAPIWidgetType",
+    "CovalMetricCatalogAPIAgentJudgeRuntimeTool",
+    "CovalMetricCatalogAPICatalogEntry",
+    "CovalMetricCatalogAPIComparisonOperator",
+    "CovalMetricCatalogAPICopyCatalogRequest",
+    "CovalMetricCatalogAPICurrentMetricVersion",
+    "CovalMetricCatalogAPIErrorResponse",
+    "CovalMetricCatalogAPIInputRequirements",
+    "CovalMetricCatalogAPIIvrFlow",
+    "CovalMetricCatalogAPIJudgeMode",
+    "CovalMetricCatalogAPIListCatalogResponse",
+    "CovalMetricCatalogAPIMetadataFieldType",
+    "CovalMetricCatalogAPIMetricCatalogPresetChoices",
+    "CovalMetricCatalogAPIMetricCatalogPresetOption",
+    "CovalMetricCatalogAPIMetricEvaluationResource",
+    "CovalMetricCatalogAPIMetricResource",
+    "CovalMetricCatalogAPIMetricRuntimeConfig",
+    "CovalMetricCatalogAPIMetricThresholdResource",
+    "CovalMetricCatalogAPIMetricType",
+    "CovalMetricCatalogAPIMetricVersionChangeType",
+    "CovalMetricCatalogAPIPythonMetricConfiguration",
+    "CovalMetricCatalogAPITargetCondition",
+    "CovalMetricCatalogAPIThresholdSource",
     "CovalMetricsAPIAgentJudgeEvidenceReference",
     "CovalMetricsAPIAgentJudgeFrameEvidenceReference",
     "CovalMetricsAPIAgentJudgeMetricOutputEvidenceReference",
@@ -595,6 +656,7 @@ __all__ = [
     "CreateTestSet201Response",
     "DuplicateAgentRequest",
     "GetConversationMetric200Response",
+    "GetMetricCatalogEntry200Response",
     "GetRun200Response",
     "GetSimulatedConversationMetric200Response",
     "GetSimulationAttribute200Response",
@@ -683,6 +745,7 @@ from coval_sdk.api.agents_api import AgentsApi as AgentsApi
 from coval_sdk.api.alert_events_api import AlertEventsApi as AlertEventsApi
 from coval_sdk.api.alerts_api import AlertsApi as AlertsApi
 from coval_sdk.api.audio_api import AudioApi as AudioApi
+from coval_sdk.api.clustering_api import ClusteringApi as ClusteringApi
 from coval_sdk.api.conversation_comments_api import ConversationCommentsApi as ConversationCommentsApi
 from coval_sdk.api.conversations_api import ConversationsApi as ConversationsApi
 from coval_sdk.api.dashboards_api import DashboardsApi as DashboardsApi
@@ -728,6 +791,7 @@ from coval_sdk.exceptions import ApiAttributeError as ApiAttributeError
 from coval_sdk.exceptions import ApiException as ApiException
 
 # import models into sdk package
+from coval_sdk.models.copy_metric_catalog_entry201_response import CopyMetricCatalogEntry201Response as CopyMetricCatalogEntry201Response
 from coval_sdk.models.coval_api_keys_api_api_key_resource import CovalAPIKeysAPIApiKeyResource as CovalAPIKeysAPIApiKeyResource
 from coval_sdk.models.coval_api_keys_api_api_key_resource_unmasked import CovalAPIKeysAPIApiKeyResourceUnmasked as CovalAPIKeysAPIApiKeyResourceUnmasked
 from coval_sdk.models.coval_api_keys_api_api_key_status import CovalAPIKeysAPIApiKeyStatus as CovalAPIKeysAPIApiKeyStatus
@@ -792,6 +856,43 @@ from coval_sdk.models.coval_alerts_api_list_alerts_response import CovalAlertsAP
 from coval_sdk.models.coval_alerts_api_test_evaluate_alert_request import CovalAlertsAPITestEvaluateAlertRequest as CovalAlertsAPITestEvaluateAlertRequest
 from coval_sdk.models.coval_alerts_api_test_evaluate_alert_response import CovalAlertsAPITestEvaluateAlertResponse as CovalAlertsAPITestEvaluateAlertResponse
 from coval_sdk.models.coval_alerts_api_update_alert_request import CovalAlertsAPIUpdateAlertRequest as CovalAlertsAPIUpdateAlertRequest
+from coval_sdk.models.coval_clustering_api_agent import CovalClusteringAPIAgent as CovalClusteringAPIAgent
+from coval_sdk.models.coval_clustering_api_change import CovalClusteringAPIChange as CovalClusteringAPIChange
+from coval_sdk.models.coval_clustering_api_clustering_assignment import CovalClusteringAPIClusteringAssignment as CovalClusteringAPIClusteringAssignment
+from coval_sdk.models.coval_clustering_api_clustering_assignments import CovalClusteringAPIClusteringAssignments as CovalClusteringAPIClusteringAssignments
+from coval_sdk.models.coval_clustering_api_clustering_run_history import CovalClusteringAPIClusteringRunHistory as CovalClusteringAPIClusteringRunHistory
+from coval_sdk.models.coval_clustering_api_clustering_run_result import CovalClusteringAPIClusteringRunResult as CovalClusteringAPIClusteringRunResult
+from coval_sdk.models.coval_clustering_api_clustering_run_summary import CovalClusteringAPIClusteringRunSummary as CovalClusteringAPIClusteringRunSummary
+from coval_sdk.models.coval_clustering_api_contender import CovalClusteringAPIContender as CovalClusteringAPIContender
+from coval_sdk.models.coval_clustering_api_conversation_clustering_call_topic_hierarchy_v1 import CovalClusteringAPIConversationClusteringCallTopicHierarchyV1 as CovalClusteringAPIConversationClusteringCallTopicHierarchyV1
+from coval_sdk.models.coval_clustering_api_conversation_clustering_call_topic_parent_v1 import CovalClusteringAPIConversationClusteringCallTopicParentV1 as CovalClusteringAPIConversationClusteringCallTopicParentV1
+from coval_sdk.models.coval_clustering_api_conversation_clustering_call_topic_provenance_v1 import CovalClusteringAPIConversationClusteringCallTopicProvenanceV1 as CovalClusteringAPIConversationClusteringCallTopicProvenanceV1
+from coval_sdk.models.coval_clustering_api_conversation_clustering_cluster_output_v1 import CovalClusteringAPIConversationClusteringClusterOutputV1 as CovalClusteringAPIConversationClusteringClusterOutputV1
+from coval_sdk.models.coval_clustering_api_conversation_clustering_cluster_simulation_output_v1 import CovalClusteringAPIConversationClusteringClusterSimulationOutputV1 as CovalClusteringAPIConversationClusteringClusterSimulationOutputV1
+from coval_sdk.models.coval_clustering_api_conversation_clustering_failure_group_v2 import CovalClusteringAPIConversationClusteringFailureGroupV2 as CovalClusteringAPIConversationClusteringFailureGroupV2
+from coval_sdk.models.coval_clustering_api_conversation_clustering_failure_issue_v2 import CovalClusteringAPIConversationClusteringFailureIssueV2 as CovalClusteringAPIConversationClusteringFailureIssueV2
+from coval_sdk.models.coval_clustering_api_conversation_clustering_failure_lens_output_v2 import CovalClusteringAPIConversationClusteringFailureLensOutputV2 as CovalClusteringAPIConversationClusteringFailureLensOutputV2
+from coval_sdk.models.coval_clustering_api_conversation_clustering_lens_output_v1 import CovalClusteringAPIConversationClusteringLensOutputV1 as CovalClusteringAPIConversationClusteringLensOutputV1
+from coval_sdk.models.coval_clustering_api_conversation_clustering_run_lens_type import CovalClusteringAPIConversationClusteringRunLensType as CovalClusteringAPIConversationClusteringRunLensType
+from coval_sdk.models.coval_clustering_api_denominators import CovalClusteringAPIDenominators as CovalClusteringAPIDenominators
+from coval_sdk.models.coval_clustering_api_ended import CovalClusteringAPIEnded as CovalClusteringAPIEnded
+from coval_sdk.models.coval_clustering_api_error_code import CovalClusteringAPIErrorCode as CovalClusteringAPIErrorCode
+from coval_sdk.models.coval_clustering_api_error_detail import CovalClusteringAPIErrorDetail as CovalClusteringAPIErrorDetail
+from coval_sdk.models.coval_clustering_api_error_info import CovalClusteringAPIErrorInfo as CovalClusteringAPIErrorInfo
+from coval_sdk.models.coval_clustering_api_error_response import CovalClusteringAPIErrorResponse as CovalClusteringAPIErrorResponse
+from coval_sdk.models.coval_clustering_api_first_fit import CovalClusteringAPIFirstFit as CovalClusteringAPIFirstFit
+from coval_sdk.models.coval_clustering_api_frozen import CovalClusteringAPIFrozen as CovalClusteringAPIFrozen
+from coval_sdk.models.coval_clustering_api_lens import CovalClusteringAPILens as CovalClusteringAPILens
+from coval_sdk.models.coval_clustering_api_lens_one_off import CovalClusteringAPILensOneOff as CovalClusteringAPILensOneOff
+from coval_sdk.models.coval_clustering_api_output import CovalClusteringAPIOutput as CovalClusteringAPIOutput
+from coval_sdk.models.coval_clustering_api_parent import CovalClusteringAPIParent as CovalClusteringAPIParent
+from coval_sdk.models.coval_clustering_api_placement import CovalClusteringAPIPlacement as CovalClusteringAPIPlacement
+from coval_sdk.models.coval_clustering_api_pool import CovalClusteringAPIPool as CovalClusteringAPIPool
+from coval_sdk.models.coval_clustering_api_promotion import CovalClusteringAPIPromotion as CovalClusteringAPIPromotion
+from coval_sdk.models.coval_clustering_api_series import CovalClusteringAPISeries as CovalClusteringAPISeries
+from coval_sdk.models.coval_clustering_api_stage_counts import CovalClusteringAPIStageCounts as CovalClusteringAPIStageCounts
+from coval_sdk.models.coval_clustering_api_topic import CovalClusteringAPITopic as CovalClusteringAPITopic
+from coval_sdk.models.coval_clustering_api_trends import CovalClusteringAPITrends as CovalClusteringAPITrends
 from coval_sdk.models.coval_conversations_api_conversation_metric_value import CovalConversationsAPIConversationMetricValue as CovalConversationsAPIConversationMetricValue
 from coval_sdk.models.coval_conversations_api_conversation_metric_value_value import CovalConversationsAPIConversationMetricValueValue as CovalConversationsAPIConversationMetricValueValue
 from coval_sdk.models.coval_conversations_api_conversation_progress import CovalConversationsAPIConversationProgress as CovalConversationsAPIConversationProgress
@@ -857,6 +958,28 @@ from coval_sdk.models.coval_dashboards_api_visualization_type import CovalDashbo
 from coval_sdk.models.coval_dashboards_api_widget_config import CovalDashboardsAPIWidgetConfig as CovalDashboardsAPIWidgetConfig
 from coval_sdk.models.coval_dashboards_api_widget_resource import CovalDashboardsAPIWidgetResource as CovalDashboardsAPIWidgetResource
 from coval_sdk.models.coval_dashboards_api_widget_type import CovalDashboardsAPIWidgetType as CovalDashboardsAPIWidgetType
+from coval_sdk.models.coval_metric_catalog_api_agent_judge_runtime_tool import CovalMetricCatalogAPIAgentJudgeRuntimeTool as CovalMetricCatalogAPIAgentJudgeRuntimeTool
+from coval_sdk.models.coval_metric_catalog_api_catalog_entry import CovalMetricCatalogAPICatalogEntry as CovalMetricCatalogAPICatalogEntry
+from coval_sdk.models.coval_metric_catalog_api_comparison_operator import CovalMetricCatalogAPIComparisonOperator as CovalMetricCatalogAPIComparisonOperator
+from coval_sdk.models.coval_metric_catalog_api_copy_catalog_request import CovalMetricCatalogAPICopyCatalogRequest as CovalMetricCatalogAPICopyCatalogRequest
+from coval_sdk.models.coval_metric_catalog_api_current_metric_version import CovalMetricCatalogAPICurrentMetricVersion as CovalMetricCatalogAPICurrentMetricVersion
+from coval_sdk.models.coval_metric_catalog_api_error_response import CovalMetricCatalogAPIErrorResponse as CovalMetricCatalogAPIErrorResponse
+from coval_sdk.models.coval_metric_catalog_api_input_requirements import CovalMetricCatalogAPIInputRequirements as CovalMetricCatalogAPIInputRequirements
+from coval_sdk.models.coval_metric_catalog_api_ivr_flow import CovalMetricCatalogAPIIvrFlow as CovalMetricCatalogAPIIvrFlow
+from coval_sdk.models.coval_metric_catalog_api_judge_mode import CovalMetricCatalogAPIJudgeMode as CovalMetricCatalogAPIJudgeMode
+from coval_sdk.models.coval_metric_catalog_api_list_catalog_response import CovalMetricCatalogAPIListCatalogResponse as CovalMetricCatalogAPIListCatalogResponse
+from coval_sdk.models.coval_metric_catalog_api_metadata_field_type import CovalMetricCatalogAPIMetadataFieldType as CovalMetricCatalogAPIMetadataFieldType
+from coval_sdk.models.coval_metric_catalog_api_metric_catalog_preset_choices import CovalMetricCatalogAPIMetricCatalogPresetChoices as CovalMetricCatalogAPIMetricCatalogPresetChoices
+from coval_sdk.models.coval_metric_catalog_api_metric_catalog_preset_option import CovalMetricCatalogAPIMetricCatalogPresetOption as CovalMetricCatalogAPIMetricCatalogPresetOption
+from coval_sdk.models.coval_metric_catalog_api_metric_evaluation_resource import CovalMetricCatalogAPIMetricEvaluationResource as CovalMetricCatalogAPIMetricEvaluationResource
+from coval_sdk.models.coval_metric_catalog_api_metric_resource import CovalMetricCatalogAPIMetricResource as CovalMetricCatalogAPIMetricResource
+from coval_sdk.models.coval_metric_catalog_api_metric_runtime_config import CovalMetricCatalogAPIMetricRuntimeConfig as CovalMetricCatalogAPIMetricRuntimeConfig
+from coval_sdk.models.coval_metric_catalog_api_metric_threshold_resource import CovalMetricCatalogAPIMetricThresholdResource as CovalMetricCatalogAPIMetricThresholdResource
+from coval_sdk.models.coval_metric_catalog_api_metric_type import CovalMetricCatalogAPIMetricType as CovalMetricCatalogAPIMetricType
+from coval_sdk.models.coval_metric_catalog_api_metric_version_change_type import CovalMetricCatalogAPIMetricVersionChangeType as CovalMetricCatalogAPIMetricVersionChangeType
+from coval_sdk.models.coval_metric_catalog_api_python_metric_configuration import CovalMetricCatalogAPIPythonMetricConfiguration as CovalMetricCatalogAPIPythonMetricConfiguration
+from coval_sdk.models.coval_metric_catalog_api_target_condition import CovalMetricCatalogAPITargetCondition as CovalMetricCatalogAPITargetCondition
+from coval_sdk.models.coval_metric_catalog_api_threshold_source import CovalMetricCatalogAPIThresholdSource as CovalMetricCatalogAPIThresholdSource
 from coval_sdk.models.coval_metrics_api_agent_judge_evidence_reference import CovalMetricsAPIAgentJudgeEvidenceReference as CovalMetricsAPIAgentJudgeEvidenceReference
 from coval_sdk.models.coval_metrics_api_agent_judge_frame_evidence_reference import CovalMetricsAPIAgentJudgeFrameEvidenceReference as CovalMetricsAPIAgentJudgeFrameEvidenceReference
 from coval_sdk.models.coval_metrics_api_agent_judge_metric_output_evidence_reference import CovalMetricsAPIAgentJudgeMetricOutputEvidenceReference as CovalMetricsAPIAgentJudgeMetricOutputEvidenceReference
@@ -1253,6 +1376,7 @@ from coval_sdk.models.create_test_case201_response import CreateTestCase201Respo
 from coval_sdk.models.create_test_set201_response import CreateTestSet201Response as CreateTestSet201Response
 from coval_sdk.models.duplicate_agent_request import DuplicateAgentRequest as DuplicateAgentRequest
 from coval_sdk.models.get_conversation_metric200_response import GetConversationMetric200Response as GetConversationMetric200Response
+from coval_sdk.models.get_metric_catalog_entry200_response import GetMetricCatalogEntry200Response as GetMetricCatalogEntry200Response
 from coval_sdk.models.get_run200_response import GetRun200Response as GetRun200Response
 from coval_sdk.models.get_simulated_conversation_metric200_response import GetSimulatedConversationMetric200Response as GetSimulatedConversationMetric200Response
 from coval_sdk.models.get_simulation_attribute200_response import GetSimulationAttribute200Response as GetSimulationAttribute200Response

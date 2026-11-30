@@ -29,7 +29,7 @@ class CovalRunsAPILaunchOptions(BaseModel):
     """
     Execution options for launching simulations.
     """ # noqa: E501
-    iteration_count: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = Field(default=1, description="Number of times to run each test case.")
+    iteration_count: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = Field(default=1, description="Number of times to run each test case.")
     concurrency: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = Field(default=1, description="Number of simulations to run concurrently.")
     sub_sample_size: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="Number of test cases to randomly sample from the test set. Set to 0 (default) to use all test cases. When set to a positive value, a random subset of that size will be selected for the run. ")
     sub_sample_seed: Optional[Annotated[int, Field(le=2147483647, strict=True, ge=0)]] = Field(default=None, description="Random seed for reproducible sub-sampling. Providing the same seed with the same sub_sample_size will select the same test cases. Only used when sub_sample_size > 0. If null, a random seed is used. Valid range: 0 to 2,147,483,647 (2^31 - 1). ")

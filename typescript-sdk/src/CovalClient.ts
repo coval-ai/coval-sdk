@@ -21,6 +21,7 @@ import {
   AlertEventsApi,
   AlertsApi,
   AudioApi,
+  ClusteringApi,
   ConversationCommentsApi,
   ConversationsApi,
   DashboardsApi,
@@ -86,6 +87,7 @@ export const GENERATED_API_PROPERTY_NAMES = [
   'alertEvents',
   'alerts',
   'audio',
+  'clustering',
   'conversationComments',
   'conversations',
   'dashboards',
@@ -128,6 +130,7 @@ export class CovalClient {
   readonly alertEvents: AlertEventsApi;
   readonly alerts: AlertsApi;
   readonly audio: AudioApi;
+  readonly clustering: ClusteringApi;
   readonly conversationComments: ConversationCommentsApi;
   readonly conversations: ConversationsApi;
   readonly dashboards: DashboardsApi;
@@ -206,6 +209,7 @@ export class CovalClient {
     this.alertEvents = new AlertEventsApi(this.configuration);
     this.alerts = new AlertsApi(this.configuration);
     this.audio = new AudioApi(this.configuration);
+    this.clustering = new ClusteringApi(this.configuration);
     this.conversationComments = new ConversationCommentsApi(this.configuration);
     this.conversations = new ConversationsApi(this.configuration);
     this.dashboards = new DashboardsApi(this.configuration);

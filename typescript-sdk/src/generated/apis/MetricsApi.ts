@@ -14,6 +14,26 @@
 
 import * as runtime from '../runtime.js';
 import {
+    type CopyMetricCatalogEntry201Response,
+    CopyMetricCatalogEntry201ResponseFromJSON,
+    CopyMetricCatalogEntry201ResponseToJSON,
+} from '../models/CopyMetricCatalogEntry201Response.js';
+import {
+    type CovalMetricCatalogAPICopyCatalogRequest,
+    CovalMetricCatalogAPICopyCatalogRequestFromJSON,
+    CovalMetricCatalogAPICopyCatalogRequestToJSON,
+} from '../models/CovalMetricCatalogAPICopyCatalogRequest.js';
+import {
+    type CovalMetricCatalogAPIErrorResponse,
+    CovalMetricCatalogAPIErrorResponseFromJSON,
+    CovalMetricCatalogAPIErrorResponseToJSON,
+} from '../models/CovalMetricCatalogAPIErrorResponse.js';
+import {
+    type CovalMetricCatalogAPIListCatalogResponse,
+    CovalMetricCatalogAPIListCatalogResponseFromJSON,
+    CovalMetricCatalogAPIListCatalogResponseToJSON,
+} from '../models/CovalMetricCatalogAPIListCatalogResponse.js';
+import {
     type CovalMetricsAPIBaseline,
     CovalMetricsAPIBaselineFromJSON,
     CovalMetricsAPIBaselineToJSON,
@@ -183,9 +203,20 @@ import {
     CovalMetricsAPIUpdateMetricRequestFromJSON,
     CovalMetricsAPIUpdateMetricRequestToJSON,
 } from '../models/CovalMetricsAPIUpdateMetricRequest.js';
+import {
+    type GetMetricCatalogEntry200Response,
+    GetMetricCatalogEntry200ResponseFromJSON,
+    GetMetricCatalogEntry200ResponseToJSON,
+} from '../models/GetMetricCatalogEntry200Response.js';
 
 export interface BatchGetMetricOutputsRequest {
     covalMetricsAPIBatchGetMetricOutputsRequest: CovalMetricsAPIBatchGetMetricOutputsRequest;
+}
+
+export interface CopyMetricCatalogEntryRequest {
+    entryId: string;
+    covalMetricCatalogAPICopyCatalogRequest: CovalMetricCatalogAPICopyCatalogRequest;
+    xCovalWorkspaceId?: string;
 }
 
 export interface CreateMetricRequest {
@@ -251,6 +282,11 @@ export interface GetMetricBaselineHistoryRequest {
     endDate?: Date;
 }
 
+export interface GetMetricCatalogEntryRequest {
+    entryId: string;
+    xCovalWorkspaceId?: string;
+}
+
 export interface GetMetricThresholdRequest {
     metricId: string;
 }
@@ -264,6 +300,13 @@ export interface ListMetricBaselinesRequest {
     pageSize?: number;
     pageToken?: string;
     sigmaLevels?: Array<number>;
+}
+
+export interface ListMetricCatalogEntriesRequest {
+    xCovalWorkspaceId?: string;
+    search?: string;
+    pageSize?: number;
+    pageToken?: string | null;
 }
 
 export interface ListMetricFlowsRequest {
@@ -364,6 +407,34 @@ export interface MetricsApiInterface {
      * Batch-get metric outputs by ULID
      */
     batchGetMetricOutputs(requestParameters: BatchGetMetricOutputsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalMetricsAPIMetricOutputCollection>;
+
+    /**
+     * Creates request options for copyMetricCatalogEntry without sending the request
+     * @param {string} entryId 
+     * @param {CovalMetricCatalogAPICopyCatalogRequest} covalMetricCatalogAPICopyCatalogRequest 
+     * @param {string} [xCovalWorkspaceId] Workspace that scopes this operation. When omitted, the organization\&#39;s active default workspace is used when one can be resolved.
+     * @throws {RequiredError}
+     * @memberof MetricsApiInterface
+     */
+    copyMetricCatalogEntryRequestOpts(requestParameters: CopyMetricCatalogEntryRequest): Promise<runtime.RequestOpts>;
+
+    /**
+     * Requires metrics:write. Rechecks active status, preset and expected revision before creating a workspace metric with authenticated attribution and ordinary metric validation, including organization-specific model access, model compatibility and thinking support for the selected preset. A model requiring unavailable Enterprise access returns 403; an invalid runtime configuration returns 400. The selected Custom Trace and Catalog-backed configurations must satisfy their public type-specific validation. Agent Judge dependencies must be executable and visible in the target workspace and enable get_dependency_metric_outputs; registered built-in dependency aliases follow normal metric persistence. Unsupported public types or unavailable dependencies return 400 before saving. A changed entry returns 409; inspect the latest entry and confirm a fresh proposal. Does not attach the metric to an agent or change defaults.
+     * @summary Copy a reviewed Catalog entry into the workspace
+     * @param {string} entryId 
+     * @param {CovalMetricCatalogAPICopyCatalogRequest} covalMetricCatalogAPICopyCatalogRequest 
+     * @param {string} [xCovalWorkspaceId] Workspace that scopes this operation. When omitted, the organization\&#39;s active default workspace is used when one can be resolved.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MetricsApiInterface
+     */
+    copyMetricCatalogEntryRaw(requestParameters: CopyMetricCatalogEntryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CopyMetricCatalogEntry201Response>>;
+
+    /**
+     * Requires metrics:write. Rechecks active status, preset and expected revision before creating a workspace metric with authenticated attribution and ordinary metric validation, including organization-specific model access, model compatibility and thinking support for the selected preset. A model requiring unavailable Enterprise access returns 403; an invalid runtime configuration returns 400. The selected Custom Trace and Catalog-backed configurations must satisfy their public type-specific validation. Agent Judge dependencies must be executable and visible in the target workspace and enable get_dependency_metric_outputs; registered built-in dependency aliases follow normal metric persistence. Unsupported public types or unavailable dependencies return 400 before saving. A changed entry returns 409; inspect the latest entry and confirm a fresh proposal. Does not attach the metric to an agent or change defaults.
+     * Copy a reviewed Catalog entry into the workspace
+     */
+    copyMetricCatalogEntry(requestParameters: CopyMetricCatalogEntryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CopyMetricCatalogEntry201Response>;
 
     /**
      * Creates request options for createMetric without sending the request
@@ -604,7 +675,7 @@ export interface MetricsApiInterface {
     getMetricRequestOpts(requestParameters: GetMetricRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Retrieve a specific metric by ID.
+     * Retrieve an accessible metric by ID. This can include automatically attached metrics referenced in evaluation results that do not appear in `GET /metrics`. 
      * @summary Get metric
      * @param {string} metricId 22-character metric ID
      * @param {string} [xCovalWorkspaceId] Workspace that scopes this operation. When omitted, the organization\&#39;s active default workspace is used when one can be resolved.
@@ -616,7 +687,7 @@ export interface MetricsApiInterface {
     getMetricRaw(requestParameters: GetMetricRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalMetricsAPIGetMetricResponse>>;
 
     /**
-     * Retrieve a specific metric by ID.
+     * Retrieve an accessible metric by ID. This can include automatically attached metrics referenced in evaluation results that do not appear in `GET /metrics`. 
      * Get metric
      */
     getMetric(requestParameters: GetMetricRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalMetricsAPIGetMetricResponse>;
@@ -682,6 +753,32 @@ export interface MetricsApiInterface {
      * Get baseline history
      */
     getMetricBaselineHistory(requestParameters: GetMetricBaselineHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalMetricsAPIBaselineHistoryResponse>;
+
+    /**
+     * Creates request options for getMetricCatalogEntry without sending the request
+     * @param {string} entryId 
+     * @param {string} [xCovalWorkspaceId] Workspace that scopes this operation. When omitted, the organization\&#39;s active default workspace is used when one can be resolved.
+     * @throws {RequiredError}
+     * @memberof MetricsApiInterface
+     */
+    getMetricCatalogEntryRequestOpts(requestParameters: GetMetricCatalogEntryRequest): Promise<runtime.RequestOpts>;
+
+    /**
+     * Requires metrics:read. Returns an active copyable entry whose manager has a supported public metric type. Inactive, deleted, unsupported, or non-copyable entries return 404, including in staging.
+     * @summary Read an active Metric Catalog entry
+     * @param {string} entryId 
+     * @param {string} [xCovalWorkspaceId] Workspace that scopes this operation. When omitted, the organization\&#39;s active default workspace is used when one can be resolved.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MetricsApiInterface
+     */
+    getMetricCatalogEntryRaw(requestParameters: GetMetricCatalogEntryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetMetricCatalogEntry200Response>>;
+
+    /**
+     * Requires metrics:read. Returns an active copyable entry whose manager has a supported public metric type. Inactive, deleted, unsupported, or non-copyable entries return 404, including in staging.
+     * Read an active Metric Catalog entry
+     */
+    getMetricCatalogEntry(requestParameters: GetMetricCatalogEntryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetMetricCatalogEntry200Response>;
 
     /**
      * Creates request options for getMetricThreshold without sending the request
@@ -766,6 +863,36 @@ export interface MetricsApiInterface {
      * List metric baselines
      */
     listMetricBaselines(requestParameters: ListMetricBaselinesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalMetricsAPIListMetricBaselinesResponse>;
+
+    /**
+     * Creates request options for listMetricCatalogEntries without sending the request
+     * @param {string} [xCovalWorkspaceId] Workspace that scopes this operation. When omitted, the organization\&#39;s active default workspace is used when one can be resolved.
+     * @param {string} [search] 
+     * @param {number} [pageSize] Maximum number of entries to return; pages may be smaller to stay within the response size limit.
+     * @param {string} [pageToken] Continuation token, valid for 300 seconds after issuance and bound to the same organization, workspace, search and requested page_size. An invalid, expired or mismatched token returns 400; restart without a token.
+     * @throws {RequiredError}
+     * @memberof MetricsApiInterface
+     */
+    listMetricCatalogEntriesRequestOpts(requestParameters: ListMetricCatalogEntriesRequest): Promise<runtime.RequestOpts>;
+
+    /**
+     * Requires metrics:read. Returns public descriptions and preset choices without private configurations. Only managers with a supported public metric type are exposed. Follow next_page_token with the same search, page size and workspace until it is null before concluding an entry is absent. Pages may contain fewer entries than page_size to stay within the response size limit. Each token expires 300 seconds after issuance and is bound to the authenticated organization/workspace, search and requested page_size. An invalid, expired or mismatched token returns 400; restart without a token. A changed Catalog returns 409; restart the search.
+     * @summary Search active Metric Catalog entries
+     * @param {string} [xCovalWorkspaceId] Workspace that scopes this operation. When omitted, the organization\&#39;s active default workspace is used when one can be resolved.
+     * @param {string} [search] 
+     * @param {number} [pageSize] Maximum number of entries to return; pages may be smaller to stay within the response size limit.
+     * @param {string} [pageToken] Continuation token, valid for 300 seconds after issuance and bound to the same organization, workspace, search and requested page_size. An invalid, expired or mismatched token returns 400; restart without a token.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MetricsApiInterface
+     */
+    listMetricCatalogEntriesRaw(requestParameters: ListMetricCatalogEntriesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalMetricCatalogAPIListCatalogResponse>>;
+
+    /**
+     * Requires metrics:read. Returns public descriptions and preset choices without private configurations. Only managers with a supported public metric type are exposed. Follow next_page_token with the same search, page size and workspace until it is null before concluding an entry is absent. Pages may contain fewer entries than page_size to stay within the response size limit. Each token expires 300 seconds after issuance and is bound to the authenticated organization/workspace, search and requested page_size. An invalid, expired or mismatched token returns 400; restart without a token. A changed Catalog returns 409; restart the search.
+     * Search active Metric Catalog entries
+     */
+    listMetricCatalogEntries(requestParameters: ListMetricCatalogEntriesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalMetricCatalogAPIListCatalogResponse>;
 
     /**
      * Creates request options for listMetricFlows without sending the request
@@ -924,7 +1051,7 @@ export interface MetricsApiInterface {
      * @param {string} [pageToken] Pagination token from previous response
      * @param {string} [orderBy] Sort order (e.g., &#x60;create_time desc&#x60;, &#x60;metric_name asc&#x60;)
      * @param {string} [filter] Filter expression syntax. Values may be unquoted or double-quoted. Values containing spaces must be quoted. Example: &#x60;metric_type&#x3D;METRIC_LLM_BINARY&#x60; 
-     * @param {boolean} [includeBuiltin] Include built-in metrics in the response. By default, only organization-specific metrics are returned. Set to &#x60;true&#x60; to also include Coval\&#39;s built-in evaluation metrics. 
+     * @param {boolean} [includeBuiltin] Include active Coval-owned metric definitions when available. Organization-owned copies of built-in metrics already appear without this parameter. Automatically attached metrics may still be absent from the list. A known metric ID may be retrieved directly when the metric remains accessible. 
      * @param {Array<string>} [tagFilters] Filter metrics by tags. A resource matches when it has ALL the listed tags (AND-semantics).  Repeat the parameter for each tag (e.g., &#x60;?tag_filters&#x3D;production&amp;tag_filters&#x3D;llm&#x60;). 
      * @throws {RequiredError}
      * @memberof MetricsApiInterface
@@ -932,14 +1059,14 @@ export interface MetricsApiInterface {
     listMetricsRequestOpts(requestParameters: ListMetricsRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Retrieve a paginated list of evaluation metrics.
+     * Retrieve a paginated list of active metrics available in the requested workspace. Organization-owned copies of built-in metrics appear in this list. Metrics attached automatically by Coval may be absent from the list. For analytics, follow `next_page_token` until it is empty. If a result\'s metric ID is absent, request it with `GET /metrics/{metric_id}`. Availability depends on the metric\'s current state and the caller\'s access. 
      * @summary List metrics
      * @param {string} [xCovalWorkspaceId] Workspace that scopes this operation. When omitted, the organization\&#39;s active default workspace is used when one can be resolved.
      * @param {number} [pageSize] Maximum results per page
      * @param {string} [pageToken] Pagination token from previous response
      * @param {string} [orderBy] Sort order (e.g., &#x60;create_time desc&#x60;, &#x60;metric_name asc&#x60;)
      * @param {string} [filter] Filter expression syntax. Values may be unquoted or double-quoted. Values containing spaces must be quoted. Example: &#x60;metric_type&#x3D;METRIC_LLM_BINARY&#x60; 
-     * @param {boolean} [includeBuiltin] Include built-in metrics in the response. By default, only organization-specific metrics are returned. Set to &#x60;true&#x60; to also include Coval\&#39;s built-in evaluation metrics. 
+     * @param {boolean} [includeBuiltin] Include active Coval-owned metric definitions when available. Organization-owned copies of built-in metrics already appear without this parameter. Automatically attached metrics may still be absent from the list. A known metric ID may be retrieved directly when the metric remains accessible. 
      * @param {Array<string>} [tagFilters] Filter metrics by tags. A resource matches when it has ALL the listed tags (AND-semantics).  Repeat the parameter for each tag (e.g., &#x60;?tag_filters&#x3D;production&amp;tag_filters&#x3D;llm&#x60;). 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -948,7 +1075,7 @@ export interface MetricsApiInterface {
     listMetricsRaw(requestParameters: ListMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalMetricsAPIListMetricsResponse>>;
 
     /**
-     * Retrieve a paginated list of evaluation metrics.
+     * Retrieve a paginated list of active metrics available in the requested workspace. Organization-owned copies of built-in metrics appear in this list. Metrics attached automatically by Coval may be absent from the list. For analytics, follow `next_page_token` until it is empty. If a result\'s metric ID is absent, request it with `GET /metrics/{metric_id}`. Availability depends on the metric\'s current state and the caller\'s access. 
      * List metrics
      */
     listMetrics(requestParameters: ListMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalMetricsAPIListMetricsResponse>;
@@ -1035,7 +1162,7 @@ export interface MetricsApiInterface {
     testMetricRequestOpts(requestParameters: TestMetricRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Trigger execution of a metric against one or more simulation outputs for testing purposes. This is an asynchronous operation that returns immediately.  Provide exactly one of `simulation_output_id` (single, deprecated) or `simulation_output_ids` (batch, up to 100 IDs per call). Batch requests are best-effort: individual simulation outputs that cannot be queued are reported in `results` with a non-`QUEUED` status instead of failing the whole call.  The response contains one entry per requested simulation output in `results`, each with its own `status` and, when queued, a `metric_output_ulid`.  **Retrieving results:** for each queued entry, poll `GET /v1/conversations/simulated/{simulation_id}/metrics/{metric_output_id}` using the entry\'s `simulation_output_id` as `simulation_id` and its 26-char `metric_output_ulid` as `metric_output_id`. The response includes a `status` field (`IN QUEUE`, `IN PROGRESS`, `COMPLETED`, `FAILED`) — poll until it is terminal. Test results belong to the simulation they ran against, so they are not available on the conversations endpoint. 
+     * Trigger execution of a metric against one or more simulation outputs for testing purposes. This is an asynchronous operation that returns immediately.  Provide exactly one of `simulation_output_id` (single, deprecated) or `simulation_output_ids` (batch, up to 100 IDs per call). Batch requests are best-effort: individual simulation outputs that cannot be queued are reported in `results` with a non-`QUEUED` status instead of failing the whole call.  The response contains one entry per requested simulation output in `results`, each with its own `status` and, when queued, a `metric_output_ulid`.  To retrieve results, collect `metric_output_ulid` from each `QUEUED` entry in this operation\'s `results` array. Poll `POST /v1/metrics/outputs:batchGet` with those ULIDs in the request\'s `metric_output_ids` array. Match each entry in the response\'s `metric_outputs` array by `metric_output_id`. Poll while the output status is `IN QUEUE` or `IN PROGRESS`. Terminal statuses are `COMPLETED`, `FAILED`, `SKIPPED`, and `CANCELLED`. 
      * @summary Trigger test metric execution
      * @param {string} metricId The metric ID (22-character ShortUUID)
      * @param {CovalMetricsAPITestMetricRequest} covalMetricsAPITestMetricRequest 
@@ -1046,7 +1173,7 @@ export interface MetricsApiInterface {
     testMetricRaw(requestParameters: TestMetricRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalMetricsAPITestMetricResponse>>;
 
     /**
-     * Trigger execution of a metric against one or more simulation outputs for testing purposes. This is an asynchronous operation that returns immediately.  Provide exactly one of `simulation_output_id` (single, deprecated) or `simulation_output_ids` (batch, up to 100 IDs per call). Batch requests are best-effort: individual simulation outputs that cannot be queued are reported in `results` with a non-`QUEUED` status instead of failing the whole call.  The response contains one entry per requested simulation output in `results`, each with its own `status` and, when queued, a `metric_output_ulid`.  **Retrieving results:** for each queued entry, poll `GET /v1/conversations/simulated/{simulation_id}/metrics/{metric_output_id}` using the entry\'s `simulation_output_id` as `simulation_id` and its 26-char `metric_output_ulid` as `metric_output_id`. The response includes a `status` field (`IN QUEUE`, `IN PROGRESS`, `COMPLETED`, `FAILED`) — poll until it is terminal. Test results belong to the simulation they ran against, so they are not available on the conversations endpoint. 
+     * Trigger execution of a metric against one or more simulation outputs for testing purposes. This is an asynchronous operation that returns immediately.  Provide exactly one of `simulation_output_id` (single, deprecated) or `simulation_output_ids` (batch, up to 100 IDs per call). Batch requests are best-effort: individual simulation outputs that cannot be queued are reported in `results` with a non-`QUEUED` status instead of failing the whole call.  The response contains one entry per requested simulation output in `results`, each with its own `status` and, when queued, a `metric_output_ulid`.  To retrieve results, collect `metric_output_ulid` from each `QUEUED` entry in this operation\'s `results` array. Poll `POST /v1/metrics/outputs:batchGet` with those ULIDs in the request\'s `metric_output_ids` array. Match each entry in the response\'s `metric_outputs` array by `metric_output_id`. Poll while the output status is `IN QUEUE` or `IN PROGRESS`. Terminal statuses are `COMPLETED`, `FAILED`, `SKIPPED`, and `CANCELLED`. 
      * Trigger test metric execution
      */
     testMetric(requestParameters: TestMetricRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalMetricsAPITestMetricResponse>;
@@ -1240,6 +1367,71 @@ export class MetricsApi extends runtime.BaseAPI implements MetricsApiInterface {
      */
     async batchGetMetricOutputs(requestParameters: BatchGetMetricOutputsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalMetricsAPIMetricOutputCollection> {
         const response = await this.batchGetMetricOutputsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for copyMetricCatalogEntry without sending the request
+     */
+    async copyMetricCatalogEntryRequestOpts(requestParameters: CopyMetricCatalogEntryRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['entryId'] == null) {
+            throw new runtime.RequiredError(
+                'entryId',
+                'Required parameter "entryId" was null or undefined when calling copyMetricCatalogEntry().'
+            );
+        }
+
+        if (requestParameters['covalMetricCatalogAPICopyCatalogRequest'] == null) {
+            throw new runtime.RequiredError(
+                'covalMetricCatalogAPICopyCatalogRequest',
+                'Required parameter "covalMetricCatalogAPICopyCatalogRequest" was null or undefined when calling copyMetricCatalogEntry().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCovalWorkspaceId'] != null) {
+            headerParameters['X-Coval-Workspace-Id'] = String(requestParameters['xCovalWorkspaceId']);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-Key"] = await this.configuration.apiKey("X-API-Key"); // Coval_Metric_Catalog_API_ApiKeyAuth authentication
+        }
+
+
+        let urlPath = `/metrics/catalog/{entry_id}/copy`;
+        urlPath = urlPath.replace('{entry_id}', encodeURIComponent(String(requestParameters['entryId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CovalMetricCatalogAPICopyCatalogRequestToJSON(requestParameters['covalMetricCatalogAPICopyCatalogRequest']),
+        };
+    }
+
+    /**
+     * Requires metrics:write. Rechecks active status, preset and expected revision before creating a workspace metric with authenticated attribution and ordinary metric validation, including organization-specific model access, model compatibility and thinking support for the selected preset. A model requiring unavailable Enterprise access returns 403; an invalid runtime configuration returns 400. The selected Custom Trace and Catalog-backed configurations must satisfy their public type-specific validation. Agent Judge dependencies must be executable and visible in the target workspace and enable get_dependency_metric_outputs; registered built-in dependency aliases follow normal metric persistence. Unsupported public types or unavailable dependencies return 400 before saving. A changed entry returns 409; inspect the latest entry and confirm a fresh proposal. Does not attach the metric to an agent or change defaults.
+     * Copy a reviewed Catalog entry into the workspace
+     */
+    async copyMetricCatalogEntryRaw(requestParameters: CopyMetricCatalogEntryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CopyMetricCatalogEntry201Response>> {
+        const requestOptions = await this.copyMetricCatalogEntryRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => CopyMetricCatalogEntry201ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Requires metrics:write. Rechecks active status, preset and expected revision before creating a workspace metric with authenticated attribution and ordinary metric validation, including organization-specific model access, model compatibility and thinking support for the selected preset. A model requiring unavailable Enterprise access returns 403; an invalid runtime configuration returns 400. The selected Custom Trace and Catalog-backed configurations must satisfy their public type-specific validation. Agent Judge dependencies must be executable and visible in the target workspace and enable get_dependency_metric_outputs; registered built-in dependency aliases follow normal metric persistence. Unsupported public types or unavailable dependencies return 400 before saving. A changed entry returns 409; inspect the latest entry and confirm a fresh proposal. Does not attach the metric to an agent or change defaults.
+     * Copy a reviewed Catalog entry into the workspace
+     */
+    async copyMetricCatalogEntry(requestParameters: CopyMetricCatalogEntryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CopyMetricCatalogEntry201Response> {
+        const response = await this.copyMetricCatalogEntryRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -1789,7 +1981,7 @@ export class MetricsApi extends runtime.BaseAPI implements MetricsApiInterface {
     }
 
     /**
-     * Retrieve a specific metric by ID.
+     * Retrieve an accessible metric by ID. This can include automatically attached metrics referenced in evaluation results that do not appear in `GET /metrics`. 
      * Get metric
      */
     async getMetricRaw(requestParameters: GetMetricRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalMetricsAPIGetMetricResponse>> {
@@ -1800,7 +1992,7 @@ export class MetricsApi extends runtime.BaseAPI implements MetricsApiInterface {
     }
 
     /**
-     * Retrieve a specific metric by ID.
+     * Retrieve an accessible metric by ID. This can include automatically attached metrics referenced in evaluation results that do not appear in `GET /metrics`. 
      * Get metric
      */
     async getMetric(requestParameters: GetMetricRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalMetricsAPIGetMetricResponse> {
@@ -1943,6 +2135,61 @@ export class MetricsApi extends runtime.BaseAPI implements MetricsApiInterface {
      */
     async getMetricBaselineHistory(requestParameters: GetMetricBaselineHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalMetricsAPIBaselineHistoryResponse> {
         const response = await this.getMetricBaselineHistoryRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getMetricCatalogEntry without sending the request
+     */
+    async getMetricCatalogEntryRequestOpts(requestParameters: GetMetricCatalogEntryRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['entryId'] == null) {
+            throw new runtime.RequiredError(
+                'entryId',
+                'Required parameter "entryId" was null or undefined when calling getMetricCatalogEntry().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCovalWorkspaceId'] != null) {
+            headerParameters['X-Coval-Workspace-Id'] = String(requestParameters['xCovalWorkspaceId']);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-Key"] = await this.configuration.apiKey("X-API-Key"); // Coval_Metric_Catalog_API_ApiKeyAuth authentication
+        }
+
+
+        let urlPath = `/metrics/catalog/{entry_id}`;
+        urlPath = urlPath.replace('{entry_id}', encodeURIComponent(String(requestParameters['entryId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Requires metrics:read. Returns an active copyable entry whose manager has a supported public metric type. Inactive, deleted, unsupported, or non-copyable entries return 404, including in staging.
+     * Read an active Metric Catalog entry
+     */
+    async getMetricCatalogEntryRaw(requestParameters: GetMetricCatalogEntryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetMetricCatalogEntry200Response>> {
+        const requestOptions = await this.getMetricCatalogEntryRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetMetricCatalogEntry200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Requires metrics:read. Returns an active copyable entry whose manager has a supported public metric type. Inactive, deleted, unsupported, or non-copyable entries return 404, including in staging.
+     * Read an active Metric Catalog entry
+     */
+    async getMetricCatalogEntry(requestParameters: GetMetricCatalogEntryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetMetricCatalogEntry200Response> {
+        const response = await this.getMetricCatalogEntryRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -2116,6 +2363,65 @@ export class MetricsApi extends runtime.BaseAPI implements MetricsApiInterface {
      */
     async listMetricBaselines(requestParameters: ListMetricBaselinesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalMetricsAPIListMetricBaselinesResponse> {
         const response = await this.listMetricBaselinesRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for listMetricCatalogEntries without sending the request
+     */
+    async listMetricCatalogEntriesRequestOpts(requestParameters: ListMetricCatalogEntriesRequest): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        if (requestParameters['search'] != null) {
+            queryParameters['search'] = requestParameters['search'];
+        }
+
+        if (requestParameters['pageSize'] != null) {
+            queryParameters['page_size'] = requestParameters['pageSize'];
+        }
+
+        if (requestParameters['pageToken'] != null) {
+            queryParameters['page_token'] = requestParameters['pageToken'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCovalWorkspaceId'] != null) {
+            headerParameters['X-Coval-Workspace-Id'] = String(requestParameters['xCovalWorkspaceId']);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-Key"] = await this.configuration.apiKey("X-API-Key"); // Coval_Metric_Catalog_API_ApiKeyAuth authentication
+        }
+
+
+        let urlPath = `/metrics/catalog`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Requires metrics:read. Returns public descriptions and preset choices without private configurations. Only managers with a supported public metric type are exposed. Follow next_page_token with the same search, page size and workspace until it is null before concluding an entry is absent. Pages may contain fewer entries than page_size to stay within the response size limit. Each token expires 300 seconds after issuance and is bound to the authenticated organization/workspace, search and requested page_size. An invalid, expired or mismatched token returns 400; restart without a token. A changed Catalog returns 409; restart the search.
+     * Search active Metric Catalog entries
+     */
+    async listMetricCatalogEntriesRaw(requestParameters: ListMetricCatalogEntriesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalMetricCatalogAPIListCatalogResponse>> {
+        const requestOptions = await this.listMetricCatalogEntriesRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => CovalMetricCatalogAPIListCatalogResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Requires metrics:read. Returns public descriptions and preset choices without private configurations. Only managers with a supported public metric type are exposed. Follow next_page_token with the same search, page size and workspace until it is null before concluding an entry is absent. Pages may contain fewer entries than page_size to stay within the response size limit. Each token expires 300 seconds after issuance and is bound to the authenticated organization/workspace, search and requested page_size. An invalid, expired or mismatched token returns 400; restart without a token. A changed Catalog returns 409; restart the search.
+     * Search active Metric Catalog entries
+     */
+    async listMetricCatalogEntries(requestParameters: ListMetricCatalogEntriesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalMetricCatalogAPIListCatalogResponse> {
+        const response = await this.listMetricCatalogEntriesRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -2473,7 +2779,7 @@ export class MetricsApi extends runtime.BaseAPI implements MetricsApiInterface {
     }
 
     /**
-     * Retrieve a paginated list of evaluation metrics.
+     * Retrieve a paginated list of active metrics available in the requested workspace. Organization-owned copies of built-in metrics appear in this list. Metrics attached automatically by Coval may be absent from the list. For analytics, follow `next_page_token` until it is empty. If a result\'s metric ID is absent, request it with `GET /metrics/{metric_id}`. Availability depends on the metric\'s current state and the caller\'s access. 
      * List metrics
      */
     async listMetricsRaw(requestParameters: ListMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalMetricsAPIListMetricsResponse>> {
@@ -2484,7 +2790,7 @@ export class MetricsApi extends runtime.BaseAPI implements MetricsApiInterface {
     }
 
     /**
-     * Retrieve a paginated list of evaluation metrics.
+     * Retrieve a paginated list of active metrics available in the requested workspace. Organization-owned copies of built-in metrics appear in this list. Metrics attached automatically by Coval may be absent from the list. For analytics, follow `next_page_token` until it is empty. If a result\'s metric ID is absent, request it with `GET /metrics/{metric_id}`. Availability depends on the metric\'s current state and the caller\'s access. 
      * List metrics
      */
     async listMetrics(requestParameters: ListMetricsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalMetricsAPIListMetricsResponse> {
@@ -2687,7 +2993,7 @@ export class MetricsApi extends runtime.BaseAPI implements MetricsApiInterface {
     }
 
     /**
-     * Trigger execution of a metric against one or more simulation outputs for testing purposes. This is an asynchronous operation that returns immediately.  Provide exactly one of `simulation_output_id` (single, deprecated) or `simulation_output_ids` (batch, up to 100 IDs per call). Batch requests are best-effort: individual simulation outputs that cannot be queued are reported in `results` with a non-`QUEUED` status instead of failing the whole call.  The response contains one entry per requested simulation output in `results`, each with its own `status` and, when queued, a `metric_output_ulid`.  **Retrieving results:** for each queued entry, poll `GET /v1/conversations/simulated/{simulation_id}/metrics/{metric_output_id}` using the entry\'s `simulation_output_id` as `simulation_id` and its 26-char `metric_output_ulid` as `metric_output_id`. The response includes a `status` field (`IN QUEUE`, `IN PROGRESS`, `COMPLETED`, `FAILED`) — poll until it is terminal. Test results belong to the simulation they ran against, so they are not available on the conversations endpoint. 
+     * Trigger execution of a metric against one or more simulation outputs for testing purposes. This is an asynchronous operation that returns immediately.  Provide exactly one of `simulation_output_id` (single, deprecated) or `simulation_output_ids` (batch, up to 100 IDs per call). Batch requests are best-effort: individual simulation outputs that cannot be queued are reported in `results` with a non-`QUEUED` status instead of failing the whole call.  The response contains one entry per requested simulation output in `results`, each with its own `status` and, when queued, a `metric_output_ulid`.  To retrieve results, collect `metric_output_ulid` from each `QUEUED` entry in this operation\'s `results` array. Poll `POST /v1/metrics/outputs:batchGet` with those ULIDs in the request\'s `metric_output_ids` array. Match each entry in the response\'s `metric_outputs` array by `metric_output_id`. Poll while the output status is `IN QUEUE` or `IN PROGRESS`. Terminal statuses are `COMPLETED`, `FAILED`, `SKIPPED`, and `CANCELLED`. 
      * Trigger test metric execution
      */
     async testMetricRaw(requestParameters: TestMetricRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalMetricsAPITestMetricResponse>> {
@@ -2698,7 +3004,7 @@ export class MetricsApi extends runtime.BaseAPI implements MetricsApiInterface {
     }
 
     /**
-     * Trigger execution of a metric against one or more simulation outputs for testing purposes. This is an asynchronous operation that returns immediately.  Provide exactly one of `simulation_output_id` (single, deprecated) or `simulation_output_ids` (batch, up to 100 IDs per call). Batch requests are best-effort: individual simulation outputs that cannot be queued are reported in `results` with a non-`QUEUED` status instead of failing the whole call.  The response contains one entry per requested simulation output in `results`, each with its own `status` and, when queued, a `metric_output_ulid`.  **Retrieving results:** for each queued entry, poll `GET /v1/conversations/simulated/{simulation_id}/metrics/{metric_output_id}` using the entry\'s `simulation_output_id` as `simulation_id` and its 26-char `metric_output_ulid` as `metric_output_id`. The response includes a `status` field (`IN QUEUE`, `IN PROGRESS`, `COMPLETED`, `FAILED`) — poll until it is terminal. Test results belong to the simulation they ran against, so they are not available on the conversations endpoint. 
+     * Trigger execution of a metric against one or more simulation outputs for testing purposes. This is an asynchronous operation that returns immediately.  Provide exactly one of `simulation_output_id` (single, deprecated) or `simulation_output_ids` (batch, up to 100 IDs per call). Batch requests are best-effort: individual simulation outputs that cannot be queued are reported in `results` with a non-`QUEUED` status instead of failing the whole call.  The response contains one entry per requested simulation output in `results`, each with its own `status` and, when queued, a `metric_output_ulid`.  To retrieve results, collect `metric_output_ulid` from each `QUEUED` entry in this operation\'s `results` array. Poll `POST /v1/metrics/outputs:batchGet` with those ULIDs in the request\'s `metric_output_ids` array. Match each entry in the response\'s `metric_outputs` array by `metric_output_id`. Poll while the output status is `IN QUEUE` or `IN PROGRESS`. Terminal statuses are `COMPLETED`, `FAILED`, `SKIPPED`, and `CANCELLED`. 
      * Trigger test metric execution
      */
     async testMetric(requestParameters: TestMetricRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalMetricsAPITestMetricResponse> {

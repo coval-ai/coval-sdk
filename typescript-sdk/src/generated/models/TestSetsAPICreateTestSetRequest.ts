@@ -28,6 +28,12 @@ import {
  */
 export interface TestSetsAPICreateTestSetRequest {
     /**
+     * Instructions prepended to the test case prompt in the simulator system prompt. Omit or pass null or an empty string to leave the prompt unset.
+     * @type {string}
+     * @memberof TestSetsAPICreateTestSetRequest
+     */
+    prompt?: string | null;
+    /**
      * Initial cases saved atomically with the set. Omitted or [] creates an empty set; null is invalid.
      * @type {Array<TestSetsAPIInitialTestCaseInput>}
      * @memberof TestSetsAPICreateTestSetRequest
@@ -95,6 +101,7 @@ export function TestSetsAPICreateTestSetRequestFromJSONTyped(json: any, ignoreDi
     }
     return {
         
+        'prompt': json['prompt'] == null ? undefined : json['prompt'],
         'test_cases': json['test_cases'] == null ? undefined : ((json['test_cases'] as Array<any>).map(TestSetsAPIInitialTestCaseInputFromJSON)),
         'display_name': json['display_name'],
         'slug': json['slug'] == null ? undefined : json['slug'],
@@ -117,6 +124,7 @@ export function TestSetsAPICreateTestSetRequestToJSONTyped(value?: TestSetsAPICr
 
     return {
         
+        'prompt': value['prompt'],
         'test_cases': value['test_cases'] == null ? undefined : ((value['test_cases'] as Array<any>).map(TestSetsAPIInitialTestCaseInputToJSON)),
         'display_name': value['display_name'],
         'slug': value['slug'],

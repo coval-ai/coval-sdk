@@ -29,6 +29,7 @@ class TestSetsAPIUpdateTestSetRequest(BaseModel):
     """
     Update request. Only provided fields will be updated.
     """ # noqa: E501
+    prompt: Optional[StrictStr] = Field(default=None, description="Instructions prepended to the test case prompt in the simulator system prompt. Pass null or an empty string to clear it. Omit to leave it unchanged.")
     display_name: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=100)]] = Field(default=None, description="Human-readable test set name")
     slug: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=100)]] = Field(default=None, description="URL-friendly identifier containing only lowercase letters, numbers, dashes, and underscores")
     description: Optional[StrictStr] = Field(default=None, description="Test set description")
@@ -37,7 +38,7 @@ class TestSetsAPIUpdateTestSetRequest(BaseModel):
     parameters: Optional[Dict[str, Any]] = Field(default=None, description="Test case parameterization (null = don't update, {} = clear field)")
     tags: Optional[List[StrictStr]] = Field(default=None, description="Tags to associate with this test set. Null or omitted leaves tags unchanged. Pass [] to clear all tags.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["display_name", "slug", "description", "test_set_type", "test_set_metadata", "parameters", "tags"]
+    __properties: ClassVar[List[str]] = ["prompt", "display_name", "slug", "description", "test_set_type", "test_set_metadata", "parameters", "tags"]
 
     @field_validator('slug')
     def slug_validate_regular_expression(cls, value):
@@ -98,6 +99,11 @@ class TestSetsAPIUpdateTestSetRequest(BaseModel):
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
 
+        # set to None if prompt (nullable) is None
+        # and model_fields_set contains the field
+        if self.prompt is None and "prompt" in self.model_fields_set:
+            _dict['prompt'] = None
+
         # set to None if description (nullable) is None
         # and model_fields_set contains the field
         if self.description is None and "description" in self.model_fields_set:
@@ -120,6 +126,7 @@ class TestSetsAPIUpdateTestSetRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "prompt": obj.get("prompt"),
             "display_name": obj.get("display_name"),
             "slug": obj.get("slug"),
             "description": obj.get("description"),

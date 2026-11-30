@@ -146,9 +146,8 @@ export interface CovalPersonasAPICreatePersonaRequest {
      */
     interruption_rate?: CovalPersonasAPICreatePersonaRequestInterruptionRateEnum | null;
     /**
-     * Whether the persona follows interruption instructions in the test case or the
-     * persona prompt, interrupting the agent mid-utterance when one is met. Takes effect
-     * only for organizations with prompted interruptions enabled. Defaults to false.
+     * Enable Smart Interruptions for this persona in scenario-based voice tests.
+     * Describe when the persona should interrupt in the test-case prompt.
      * 
      * @type {boolean}
      * @memberof CovalPersonasAPICreatePersonaRequest

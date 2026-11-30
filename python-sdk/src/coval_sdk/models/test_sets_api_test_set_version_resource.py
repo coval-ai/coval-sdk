@@ -29,6 +29,7 @@ class TestSetsAPITestSetVersionResource(BaseModel):
     """
     A prior, displaced snapshot of a test set's content (config + test-case grid).
     """ # noqa: E501
+    prompt: Optional[StrictStr] = Field(default=None, description="Instructions prepended to the test case prompt in the simulator system prompt. Null means this version has no shared instructions.")
     name: StrictStr = Field(description="Resource name")
     ulid: StrictStr = Field(description="Version identifier (26-char ULID)")
     version_number: StrictInt = Field(description="Per-test-set monotonic version number, 1-based")
@@ -41,7 +42,7 @@ class TestSetsAPITestSetVersionResource(BaseModel):
     created_by: StrictStr = Field(description="Who created this version (user ULID)")
     create_time: Optional[datetime] = Field(default=None, description="When this version became current")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["name", "ulid", "version_number", "change_type", "label", "test_set_metadata", "parameters", "test_set_type", "test_cases", "created_by", "create_time"]
+    __properties: ClassVar[List[str]] = ["prompt", "name", "ulid", "version_number", "change_type", "label", "test_set_metadata", "parameters", "test_set_type", "test_cases", "created_by", "create_time"]
 
     @field_validator('change_type')
     def change_type_validate_enum(cls, value):
@@ -96,6 +97,11 @@ class TestSetsAPITestSetVersionResource(BaseModel):
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
 
+        # set to None if prompt (nullable) is None
+        # and model_fields_set contains the field
+        if self.prompt is None and "prompt" in self.model_fields_set:
+            _dict['prompt'] = None
+
         # set to None if label (nullable) is None
         # and model_fields_set contains the field
         if self.label is None and "label" in self.model_fields_set:
@@ -123,6 +129,7 @@ class TestSetsAPITestSetVersionResource(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "prompt": obj.get("prompt"),
             "name": obj.get("name"),
             "ulid": obj.get("ulid"),
             "version_number": obj.get("version_number"),
