@@ -28,7 +28,7 @@ import {
  */
 export interface TestSetsAPICreateTestSetRequest {
     /**
-     * Instructions prepended to the test case prompt in the simulator system prompt. Omit or pass null or an empty string to leave the prompt unset.
+     * Instructions prepended to the test case prompt in the simulator system prompt. Omit or pass null or an empty string to leave the prompt unset. Max 10,000 characters.
      * @type {string}
      * @memberof TestSetsAPICreateTestSetRequest
      */

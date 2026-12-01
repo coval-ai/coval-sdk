@@ -20,7 +20,7 @@ import { mapValues } from '../runtime.js';
  */
 export interface TestSetsAPIUpdateTestSetRequest {
     /**
-     * Instructions prepended to the test case prompt in the simulator system prompt. Pass null or an empty string to clear it. Omit to leave it unchanged.
+     * Instructions prepended to the test case prompt in the simulator system prompt. Pass null or an empty string to clear it. Omit to leave it unchanged. Max 10,000 characters.
      * @type {string}
      * @memberof TestSetsAPIUpdateTestSetRequest
      */

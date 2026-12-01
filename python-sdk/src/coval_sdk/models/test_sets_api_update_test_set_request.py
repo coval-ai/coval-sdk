@@ -29,7 +29,7 @@ class TestSetsAPIUpdateTestSetRequest(BaseModel):
     """
     Update request. Only provided fields will be updated.
     """ # noqa: E501
-    prompt: Optional[StrictStr] = Field(default=None, description="Instructions prepended to the test case prompt in the simulator system prompt. Pass null or an empty string to clear it. Omit to leave it unchanged.")
+    prompt: Optional[Annotated[str, Field(strict=True, max_length=10000)]] = Field(default=None, description="Instructions prepended to the test case prompt in the simulator system prompt. Pass null or an empty string to clear it. Omit to leave it unchanged. Max 10,000 characters.")
     display_name: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=100)]] = Field(default=None, description="Human-readable test set name")
     slug: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=100)]] = Field(default=None, description="URL-friendly identifier containing only lowercase letters, numbers, dashes, and underscores")
     description: Optional[StrictStr] = Field(default=None, description="Test set description")

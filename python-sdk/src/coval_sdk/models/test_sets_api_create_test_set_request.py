@@ -30,7 +30,7 @@ class TestSetsAPICreateTestSetRequest(BaseModel):
     """
     Request body for creating a test set
     """ # noqa: E501
-    prompt: Optional[StrictStr] = Field(default=None, description="Instructions prepended to the test case prompt in the simulator system prompt. Omit or pass null or an empty string to leave the prompt unset.")
+    prompt: Optional[Annotated[str, Field(strict=True, max_length=10000)]] = Field(default=None, description="Instructions prepended to the test case prompt in the simulator system prompt. Omit or pass null or an empty string to leave the prompt unset. Max 10,000 characters.")
     test_cases: Optional[Annotated[List[TestSetsAPIInitialTestCaseInput], Field(max_length=50)]] = Field(default=None, description="Initial cases saved atomically with the set. Omitted or [] creates an empty set; null is invalid.")
     display_name: Annotated[str, Field(min_length=1, strict=True, max_length=100)] = Field(description="Human-readable test set name")
     slug: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=100)]] = Field(default=None, description="URL-friendly identifier containing only lowercase letters, numbers, dashes, and underscores (auto-generated from display_name if not provided)")
