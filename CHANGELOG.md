@@ -1,6 +1,20 @@
 # CHANGELOG
 
 
+## v0.9.55 (2026-12-07)
+
+### Bug Fixes
+
+- **sdks**: Regenerate from published OpenAPI specs
+  ([`b347a7d`](https://github.com/coval-ai/coval-sdk/commit/b347a7df77f626546196f0f6d3ce6fca8d42755d))
+
+### Chores
+
+- **sdks**: Preserve alert condition model exports [COVAL-10257]
+  ([#15](https://github.com/coval-ai/coval-sdk/pull/15),
+  [`ce2cb66`](https://github.com/coval-ai/coval-sdk/commit/ce2cb66ba2ca45f2efc93f5a27918be44c3a6fb6))
+
+
 ## v0.9.54 (2026-12-02)
 
 ### Bug Fixes
