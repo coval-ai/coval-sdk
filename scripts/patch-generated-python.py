@@ -35,6 +35,18 @@ API_IMPORT = re.compile(
 
 COMPATIBILITY_MODEL_ALIASES = (
   (
+    "coval_alerts_api_alert_event_resource_condition_results_inner",
+    "CovalAlertsAPIAlertEventResourceConditionResultsInner",
+    "coval_alerts_api_monitor_condition_result",
+    "CovalAlertsAPIMonitorConditionResult",
+  ),
+  (
+    "coval_alerts_api_alert_event_resource_condition_results_inner_computed_value",
+    "CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValue",
+    "coval_alerts_api_monitor_condition_result_computed_value",
+    "CovalAlertsAPIMonitorConditionResultComputedValue",
+  ),
+  (
     "coval_metrics_api_error_response_error_details_inner",
     "CovalMetricsAPIErrorResponseErrorDetailsInner",
     "coval_alerts_api_error_response_error_details_inner",

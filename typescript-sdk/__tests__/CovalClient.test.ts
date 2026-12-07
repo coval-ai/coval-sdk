@@ -1,7 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
+  CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValueFromJSON,
+  CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValueToJSON,
+  CovalAlertsAPIAlertEventResourceConditionResultsInnerOperatorEnum,
   CovalApiError,
   CovalClient,
+  CovalMonitorsAPIMonitorEventResourceConditionResultsInnerComputedValueFromJSON,
+  CovalMonitorsAPIMonitorEventResourceConditionResultsInnerComputedValueToJSON,
   CovalNetworkError,
   createRetryingFetch,
   createTransportStats,
@@ -82,6 +87,21 @@ describe('apiKeyAuthMiddleware', () => {
     for (const [oldName, newName] of compatibilityPairs) {
       expect(modelExports.get(oldName)).toBeTypeOf('function');
       expect(modelExports.get(newName)).toBeTypeOf('function');
+    }
+  });
+
+  it('preserves historical alert and monitor condition exports and scalar conversions', () => {
+    expect(Object.values(CovalAlertsAPIAlertEventResourceConditionResultsInnerOperatorEnum))
+      .toEqual(['GT', 'GTE', 'LT', 'LTE', 'EQ', 'NEQ']);
+    for (const value of [0, '', 'OK', null, undefined]) {
+      expect(CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValueFromJSON(value))
+        .toBe(value);
+      expect(CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValueToJSON(value))
+        .toBe(value);
+      expect(CovalMonitorsAPIMonitorEventResourceConditionResultsInnerComputedValueFromJSON(value))
+        .toBe(value);
+      expect(CovalMonitorsAPIMonitorEventResourceConditionResultsInnerComputedValueToJSON(value))
+        .toBe(value);
     }
   });
 

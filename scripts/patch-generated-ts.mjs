@@ -21,8 +21,21 @@ const APIS_INDEX = resolve(GENERATED_ROOT, 'apis/index.ts');
 const MODELS_DIR = resolve(GENERATED_ROOT, 'models');
 const MODELS_INDEX = resolve(MODELS_DIR, 'index.ts');
 const CLIENT = resolve(repoRoot, 'typescript-sdk/src/CovalClient.ts');
+const ALERT_CONDITION_RESULT = 'CovalAlertsAPIMonitorConditionResult';
+const ALERT_COMPUTED_VALUE = `${ALERT_CONDITION_RESULT}ComputedValue`;
 
 const COMPATIBILITY_MODEL_ALIASES = [
+  [
+    'CovalAlertsAPIAlertEventResourceConditionResultsInner',
+    ALERT_CONDITION_RESULT,
+    {
+      extraExport: "export { CovalAlertsAPIConditionOperator as CovalAlertsAPIAlertEventResourceConditionResultsInnerOperatorEnum } from './CovalAlertsAPIConditionOperator.js';",
+    },
+  ],
+  [
+    'CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValue',
+    ALERT_COMPUTED_VALUE,
+  ],
   [
     'CovalMetricsAPIErrorResponseErrorDetailsInner',
     'CovalAlertsAPIErrorResponseErrorDetailsInner',
@@ -31,10 +44,12 @@ const COMPATIBILITY_MODEL_ALIASES = [
   [
     'CovalMonitorsAPIMonitorEventResourceConditionResultsInner',
     'CovalAlertsAPIAlertEventResourceConditionResultsInner',
+    { preferredTarget: ALERT_CONDITION_RESULT },
   ],
   [
     'CovalMonitorsAPIMonitorEventResourceConditionResultsInnerComputedValue',
     'CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValue',
+    { preferredTarget: ALERT_COMPUTED_VALUE },
   ],
   [
     'CovalMonitorsAPIMonitorEventResourceDispatchedChannelsInner',
@@ -112,13 +127,16 @@ function patchCompatibilityModelAliases() {
   let modelsIndex = readFileSync(MODELS_INDEX, 'utf8');
   let patched = 0;
 
-  for (const [oldName, newName] of COMPATIBILITY_MODEL_ALIASES) {
+  for (const [oldName, defaultTarget, { preferredTarget, extraExport } = {}] of COMPATIBILITY_MODEL_ALIASES) {
     const oldFile = join(MODELS_DIR, `${oldName}.ts`);
-    const newFile = join(MODELS_DIR, `${newName}.ts`);
     const indexExport = `export * from './${oldName}.js';`;
 
     if (readOptionalGeneratedFile(oldFile) === null) {
-      const targetContents = readOptionalGeneratedFile(newFile);
+      const preferredFile = preferredTarget && join(MODELS_DIR, `${preferredTarget}.ts`);
+      const preferredContents = preferredFile ? readOptionalGeneratedFile(preferredFile) : null;
+      const newName = preferredContents === null ? defaultTarget : preferredTarget;
+      const newFile = join(MODELS_DIR, `${newName}.ts`);
+      const targetContents = preferredContents ?? readOptionalGeneratedFile(newFile);
       if (targetContents === null) {
         throw new Error(`Compatibility target does not exist: ${newFile}`);
       }
@@ -161,6 +179,7 @@ function patchCompatibilityModelAliases() {
           `} from './${newName}.js';`,
         );
       }
+      if (extraExport) lines.push(extraExport);
       createGeneratedFile(oldFile, `${lines.join('\n')}\n`);
       patched += 1;
     }
