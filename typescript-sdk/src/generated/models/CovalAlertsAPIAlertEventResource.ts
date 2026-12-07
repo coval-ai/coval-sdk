@@ -20,13 +20,6 @@ import {
     CovalAlertsAPIAlertEventOutcomeToJSON,
     CovalAlertsAPIAlertEventOutcomeToJSONTyped,
 } from './CovalAlertsAPIAlertEventOutcome.js';
-import type { CovalAlertsAPIAlertEventResourceConditionResultsInner } from './CovalAlertsAPIAlertEventResourceConditionResultsInner.js';
-import {
-    CovalAlertsAPIAlertEventResourceConditionResultsInnerFromJSON,
-    CovalAlertsAPIAlertEventResourceConditionResultsInnerFromJSONTyped,
-    CovalAlertsAPIAlertEventResourceConditionResultsInnerToJSON,
-    CovalAlertsAPIAlertEventResourceConditionResultsInnerToJSONTyped,
-} from './CovalAlertsAPIAlertEventResourceConditionResultsInner.js';
 import type { CovalAlertsAPIAlertEventResourceDispatchedChannelsInner } from './CovalAlertsAPIAlertEventResourceDispatchedChannelsInner.js';
 import {
     CovalAlertsAPIAlertEventResourceDispatchedChannelsInnerFromJSON,
@@ -34,6 +27,13 @@ import {
     CovalAlertsAPIAlertEventResourceDispatchedChannelsInnerToJSON,
     CovalAlertsAPIAlertEventResourceDispatchedChannelsInnerToJSONTyped,
 } from './CovalAlertsAPIAlertEventResourceDispatchedChannelsInner.js';
+import type { CovalAlertsAPIMonitorConditionResult } from './CovalAlertsAPIMonitorConditionResult.js';
+import {
+    CovalAlertsAPIMonitorConditionResultFromJSON,
+    CovalAlertsAPIMonitorConditionResultFromJSONTyped,
+    CovalAlertsAPIMonitorConditionResultToJSON,
+    CovalAlertsAPIMonitorConditionResultToJSONTyped,
+} from './CovalAlertsAPIMonitorConditionResult.js';
 
 /**
  * 
@@ -67,10 +67,10 @@ export interface CovalAlertsAPIAlertEventResource {
     outcome: CovalAlertsAPIAlertEventOutcome;
     /**
      * Per-condition evaluation results
-     * @type {Array<CovalAlertsAPIAlertEventResourceConditionResultsInner>}
+     * @type {Array<CovalAlertsAPIMonitorConditionResult>}
      * @memberof CovalAlertsAPIAlertEventResource
      */
-    condition_results?: Array<CovalAlertsAPIAlertEventResourceConditionResultsInner>;
+    condition_results?: Array<CovalAlertsAPIMonitorConditionResult>;
     /**
      * Per-channel dispatch results
      * @type {Array<CovalAlertsAPIAlertEventResourceDispatchedChannelsInner>}
@@ -119,7 +119,7 @@ export function CovalAlertsAPIAlertEventResourceFromJSONTyped(json: any, ignoreD
         'alert_ulid': json['alert_ulid'],
         'run_id': json['run_id'],
         'outcome': CovalAlertsAPIAlertEventOutcomeFromJSON(json['outcome']),
-        'condition_results': json['condition_results'] == null ? undefined : ((json['condition_results'] as Array<any>).map(CovalAlertsAPIAlertEventResourceConditionResultsInnerFromJSON)),
+        'condition_results': json['condition_results'] == null ? undefined : ((json['condition_results'] as Array<any>).map(CovalAlertsAPIMonitorConditionResultFromJSON)),
         'dispatched_channels': json['dispatched_channels'] == null ? undefined : ((json['dispatched_channels'] as Array<any>).map(CovalAlertsAPIAlertEventResourceDispatchedChannelsInnerFromJSON)),
         'message_sent': json['message_sent'] == null ? undefined : json['message_sent'],
         'created_at': (new Date(json['created_at'])),
@@ -141,7 +141,7 @@ export function CovalAlertsAPIAlertEventResourceToJSONTyped(value?: CovalAlertsA
         'alert_ulid': value['alert_ulid'],
         'run_id': value['run_id'],
         'outcome': CovalAlertsAPIAlertEventOutcomeToJSON(value['outcome']),
-        'condition_results': value['condition_results'] == null ? undefined : ((value['condition_results'] as Array<any>).map(CovalAlertsAPIAlertEventResourceConditionResultsInnerToJSON)),
+        'condition_results': value['condition_results'] == null ? undefined : ((value['condition_results'] as Array<any>).map(CovalAlertsAPIMonitorConditionResultToJSON)),
         'dispatched_channels': value['dispatched_channels'] == null ? undefined : ((value['dispatched_channels'] as Array<any>).map(CovalAlertsAPIAlertEventResourceDispatchedChannelsInnerToJSON)),
         'message_sent': value['message_sent'],
         'created_at': value['created_at'].toISOString(),

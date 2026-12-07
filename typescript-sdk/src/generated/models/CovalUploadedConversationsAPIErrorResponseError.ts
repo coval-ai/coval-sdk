@@ -57,7 +57,8 @@ export const CovalUploadedConversationsAPIErrorResponseErrorCodeEnum = {
     NotFound: 'NOT_FOUND',
     AlreadyExists: 'ALREADY_EXISTS',
     PayloadTooLarge: 'PAYLOAD_TOO_LARGE',
-    InternalError: 'INTERNAL_ERROR'
+    InternalError: 'INTERNAL_ERROR',
+    Internal: 'INTERNAL'
 } as const;
 export type CovalUploadedConversationsAPIErrorResponseErrorCodeEnum = typeof CovalUploadedConversationsAPIErrorResponseErrorCodeEnum[keyof typeof CovalUploadedConversationsAPIErrorResponseErrorCodeEnum];
 

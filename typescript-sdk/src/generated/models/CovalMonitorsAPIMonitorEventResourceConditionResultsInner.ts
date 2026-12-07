@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime.js';
-import type { CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValue } from './CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValue.js';
+import type { CovalAlertsAPIMonitorConditionResultComputedValue } from './CovalAlertsAPIMonitorConditionResultComputedValue.js';
 import {
-    CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValueFromJSON,
-    CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValueFromJSONTyped,
-    CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValueToJSON,
-    CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValueToJSONTyped,
-} from './CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValue.js';
+    CovalAlertsAPIMonitorConditionResultComputedValueFromJSON,
+    CovalAlertsAPIMonitorConditionResultComputedValueFromJSONTyped,
+    CovalAlertsAPIMonitorConditionResultComputedValueToJSON,
+    CovalAlertsAPIMonitorConditionResultComputedValueToJSONTyped,
+} from './CovalAlertsAPIMonitorConditionResultComputedValue.js';
 
 /**
  * 
@@ -47,16 +47,16 @@ export interface CovalMonitorsAPIMonitorEventResourceConditionResultsInner {
     aggregation?: string;
     /**
      * 
-     * @type {CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValue}
+     * @type {CovalAlertsAPIMonitorConditionResultComputedValue}
      * @memberof CovalMonitorsAPIMonitorEventResourceConditionResultsInner
      */
-    computed_value?: CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValue | null;
+    computed_value?: CovalAlertsAPIMonitorConditionResultComputedValue | null;
     /**
      * 
-     * @type {CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValue}
+     * @type {CovalAlertsAPIMonitorConditionResultComputedValue}
      * @memberof CovalMonitorsAPIMonitorEventResourceConditionResultsInner
      */
-    threshold?: CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValue | null;
+    threshold?: CovalAlertsAPIMonitorConditionResultComputedValue | null;
     /**
      * 
      * @type {string}
@@ -91,8 +91,8 @@ export function CovalMonitorsAPIMonitorEventResourceConditionResultsInnerFromJSO
         'metric_id': json['metric_id'] == null ? undefined : json['metric_id'],
         'metric_display_name': json['metric_display_name'] == null ? undefined : json['metric_display_name'],
         'aggregation': json['aggregation'] == null ? undefined : json['aggregation'],
-        'computed_value': json['computed_value'] == null ? undefined : CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValueFromJSON(json['computed_value']),
-        'threshold': json['threshold'] == null ? undefined : CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValueFromJSON(json['threshold']),
+        'computed_value': json['computed_value'] == null ? undefined : CovalAlertsAPIMonitorConditionResultComputedValueFromJSON(json['computed_value']),
+        'threshold': json['threshold'] == null ? undefined : CovalAlertsAPIMonitorConditionResultComputedValueFromJSON(json['threshold']),
         'operator': json['operator'] == null ? undefined : json['operator'],
         'met': json['met'] == null ? undefined : json['met'],
     };
@@ -112,8 +112,8 @@ export function CovalMonitorsAPIMonitorEventResourceConditionResultsInnerToJSONT
         'metric_id': value['metric_id'],
         'metric_display_name': value['metric_display_name'],
         'aggregation': value['aggregation'],
-        'computed_value': CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValueToJSON(value['computed_value']),
-        'threshold': CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValueToJSON(value['threshold']),
+        'computed_value': CovalAlertsAPIMonitorConditionResultComputedValueToJSON(value['computed_value']),
+        'threshold': CovalAlertsAPIMonitorConditionResultComputedValueToJSON(value['threshold']),
         'operator': value['operator'],
         'met': value['met'],
     };

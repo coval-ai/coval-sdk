@@ -20,6 +20,13 @@ import {
     CovalAlertsAPIConditionOperatorToJSON,
     CovalAlertsAPIConditionOperatorToJSONTyped,
 } from './CovalAlertsAPIConditionOperator.js';
+import type { CovalAlertsAPIAlertSimulationStatus } from './CovalAlertsAPIAlertSimulationStatus.js';
+import {
+    CovalAlertsAPIAlertSimulationStatusFromJSON,
+    CovalAlertsAPIAlertSimulationStatusFromJSONTyped,
+    CovalAlertsAPIAlertSimulationStatusToJSON,
+    CovalAlertsAPIAlertSimulationStatusToJSONTyped,
+} from './CovalAlertsAPIAlertSimulationStatus.js';
 import type { CovalAlertsAPIBaselineDeviationDirection } from './CovalAlertsAPIBaselineDeviationDirection.js';
 import {
     CovalAlertsAPIBaselineDeviationDirectionFromJSON,
@@ -48,7 +55,7 @@ export interface CovalAlertsAPIAlertCondition {
      */
     ulid: string;
     /**
-     * ULID of the metric to evaluate. Null for JOB_SUCCESS conditions.
+     * ULID of the metric to evaluate. Null for JOB_SUCCESS and SIMULATION_STATUS conditions.
      * @type {string}
      * @memberof CovalAlertsAPIAlertCondition
      */
@@ -65,6 +72,12 @@ export interface CovalAlertsAPIAlertCondition {
      * @memberof CovalAlertsAPIAlertCondition
      */
     operator: CovalAlertsAPIConditionOperator;
+    /**
+     * 
+     * @type {CovalAlertsAPIAlertSimulationStatus}
+     * @memberof CovalAlertsAPIAlertCondition
+     */
+    simulation_status?: CovalAlertsAPIAlertSimulationStatus | null;
     /**
      * Numeric threshold
      * @type {number}
@@ -163,6 +176,7 @@ export function CovalAlertsAPIAlertConditionFromJSONTyped(json: any, ignoreDiscr
         'metric_id': json['metric_id'] == null ? undefined : json['metric_id'],
         'aggregation': CovalAlertsAPIConditionAggregationFromJSON(json['aggregation']),
         'operator': CovalAlertsAPIConditionOperatorFromJSON(json['operator']),
+        'simulation_status': json['simulation_status'] == null ? undefined : CovalAlertsAPIAlertSimulationStatusFromJSON(json['simulation_status']),
         'threshold_float': json['threshold_float'] == null ? undefined : json['threshold_float'],
         'threshold_string': json['threshold_string'] == null ? undefined : json['threshold_string'],
         'window_size_days': json['window_size_days'] == null ? undefined : json['window_size_days'],
@@ -191,6 +205,7 @@ export function CovalAlertsAPIAlertConditionToJSONTyped(value?: CovalAlertsAPIAl
         'metric_id': value['metric_id'],
         'aggregation': CovalAlertsAPIConditionAggregationToJSON(value['aggregation']),
         'operator': CovalAlertsAPIConditionOperatorToJSON(value['operator']),
+        'simulation_status': CovalAlertsAPIAlertSimulationStatusToJSON(value['simulation_status']),
         'threshold_float': value['threshold_float'],
         'threshold_string': value['threshold_string'],
         'window_size_days': value['window_size_days'],

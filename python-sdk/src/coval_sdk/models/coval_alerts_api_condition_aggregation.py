@@ -21,7 +21,7 @@ from typing_extensions import Self
 
 class CovalAlertsAPIConditionAggregation(str, Enum):
     """
-    Aggregation mode for a condition. - SINGLE: Per-simulation value (average across sim outputs) - RUN_AVERAGE: Average from pre-computed run aggregate - RUN_FRACTION: Fraction matching a string value in the run - JOB_SUCCESS: Whether the run completed successfully - BASELINE_DEVIATION: Fraction of values that deviate from a metric baseline 
+    Aggregation mode for a condition. - SINGLE: Per-simulation value (average across sim outputs) - RUN_AVERAGE: Average from pre-computed run aggregate - RUN_FRACTION: Fraction matching a string value in the run - JOB_SUCCESS: Whether the run completed successfully - BASELINE_DEVIATION: Fraction of values that deviate from a metric baseline - SIMULATION_STATUS: At run wrap-up, at least one Completed, Failed, or Cancelled simulation has (EQ) or does not have (NEQ) the configured execution status. Other statuses are ignored; an empty set never matches. 
     """
 
     """
@@ -32,6 +32,7 @@ class CovalAlertsAPIConditionAggregation(str, Enum):
     RUN_FRACTION = 'RUN_FRACTION'
     JOB_SUCCESS = 'JOB_SUCCESS'
     BASELINE_DEVIATION = 'BASELINE_DEVIATION'
+    SIMULATION_STATUS = 'SIMULATION_STATUS'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

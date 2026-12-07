@@ -2199,7 +2199,7 @@ class SimulatedConversationsApi:
     ) -> CovalSimulatedConversationsAPIResimulateSimulatedConversationResponse:
         """Rerun a simulation
 
-        Requeue a single existing simulation to run again in place. The currently visible result for this simulation will be overwritten when the rerun completes. The rerun executes the agent's current configuration, while the persona prompt and test case parameters recorded on the original run are preserved. 
+        Rerun one simulated conversation in place after the conversation and its parent run have finished. The new result replaces the previous result under the same simulation ID. Changes to the agent, persona, or test case can affect the rerun. 
 
         :param simulation_id: The simulation ID to rerun (required)
         :type simulation_id: str
@@ -2275,7 +2275,7 @@ class SimulatedConversationsApi:
     ) -> ApiResponse[CovalSimulatedConversationsAPIResimulateSimulatedConversationResponse]:
         """Rerun a simulation
 
-        Requeue a single existing simulation to run again in place. The currently visible result for this simulation will be overwritten when the rerun completes. The rerun executes the agent's current configuration, while the persona prompt and test case parameters recorded on the original run are preserved. 
+        Rerun one simulated conversation in place after the conversation and its parent run have finished. The new result replaces the previous result under the same simulation ID. Changes to the agent, persona, or test case can affect the rerun. 
 
         :param simulation_id: The simulation ID to rerun (required)
         :type simulation_id: str
@@ -2351,7 +2351,7 @@ class SimulatedConversationsApi:
     ) -> RESTResponseType:
         """Rerun a simulation
 
-        Requeue a single existing simulation to run again in place. The currently visible result for this simulation will be overwritten when the rerun completes. The rerun executes the agent's current configuration, while the persona prompt and test case parameters recorded on the original run are preserved. 
+        Rerun one simulated conversation in place after the conversation and its parent run have finished. The new result replaces the previous result under the same simulation ID. Changes to the agent, persona, or test case can affect the rerun. 
 
         :param simulation_id: The simulation ID to rerun (required)
         :type simulation_id: str

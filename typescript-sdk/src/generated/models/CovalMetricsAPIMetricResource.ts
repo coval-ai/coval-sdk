@@ -243,6 +243,12 @@ export interface CovalMetricsAPIMetricResource {
      */
     min_pause_duration_seconds?: number | null;
     /**
+     * Target clip duration for Tazo audio judges. Null uses the 10-second default. A shorter provider limit or remaining audio can shorten a clip.
+     * @type {number}
+     * @memberof CovalMetricsAPIMetricResource
+     */
+    tazo_window_seconds?: number | null;
+    /**
      * 
      * @type {number}
      * @memberof CovalMetricsAPIMetricResource
@@ -699,6 +705,7 @@ export function CovalMetricsAPIMetricResourceFromJSONTyped(json: any, ignoreDisc
         'regex_pattern': json['regex_pattern'] == null ? undefined : json['regex_pattern'],
         'role': json['role'] == null ? undefined : json['role'],
         'min_pause_duration_seconds': json['min_pause_duration_seconds'] == null ? undefined : json['min_pause_duration_seconds'],
+        'tazo_window_seconds': json['tazo_window_seconds'] == null ? undefined : json['tazo_window_seconds'],
         'max_silence_duration_seconds': json['max_silence_duration_seconds'] == null ? undefined : json['max_silence_duration_seconds'],
         'min_silence_gap_seconds': json['min_silence_gap_seconds'] == null ? undefined : json['min_silence_gap_seconds'],
         'frequency_threshold': json['frequency_threshold'] == null ? undefined : json['frequency_threshold'],
@@ -781,6 +788,7 @@ export function CovalMetricsAPIMetricResourceToJSONTyped(value?: Omit<CovalMetri
         'regex_pattern': value['regex_pattern'],
         'role': value['role'],
         'min_pause_duration_seconds': value['min_pause_duration_seconds'],
+        'tazo_window_seconds': value['tazo_window_seconds'],
         'max_silence_duration_seconds': value['max_silence_duration_seconds'],
         'min_silence_gap_seconds': value['min_silence_gap_seconds'],
         'frequency_threshold': value['frequency_threshold'],

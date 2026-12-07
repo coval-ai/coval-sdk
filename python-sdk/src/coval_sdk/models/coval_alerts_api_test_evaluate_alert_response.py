@@ -20,6 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from coval_sdk.models.coval_alerts_api_monitor_condition_result import CovalAlertsAPIMonitorConditionResult
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -32,7 +33,7 @@ class CovalAlertsAPITestEvaluateAlertResponse(BaseModel):
     run_id: StrictStr = Field(description="Run that was evaluated")
     triggered: StrictBool = Field(description="Whether the alert would have triggered")
     suppressed: Optional[StrictBool] = Field(default=False, description="Whether cooldown would have suppressed the trigger")
-    condition_results: Optional[List[Dict[str, Any]]] = Field(default=None, description="Per-condition evaluation results")
+    condition_results: Optional[List[CovalAlertsAPIMonitorConditionResult]] = Field(default=None, description="Per-condition evaluation results")
     dispatch_results: Optional[List[Dict[str, Any]]] = Field(default=None, description="Empty for dry-run (no dispatching)")
     message: Optional[StrictStr] = Field(default=None, description="Generated notification message")
     additional_properties: Dict[str, Any] = {}
@@ -79,6 +80,13 @@ class CovalAlertsAPITestEvaluateAlertResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in condition_results (list)
+        _items = []
+        if self.condition_results:
+            for _item_condition_results in self.condition_results:
+                if _item_condition_results:
+                    _items.append(_item_condition_results.to_dict())
+            _dict['condition_results'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -100,7 +108,7 @@ class CovalAlertsAPITestEvaluateAlertResponse(BaseModel):
             "run_id": obj.get("run_id"),
             "triggered": obj.get("triggered"),
             "suppressed": obj.get("suppressed") if obj.get("suppressed") is not None else False,
-            "condition_results": obj.get("condition_results"),
+            "condition_results": [CovalAlertsAPIMonitorConditionResult.from_dict(_item) for _item in obj["condition_results"]] if obj.get("condition_results") is not None else None,
             "dispatch_results": obj.get("dispatch_results"),
             "message": obj.get("message")
         })

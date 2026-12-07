@@ -20,7 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from coval_sdk.models.coval_alerts_api_alert_event_resource_condition_results_inner_computed_value import CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValue
+from coval_sdk.models.coval_alerts_api_monitor_condition_result_computed_value import CovalAlertsAPIMonitorConditionResultComputedValue
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -32,8 +32,8 @@ class CovalMonitorsAPIMonitorEventResourceConditionResultsInner(BaseModel):
     metric_id: Optional[StrictStr] = None
     metric_display_name: Optional[StrictStr] = None
     aggregation: Optional[StrictStr] = None
-    computed_value: Optional[CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValue] = None
-    threshold: Optional[CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValue] = None
+    computed_value: Optional[CovalAlertsAPIMonitorConditionResultComputedValue] = None
+    threshold: Optional[CovalAlertsAPIMonitorConditionResultComputedValue] = None
     operator: Optional[StrictStr] = None
     met: Optional[StrictBool] = None
     additional_properties: Dict[str, Any] = {}
@@ -116,8 +116,8 @@ class CovalMonitorsAPIMonitorEventResourceConditionResultsInner(BaseModel):
             "metric_id": obj.get("metric_id"),
             "metric_display_name": obj.get("metric_display_name"),
             "aggregation": obj.get("aggregation"),
-            "computed_value": CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValue.from_dict(obj["computed_value"]) if obj.get("computed_value") is not None else None,
-            "threshold": CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValue.from_dict(obj["threshold"]) if obj.get("threshold") is not None else None,
+            "computed_value": CovalAlertsAPIMonitorConditionResultComputedValue.from_dict(obj["computed_value"]) if obj.get("computed_value") is not None else None,
+            "threshold": CovalAlertsAPIMonitorConditionResultComputedValue.from_dict(obj["threshold"]) if obj.get("threshold") is not None else None,
             "operator": obj.get("operator"),
             "met": obj.get("met")
         })

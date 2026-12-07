@@ -37,6 +37,12 @@ export interface CovalSimulatedConversationsAPIRerunMetricsResultItem {
      * @memberof CovalSimulatedConversationsAPIRerunMetricsResultItem
      */
     error?: string | null;
+    /**
+     * Machine-readable reason. AUTOMATIC_RERUN_UNAVAILABLE means reruns are not yet enabled for the conversation. Omission and null both mean there is no machine-readable reason.
+     * @type {string}
+     * @memberof CovalSimulatedConversationsAPIRerunMetricsResultItem
+     */
+    error_code?: string | null;
 }
 
 
@@ -73,6 +79,7 @@ export function CovalSimulatedConversationsAPIRerunMetricsResultItemFromJSONType
         'simulation_id': json['simulation_id'],
         'status': json['status'],
         'error': json['error'] == null ? undefined : json['error'],
+        'error_code': json['error_code'] == null ? undefined : json['error_code'],
     };
 }
 
@@ -90,6 +97,7 @@ export function CovalSimulatedConversationsAPIRerunMetricsResultItemToJSONTyped(
         'simulation_id': value['simulation_id'],
         'status': value['status'],
         'error': value['error'],
+        'error_code': value['error_code'],
     };
 }
 

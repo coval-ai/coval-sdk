@@ -31,8 +31,9 @@ class CovalSimulatedConversationsAPIRerunMetricsResultItem(BaseModel):
     simulation_id: StrictStr
     status: StrictStr = Field(description="Per-simulation outcome of the rerun request.")
     error: Optional[StrictStr] = Field(default=None, description="Human-readable reason the simulation was not queued (null when QUEUED).")
+    error_code: Optional[StrictStr] = Field(default=None, description="Machine-readable reason. AUTOMATIC_RERUN_UNAVAILABLE means reruns are not yet enabled for the conversation. Omission and null both mean there is no machine-readable reason.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["simulation_id", "status", "error"]
+    __properties: ClassVar[List[str]] = ["simulation_id", "status", "error", "error_code"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
@@ -92,6 +93,11 @@ class CovalSimulatedConversationsAPIRerunMetricsResultItem(BaseModel):
         if self.error is None and "error" in self.model_fields_set:
             _dict['error'] = None
 
+        # set to None if error_code (nullable) is None
+        # and model_fields_set contains the field
+        if self.error_code is None and "error_code" in self.model_fields_set:
+            _dict['error_code'] = None
+
         return _dict
 
     @classmethod
@@ -106,7 +112,8 @@ class CovalSimulatedConversationsAPIRerunMetricsResultItem(BaseModel):
         _obj = cls.model_validate({
             "simulation_id": obj.get("simulation_id"),
             "status": obj.get("status"),
-            "error": obj.get("error")
+            "error": obj.get("error"),
+            "error_code": obj.get("error_code")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

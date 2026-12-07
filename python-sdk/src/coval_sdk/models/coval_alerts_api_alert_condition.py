@@ -21,6 +21,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from coval_sdk.models.coval_alerts_api_alert_simulation_status import CovalAlertsAPIAlertSimulationStatus
 from coval_sdk.models.coval_alerts_api_baseline_deviation_direction import CovalAlertsAPIBaselineDeviationDirection
 from coval_sdk.models.coval_alerts_api_condition_aggregation import CovalAlertsAPIConditionAggregation
 from coval_sdk.models.coval_alerts_api_condition_operator import CovalAlertsAPIConditionOperator
@@ -33,9 +34,10 @@ class CovalAlertsAPIAlertCondition(BaseModel):
     CovalAlertsAPIAlertCondition
     """ # noqa: E501
     ulid: Annotated[str, Field(strict=True)] = Field(description="Condition ULID")
-    metric_id: Optional[StrictStr] = Field(default=None, description="ULID of the metric to evaluate. Null for JOB_SUCCESS conditions.")
+    metric_id: Optional[StrictStr] = Field(default=None, description="ULID of the metric to evaluate. Null for JOB_SUCCESS and SIMULATION_STATUS conditions.")
     aggregation: CovalAlertsAPIConditionAggregation
     operator: CovalAlertsAPIConditionOperator
+    simulation_status: Optional[CovalAlertsAPIAlertSimulationStatus] = None
     threshold_float: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Numeric threshold")
     threshold_string: Optional[StrictStr] = Field(default=None, description="String threshold")
     window_size_days: Optional[Annotated[int, Field(le=365, strict=True, ge=1)]] = Field(default=None, description="Rolling window size in days")
@@ -47,7 +49,7 @@ class CovalAlertsAPIAlertCondition(BaseModel):
     direction: Optional[CovalAlertsAPIBaselineDeviationDirection] = Field(default=None, description="Which direction of deviation counts as anomalous")
     warm_up_count: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Minimum baseline observations required before the alert can fire")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["ulid", "metric_id", "aggregation", "operator", "threshold_float", "threshold_string", "window_size_days", "window_size_runs", "match_value", "match_mode", "baseline_id", "sigma_threshold", "direction", "warm_up_count"]
+    __properties: ClassVar[List[str]] = ["ulid", "metric_id", "aggregation", "operator", "simulation_status", "threshold_float", "threshold_string", "window_size_days", "window_size_runs", "match_value", "match_mode", "baseline_id", "sigma_threshold", "direction", "warm_up_count"]
 
     @field_validator('ulid')
     def ulid_validate_regular_expression(cls, value):
@@ -120,6 +122,11 @@ class CovalAlertsAPIAlertCondition(BaseModel):
         if self.metric_id is None and "metric_id" in self.model_fields_set:
             _dict['metric_id'] = None
 
+        # set to None if simulation_status (nullable) is None
+        # and model_fields_set contains the field
+        if self.simulation_status is None and "simulation_status" in self.model_fields_set:
+            _dict['simulation_status'] = None
+
         # set to None if threshold_float (nullable) is None
         # and model_fields_set contains the field
         if self.threshold_float is None and "threshold_float" in self.model_fields_set:
@@ -186,6 +193,7 @@ class CovalAlertsAPIAlertCondition(BaseModel):
             "metric_id": obj.get("metric_id"),
             "aggregation": obj.get("aggregation"),
             "operator": obj.get("operator"),
+            "simulation_status": obj.get("simulation_status"),
             "threshold_float": obj.get("threshold_float"),
             "threshold_string": obj.get("threshold_string"),
             "window_size_days": obj.get("window_size_days"),

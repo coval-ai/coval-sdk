@@ -2198,6 +2198,7 @@ class UploadedConversationsApi:
             '412': "CovalUploadedConversationsAPIErrorResponse",
             '413': "CovalUploadedConversationsAPIErrorResponse",
             '500': "CovalUploadedConversationsAPIErrorResponse",
+            '503': "CovalUploadedConversationsAPIErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2271,6 +2272,7 @@ class UploadedConversationsApi:
             '412': "CovalUploadedConversationsAPIErrorResponse",
             '413': "CovalUploadedConversationsAPIErrorResponse",
             '500': "CovalUploadedConversationsAPIErrorResponse",
+            '503': "CovalUploadedConversationsAPIErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2344,6 +2346,7 @@ class UploadedConversationsApi:
             '412': "CovalUploadedConversationsAPIErrorResponse",
             '413': "CovalUploadedConversationsAPIErrorResponse",
             '500': "CovalUploadedConversationsAPIErrorResponse",
+            '503': "CovalUploadedConversationsAPIErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,

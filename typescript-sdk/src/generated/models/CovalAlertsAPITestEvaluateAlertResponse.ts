@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime.js';
+import type { CovalAlertsAPIMonitorConditionResult } from './CovalAlertsAPIMonitorConditionResult.js';
+import {
+    CovalAlertsAPIMonitorConditionResultFromJSON,
+    CovalAlertsAPIMonitorConditionResultFromJSONTyped,
+    CovalAlertsAPIMonitorConditionResultToJSON,
+    CovalAlertsAPIMonitorConditionResultToJSONTyped,
+} from './CovalAlertsAPIMonitorConditionResult.js';
+
 /**
  * 
  * @export
@@ -45,10 +53,10 @@ export interface CovalAlertsAPITestEvaluateAlertResponse {
     suppressed?: boolean;
     /**
      * Per-condition evaluation results
-     * @type {Array<object>}
+     * @type {Array<CovalAlertsAPIMonitorConditionResult>}
      * @memberof CovalAlertsAPITestEvaluateAlertResponse
      */
-    condition_results?: Array<object>;
+    condition_results?: Array<CovalAlertsAPIMonitorConditionResult>;
     /**
      * Empty for dry-run (no dispatching)
      * @type {Array<object>}
@@ -87,7 +95,7 @@ export function CovalAlertsAPITestEvaluateAlertResponseFromJSONTyped(json: any, 
         'run_id': json['run_id'],
         'triggered': json['triggered'],
         'suppressed': json['suppressed'] == null ? undefined : json['suppressed'],
-        'condition_results': json['condition_results'] == null ? undefined : json['condition_results'],
+        'condition_results': json['condition_results'] == null ? undefined : ((json['condition_results'] as Array<any>).map(CovalAlertsAPIMonitorConditionResultFromJSON)),
         'dispatch_results': json['dispatch_results'] == null ? undefined : json['dispatch_results'],
         'message': json['message'] == null ? undefined : json['message'],
     };
@@ -108,7 +116,7 @@ export function CovalAlertsAPITestEvaluateAlertResponseToJSONTyped(value?: Coval
         'run_id': value['run_id'],
         'triggered': value['triggered'],
         'suppressed': value['suppressed'],
-        'condition_results': value['condition_results'],
+        'condition_results': value['condition_results'] == null ? undefined : ((value['condition_results'] as Array<any>).map(CovalAlertsAPIMonitorConditionResultToJSON)),
         'dispatch_results': value['dispatch_results'],
         'message': value['message'],
     };

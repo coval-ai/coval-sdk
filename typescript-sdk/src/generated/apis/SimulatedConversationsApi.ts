@@ -322,7 +322,7 @@ export interface SimulatedConversationsApiInterface {
     resimulateSimulatedConversationRequestOpts(requestParameters: ResimulateSimulatedConversationRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Requeue a single existing simulation to run again in place. The currently visible result for this simulation will be overwritten when the rerun completes. The rerun executes the agent\'s current configuration, while the persona prompt and test case parameters recorded on the original run are preserved. 
+     * Rerun one simulated conversation in place after the conversation and its parent run have finished. The new result replaces the previous result under the same simulation ID. Changes to the agent, persona, or test case can affect the rerun. 
      * @summary Rerun a simulation
      * @param {string} simulationId The simulation ID to rerun
      * @param {object} [body] 
@@ -333,7 +333,7 @@ export interface SimulatedConversationsApiInterface {
     resimulateSimulatedConversationRaw(requestParameters: ResimulateSimulatedConversationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalSimulatedConversationsAPIResimulateSimulatedConversationResponse>>;
 
     /**
-     * Requeue a single existing simulation to run again in place. The currently visible result for this simulation will be overwritten when the rerun completes. The rerun executes the agent\'s current configuration, while the persona prompt and test case parameters recorded on the original run are preserved. 
+     * Rerun one simulated conversation in place after the conversation and its parent run have finished. The new result replaces the previous result under the same simulation ID. Changes to the agent, persona, or test case can affect the rerun. 
      * Rerun a simulation
      */
     resimulateSimulatedConversation(requestParameters: ResimulateSimulatedConversationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalSimulatedConversationsAPIResimulateSimulatedConversationResponse>;
@@ -805,7 +805,7 @@ export class SimulatedConversationsApi extends runtime.BaseAPI implements Simula
     }
 
     /**
-     * Requeue a single existing simulation to run again in place. The currently visible result for this simulation will be overwritten when the rerun completes. The rerun executes the agent\'s current configuration, while the persona prompt and test case parameters recorded on the original run are preserved. 
+     * Rerun one simulated conversation in place after the conversation and its parent run have finished. The new result replaces the previous result under the same simulation ID. Changes to the agent, persona, or test case can affect the rerun. 
      * Rerun a simulation
      */
     async resimulateSimulatedConversationRaw(requestParameters: ResimulateSimulatedConversationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalSimulatedConversationsAPIResimulateSimulatedConversationResponse>> {
@@ -816,7 +816,7 @@ export class SimulatedConversationsApi extends runtime.BaseAPI implements Simula
     }
 
     /**
-     * Requeue a single existing simulation to run again in place. The currently visible result for this simulation will be overwritten when the rerun completes. The rerun executes the agent\'s current configuration, while the persona prompt and test case parameters recorded on the original run are preserved. 
+     * Rerun one simulated conversation in place after the conversation and its parent run have finished. The new result replaces the previous result under the same simulation ID. Changes to the agent, persona, or test case can affect the rerun. 
      * Rerun a simulation
      */
     async resimulateSimulatedConversation(requestParameters: ResimulateSimulatedConversationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalSimulatedConversationsAPIResimulateSimulatedConversationResponse> {

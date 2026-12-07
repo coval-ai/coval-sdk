@@ -53,6 +53,7 @@ class CovalMetricsAPIUpdateMetricRequest(BaseModel):
     regex_pattern: Optional[StrictStr] = None
     role: Optional[StrictStr] = None
     min_pause_duration_seconds: Optional[Union[Annotated[float, Field(strict=True, ge=0.5)], Annotated[int, Field(strict=True, ge=1)]]] = None
+    tazo_window_seconds: Optional[Union[Annotated[float, Field(le=45, strict=True, ge=10)], Annotated[int, Field(le=45, strict=True, ge=10)]]] = Field(default=None, description="Target clip duration for Tazo audio judges. Null uses the 10-second default. A shorter provider limit or remaining audio can shorten a clip.")
     max_silence_duration_seconds: Optional[Union[Annotated[float, Field(strict=True, gt=0)], Annotated[int, Field(strict=True, gt=0)]]] = None
     min_silence_gap_seconds: Optional[Union[Annotated[float, Field(strict=True, gt=0)], Annotated[int, Field(strict=True, gt=0)]]] = None
     frequency_threshold: Optional[Union[Annotated[float, Field(strict=True, gt=0)], Annotated[int, Field(strict=True, gt=0)]]] = None
@@ -100,7 +101,7 @@ class CovalMetricsAPIUpdateMetricRequest(BaseModel):
     threshold_preset: Optional[StrictStr] = Field(default=None, description="METRIC_VOLUME threshold preset: 'strict', 'normal', or 'lenient'.")
     value_source: Optional[StrictStr] = Field(default=None, description="Source of the aggregated value for METRIC_CUSTOM_TRACE: 'attribute' reads the configured span attribute; 'duration' aggregates the span's own duration in seconds. None leaves it unchanged.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["metric_name", "description", "metric_type", "judge_mode", "prompt", "enabled_tools", "dependency_metric_ids", "categories", "min_value", "max_value", "metadata_field_type", "metadata_field_key", "regex_pattern", "role", "min_pause_duration_seconds", "max_silence_duration_seconds", "min_silence_gap_seconds", "frequency_threshold", "direction", "success_sentiments", "percent_above", "success_end_reasons", "observation_name", "expected_body", "match_path", "min_volume_change_for_pitch_misalignment", "threshold", "operator", "ivr_flow", "sql_query", "aggregation_method", "unit", "criteria_source", "criteria_path", "criteria", "reporting_method", "base_prompt_template", "include_traces", "audio_filter", "runtime_config", "target_condition", "tags", "case_insensitive", "detection_preset", "harmonics_to_noise_ratio_threshold_offset_db", "jitter_threshold_multiplier", "loud_threshold_db", "low_pitch_threshold_multiplier", "mad_z_score_threshold", "match_mode", "metric_attribute", "metric_metadata", "min_fry_segment_seconds", "pause_detection_preset", "pitch_change_threshold_hz", "position", "significant_changes_threshold_hz", "soft_threshold_db", "span_name", "threshold_preset", "value_source"]
+    __properties: ClassVar[List[str]] = ["metric_name", "description", "metric_type", "judge_mode", "prompt", "enabled_tools", "dependency_metric_ids", "categories", "min_value", "max_value", "metadata_field_type", "metadata_field_key", "regex_pattern", "role", "min_pause_duration_seconds", "tazo_window_seconds", "max_silence_duration_seconds", "min_silence_gap_seconds", "frequency_threshold", "direction", "success_sentiments", "percent_above", "success_end_reasons", "observation_name", "expected_body", "match_path", "min_volume_change_for_pitch_misalignment", "threshold", "operator", "ivr_flow", "sql_query", "aggregation_method", "unit", "criteria_source", "criteria_path", "criteria", "reporting_method", "base_prompt_template", "include_traces", "audio_filter", "runtime_config", "target_condition", "tags", "case_insensitive", "detection_preset", "harmonics_to_noise_ratio_threshold_offset_db", "jitter_threshold_multiplier", "loud_threshold_db", "low_pitch_threshold_multiplier", "mad_z_score_threshold", "match_mode", "metric_attribute", "metric_metadata", "min_fry_segment_seconds", "pause_detection_preset", "pitch_change_threshold_hz", "position", "significant_changes_threshold_hz", "soft_threshold_db", "span_name", "threshold_preset", "value_source"]
 
     @field_validator('role')
     def role_validate_enum(cls, value):
@@ -300,6 +301,11 @@ class CovalMetricsAPIUpdateMetricRequest(BaseModel):
         if self.dependency_metric_ids is None and "dependency_metric_ids" in self.model_fields_set:
             _dict['dependency_metric_ids'] = None
 
+        # set to None if tazo_window_seconds (nullable) is None
+        # and model_fields_set contains the field
+        if self.tazo_window_seconds is None and "tazo_window_seconds" in self.model_fields_set:
+            _dict['tazo_window_seconds'] = None
+
         # set to None if aggregation_method (nullable) is None
         # and model_fields_set contains the field
         if self.aggregation_method is None and "aggregation_method" in self.model_fields_set:
@@ -457,6 +463,7 @@ class CovalMetricsAPIUpdateMetricRequest(BaseModel):
             "regex_pattern": obj.get("regex_pattern"),
             "role": obj.get("role"),
             "min_pause_duration_seconds": obj.get("min_pause_duration_seconds"),
+            "tazo_window_seconds": obj.get("tazo_window_seconds"),
             "max_silence_duration_seconds": obj.get("max_silence_duration_seconds"),
             "min_silence_gap_seconds": obj.get("min_silence_gap_seconds"),
             "frequency_threshold": obj.get("frequency_threshold"),

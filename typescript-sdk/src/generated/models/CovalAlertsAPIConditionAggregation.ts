@@ -20,6 +20,7 @@
  * - RUN_FRACTION: Fraction matching a string value in the run
  * - JOB_SUCCESS: Whether the run completed successfully
  * - BASELINE_DEVIATION: Fraction of values that deviate from a metric baseline
+ * - SIMULATION_STATUS: At run wrap-up, at least one Completed, Failed, or Cancelled simulation has (EQ) or does not have (NEQ) the configured execution status. Other statuses are ignored; an empty set never matches.
  * 
  * @export
  */
@@ -28,7 +29,8 @@ export const CovalAlertsAPIConditionAggregation = {
     RunAverage: 'RUN_AVERAGE',
     RunFraction: 'RUN_FRACTION',
     JobSuccess: 'JOB_SUCCESS',
-    BaselineDeviation: 'BASELINE_DEVIATION'
+    BaselineDeviation: 'BASELINE_DEVIATION',
+    SimulationStatus: 'SIMULATION_STATUS'
 } as const;
 export type CovalAlertsAPIConditionAggregation = typeof CovalAlertsAPIConditionAggregation[keyof typeof CovalAlertsAPIConditionAggregation];
 

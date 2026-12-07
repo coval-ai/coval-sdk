@@ -23,8 +23,8 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from coval_sdk.models.coval_alerts_api_alert_event_outcome import CovalAlertsAPIAlertEventOutcome
-from coval_sdk.models.coval_alerts_api_alert_event_resource_condition_results_inner import CovalAlertsAPIAlertEventResourceConditionResultsInner
 from coval_sdk.models.coval_alerts_api_alert_event_resource_dispatched_channels_inner import CovalAlertsAPIAlertEventResourceDispatchedChannelsInner
+from coval_sdk.models.coval_alerts_api_monitor_condition_result import CovalAlertsAPIMonitorConditionResult
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -37,7 +37,7 @@ class CovalAlertsAPIAlertEventResource(BaseModel):
     alert_ulid: StrictStr = Field(description="Alert ULID that produced this event")
     run_id: StrictStr = Field(description="Run that triggered evaluation")
     outcome: CovalAlertsAPIAlertEventOutcome
-    condition_results: Optional[List[CovalAlertsAPIAlertEventResourceConditionResultsInner]] = Field(default=None, description="Per-condition evaluation results")
+    condition_results: Optional[List[CovalAlertsAPIMonitorConditionResult]] = Field(default=None, description="Per-condition evaluation results")
     dispatched_channels: Optional[List[CovalAlertsAPIAlertEventResourceDispatchedChannelsInner]] = Field(default=None, description="Per-channel dispatch results")
     message_sent: Optional[StrictStr] = Field(default=None, description="Notification message that was dispatched")
     created_at: datetime = Field(description="Event creation timestamp")
@@ -135,7 +135,7 @@ class CovalAlertsAPIAlertEventResource(BaseModel):
             "alert_ulid": obj.get("alert_ulid"),
             "run_id": obj.get("run_id"),
             "outcome": obj.get("outcome"),
-            "condition_results": [CovalAlertsAPIAlertEventResourceConditionResultsInner.from_dict(_item) for _item in obj["condition_results"]] if obj.get("condition_results") is not None else None,
+            "condition_results": [CovalAlertsAPIMonitorConditionResult.from_dict(_item) for _item in obj["condition_results"]] if obj.get("condition_results") is not None else None,
             "dispatched_channels": [CovalAlertsAPIAlertEventResourceDispatchedChannelsInner.from_dict(_item) for _item in obj["dispatched_channels"]] if obj.get("dispatched_channels") is not None else None,
             "message_sent": obj.get("message_sent"),
             "created_at": obj.get("created_at")
