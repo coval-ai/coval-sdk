@@ -20,7 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from coval_sdk.models.coval_dashboards_api_error_response_error_details_inner import CovalDashboardsAPIErrorResponseErrorDetailsInner
+from coval_sdk.models.coval_reviews_api_error_response_error_details_inner import CovalReviewsAPIErrorResponseErrorDetailsInner
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,7 +31,7 @@ class CovalReviewsAPIErrorResponseError(BaseModel):
     """ # noqa: E501
     code: Optional[StrictStr] = Field(default=None, description="Error code")
     message: Optional[StrictStr] = Field(default=None, description="Human-readable error message")
-    details: Optional[List[CovalDashboardsAPIErrorResponseErrorDetailsInner]] = Field(default=None, description="Detailed error information")
+    details: Optional[List[CovalReviewsAPIErrorResponseErrorDetailsInner]] = Field(default=None, description="Detailed error information")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "message", "details"]
 
@@ -102,7 +102,7 @@ class CovalReviewsAPIErrorResponseError(BaseModel):
         _obj = cls.model_validate({
             "code": obj.get("code"),
             "message": obj.get("message"),
-            "details": [CovalDashboardsAPIErrorResponseErrorDetailsInner.from_dict(_item) for _item in obj["details"]] if obj.get("details") is not None else None
+            "details": [CovalReviewsAPIErrorResponseErrorDetailsInner.from_dict(_item) for _item in obj["details"]] if obj.get("details") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

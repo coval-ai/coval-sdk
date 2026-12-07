@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -31,8 +31,9 @@ class CovalReviewsAPICompleteReviewConversationBlocker(BaseModel):
     code: StrictStr
     message: StrictStr
     metric_id: Optional[StrictStr] = None
+    question_id: Optional[StrictStr] = Field(default=None, description="The review form question still to answer, on a MISSING_REVIEW_LABEL blocker. Null on other blockers, on a project that predates the review form, and when every question on the form is deleted.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["code", "message", "metric_id"]
+    __properties: ClassVar[List[str]] = ["code", "message", "metric_id", "question_id"]
 
     @field_validator('code')
     def code_validate_enum(cls, value):
@@ -92,6 +93,11 @@ class CovalReviewsAPICompleteReviewConversationBlocker(BaseModel):
         if self.metric_id is None and "metric_id" in self.model_fields_set:
             _dict['metric_id'] = None
 
+        # set to None if question_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.question_id is None and "question_id" in self.model_fields_set:
+            _dict['question_id'] = None
+
         return _dict
 
     @classmethod
@@ -106,7 +112,8 @@ class CovalReviewsAPICompleteReviewConversationBlocker(BaseModel):
         _obj = cls.model_validate({
             "code": obj.get("code"),
             "message": obj.get("message"),
-            "metric_id": obj.get("metric_id")
+            "metric_id": obj.get("metric_id"),
+            "question_id": obj.get("question_id")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

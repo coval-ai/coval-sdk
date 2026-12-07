@@ -74,6 +74,16 @@ import {
     CovalReviewsAPIReviewProjectProgressToJSON,
 } from '../models/CovalReviewsAPIReviewProjectProgress.js';
 import {
+    type CovalReviewsAPIReviewerFormAnswers,
+    CovalReviewsAPIReviewerFormAnswersFromJSON,
+    CovalReviewsAPIReviewerFormAnswersToJSON,
+} from '../models/CovalReviewsAPIReviewerFormAnswers.js';
+import {
+    type CovalReviewsAPISaveReviewFormAnswersRequest,
+    CovalReviewsAPISaveReviewFormAnswersRequestFromJSON,
+    CovalReviewsAPISaveReviewFormAnswersRequestToJSON,
+} from '../models/CovalReviewsAPISaveReviewFormAnswersRequest.js';
+import {
     type CovalReviewsAPIUpdateReviewProjectRequest,
     CovalReviewsAPIUpdateReviewProjectRequestFromJSON,
     CovalReviewsAPIUpdateReviewProjectRequestToJSON,
@@ -131,6 +141,20 @@ export interface ListReviewProjectsRequest {
     pageSize?: number;
     pageToken?: string;
     orderBy?: string;
+}
+
+export interface LookupReviewFormAnswersRequest {
+    projectId: string;
+    simulationOutputId: string;
+    xCovalWorkspaceId?: string;
+    assignee?: string;
+    assigneeUserId?: string;
+}
+
+export interface SaveReviewFormAnswersRequest {
+    projectId: string;
+    covalReviewsAPISaveReviewFormAnswersRequest: CovalReviewsAPISaveReviewFormAnswersRequest;
+    xCovalWorkspaceId?: string;
 }
 
 export interface UpdateReviewProjectRequest {
@@ -387,6 +411,66 @@ export interface ReviewProjectsApiInterface {
      * List review projects
      */
     listReviewProjects(requestParameters: ListReviewProjectsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalReviewsAPIListReviewProjectsResponse>;
+
+    /**
+     * Creates request options for lookupReviewFormAnswers without sending the request
+     * @param {string} projectId Review project ID (ULID).
+     * @param {string} simulationOutputId The conversation whose answers to read.
+     * @param {string} [xCovalWorkspaceId] Workspace that scopes this operation. When omitted, the organization\&#39;s active default workspace is used when one can be resolved.
+     * @param {string} [assignee] Email of the project reviewer whose answers to read. Omit both reviewer parameters to read the authenticated reviewer\&#39;s answers; a service key must name one. A reviewer with no Coval user on the project must be named by &#x60;assignee_user_id&#x60;.
+     * @param {string} [assigneeUserId] Coval User ID of the project reviewer whose answers to read. An &#x60;assignee&#x60; sent alongside it must belong to the same reviewer.
+     * @throws {RequiredError}
+     * @memberof ReviewProjectsApiInterface
+     */
+    lookupReviewFormAnswersRequestOpts(requestParameters: LookupReviewFormAnswersRequest): Promise<runtime.RequestOpts>;
+
+    /**
+     * Return one reviewer\'s live answers to the project\'s review form on one conversation, in form order. Omit `assignee` and `assignee_user_id` to read the authenticated reviewer\'s own answers. A service key must name a reviewer on the project. A personal key may name another reviewer only when its user manages the project: the project creator, a project manager, or any member while the project has no manager. Otherwise naming another reviewer returns PERMISSION_DENIED. Unknown query parameters are rejected with INVALID_ARGUMENT.
+     * @summary Get a reviewer\'s review form answers on a conversation
+     * @param {string} projectId Review project ID (ULID).
+     * @param {string} simulationOutputId The conversation whose answers to read.
+     * @param {string} [xCovalWorkspaceId] Workspace that scopes this operation. When omitted, the organization\&#39;s active default workspace is used when one can be resolved.
+     * @param {string} [assignee] Email of the project reviewer whose answers to read. Omit both reviewer parameters to read the authenticated reviewer\&#39;s answers; a service key must name one. A reviewer with no Coval user on the project must be named by &#x60;assignee_user_id&#x60;.
+     * @param {string} [assigneeUserId] Coval User ID of the project reviewer whose answers to read. An &#x60;assignee&#x60; sent alongside it must belong to the same reviewer.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ReviewProjectsApiInterface
+     */
+    lookupReviewFormAnswersRaw(requestParameters: LookupReviewFormAnswersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalReviewsAPIReviewerFormAnswers>>;
+
+    /**
+     * Return one reviewer\'s live answers to the project\'s review form on one conversation, in form order. Omit `assignee` and `assignee_user_id` to read the authenticated reviewer\'s own answers. A service key must name a reviewer on the project. A personal key may name another reviewer only when its user manages the project: the project creator, a project manager, or any member while the project has no manager. Otherwise naming another reviewer returns PERMISSION_DENIED. Unknown query parameters are rejected with INVALID_ARGUMENT.
+     * Get a reviewer\'s review form answers on a conversation
+     */
+    lookupReviewFormAnswers(requestParameters: LookupReviewFormAnswersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalReviewsAPIReviewerFormAnswers>;
+
+    /**
+     * Creates request options for saveReviewFormAnswers without sending the request
+     * @param {string} projectId Review project ID (ULID).
+     * @param {CovalReviewsAPISaveReviewFormAnswersRequest} covalReviewsAPISaveReviewFormAnswersRequest 
+     * @param {string} [xCovalWorkspaceId] Workspace that scopes this operation. When omitted, the organization\&#39;s active default workspace is used when one can be resolved.
+     * @throws {RequiredError}
+     * @memberof ReviewProjectsApiInterface
+     */
+    saveReviewFormAnswersRequestOpts(requestParameters: SaveReviewFormAnswersRequest): Promise<runtime.RequestOpts>;
+
+    /**
+     * Replace one reviewer\'s answers to the project\'s review form on one conversation with the full set sent, and return the live answers after the save. Answers already stored are kept as they are; an empty `answers` list clears them. Answers are checked against the form: each must fit its question\'s type and selection mode, a follow-up question can be answered only when its parent answer leads to it, and a deleted question or option is accepted only when the reviewer already holds that same answer. Required questions are not enforced here; completing the conversation reports any still missing.  Omit `assignee` and `assignee_user_id` to save the authenticated reviewer\'s own answers. Only someone on the project may save their own answers: the project creator, a reviewer on its roster, a project member or a manager; a project with no members yet accepts anyone in the organization. Anyone else gets PERMISSION_DENIED. A reviewer cannot change an answer a manager\'s edit wrote. A service key must name a reviewer on the project, and its save is that reviewer\'s own save. A personal key whose user manages the project (the project creator, a project manager, or any member while the project has no manager) may name another reviewer: the save is recorded as the manager\'s edit. Each question whose answer changes keeps the reviewer\'s earlier answer, returned as `original_values`, and the new answer carries `edited_by_email` and can no longer be changed by the reviewer; a question the manager clears can no longer be answered by the reviewer. A changed answer that was flagged or resolved becomes RESOLVED. Naming another reviewer without managing the project returns PERMISSION_DENIED.
+     * @summary Save a reviewer\'s review form answers on a conversation
+     * @param {string} projectId Review project ID (ULID).
+     * @param {CovalReviewsAPISaveReviewFormAnswersRequest} covalReviewsAPISaveReviewFormAnswersRequest 
+     * @param {string} [xCovalWorkspaceId] Workspace that scopes this operation. When omitted, the organization\&#39;s active default workspace is used when one can be resolved.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ReviewProjectsApiInterface
+     */
+    saveReviewFormAnswersRaw(requestParameters: SaveReviewFormAnswersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalReviewsAPIReviewerFormAnswers>>;
+
+    /**
+     * Replace one reviewer\'s answers to the project\'s review form on one conversation with the full set sent, and return the live answers after the save. Answers already stored are kept as they are; an empty `answers` list clears them. Answers are checked against the form: each must fit its question\'s type and selection mode, a follow-up question can be answered only when its parent answer leads to it, and a deleted question or option is accepted only when the reviewer already holds that same answer. Required questions are not enforced here; completing the conversation reports any still missing.  Omit `assignee` and `assignee_user_id` to save the authenticated reviewer\'s own answers. Only someone on the project may save their own answers: the project creator, a reviewer on its roster, a project member or a manager; a project with no members yet accepts anyone in the organization. Anyone else gets PERMISSION_DENIED. A reviewer cannot change an answer a manager\'s edit wrote. A service key must name a reviewer on the project, and its save is that reviewer\'s own save. A personal key whose user manages the project (the project creator, a project manager, or any member while the project has no manager) may name another reviewer: the save is recorded as the manager\'s edit. Each question whose answer changes keeps the reviewer\'s earlier answer, returned as `original_values`, and the new answer carries `edited_by_email` and can no longer be changed by the reviewer; a question the manager clears can no longer be answered by the reviewer. A changed answer that was flagged or resolved becomes RESOLVED. Naming another reviewer without managing the project returns PERMISSION_DENIED.
+     * Save a reviewer\'s review form answers on a conversation
+     */
+    saveReviewFormAnswers(requestParameters: SaveReviewFormAnswersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalReviewsAPIReviewerFormAnswers>;
 
     /**
      * Creates request options for updateReviewProject without sending the request
@@ -951,6 +1035,145 @@ export class ReviewProjectsApi extends runtime.BaseAPI implements ReviewProjects
      */
     async listReviewProjects(requestParameters: ListReviewProjectsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalReviewsAPIListReviewProjectsResponse> {
         const response = await this.listReviewProjectsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for lookupReviewFormAnswers without sending the request
+     */
+    async lookupReviewFormAnswersRequestOpts(requestParameters: LookupReviewFormAnswersRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling lookupReviewFormAnswers().'
+            );
+        }
+
+        if (requestParameters['simulationOutputId'] == null) {
+            throw new runtime.RequiredError(
+                'simulationOutputId',
+                'Required parameter "simulationOutputId" was null or undefined when calling lookupReviewFormAnswers().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['simulationOutputId'] != null) {
+            queryParameters['simulation_output_id'] = requestParameters['simulationOutputId'];
+        }
+
+        if (requestParameters['assignee'] != null) {
+            queryParameters['assignee'] = requestParameters['assignee'];
+        }
+
+        if (requestParameters['assigneeUserId'] != null) {
+            queryParameters['assignee_user_id'] = requestParameters['assigneeUserId'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCovalWorkspaceId'] != null) {
+            headerParameters['X-Coval-Workspace-Id'] = String(requestParameters['xCovalWorkspaceId']);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-Key"] = await this.configuration.apiKey("X-API-Key"); // Coval_Reviews_API_ApiKeyAuth authentication
+        }
+
+
+        let urlPath = `/review-projects/{project_id}/review-form/answers:lookup`;
+        urlPath = urlPath.replace('{project_id}', encodeURIComponent(String(requestParameters['projectId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Return one reviewer\'s live answers to the project\'s review form on one conversation, in form order. Omit `assignee` and `assignee_user_id` to read the authenticated reviewer\'s own answers. A service key must name a reviewer on the project. A personal key may name another reviewer only when its user manages the project: the project creator, a project manager, or any member while the project has no manager. Otherwise naming another reviewer returns PERMISSION_DENIED. Unknown query parameters are rejected with INVALID_ARGUMENT.
+     * Get a reviewer\'s review form answers on a conversation
+     */
+    async lookupReviewFormAnswersRaw(requestParameters: LookupReviewFormAnswersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalReviewsAPIReviewerFormAnswers>> {
+        const requestOptions = await this.lookupReviewFormAnswersRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => CovalReviewsAPIReviewerFormAnswersFromJSON(jsonValue));
+    }
+
+    /**
+     * Return one reviewer\'s live answers to the project\'s review form on one conversation, in form order. Omit `assignee` and `assignee_user_id` to read the authenticated reviewer\'s own answers. A service key must name a reviewer on the project. A personal key may name another reviewer only when its user manages the project: the project creator, a project manager, or any member while the project has no manager. Otherwise naming another reviewer returns PERMISSION_DENIED. Unknown query parameters are rejected with INVALID_ARGUMENT.
+     * Get a reviewer\'s review form answers on a conversation
+     */
+    async lookupReviewFormAnswers(requestParameters: LookupReviewFormAnswersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalReviewsAPIReviewerFormAnswers> {
+        const response = await this.lookupReviewFormAnswersRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for saveReviewFormAnswers without sending the request
+     */
+    async saveReviewFormAnswersRequestOpts(requestParameters: SaveReviewFormAnswersRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling saveReviewFormAnswers().'
+            );
+        }
+
+        if (requestParameters['covalReviewsAPISaveReviewFormAnswersRequest'] == null) {
+            throw new runtime.RequiredError(
+                'covalReviewsAPISaveReviewFormAnswersRequest',
+                'Required parameter "covalReviewsAPISaveReviewFormAnswersRequest" was null or undefined when calling saveReviewFormAnswers().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCovalWorkspaceId'] != null) {
+            headerParameters['X-Coval-Workspace-Id'] = String(requestParameters['xCovalWorkspaceId']);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-Key"] = await this.configuration.apiKey("X-API-Key"); // Coval_Reviews_API_ApiKeyAuth authentication
+        }
+
+
+        let urlPath = `/review-projects/{project_id}/review-form/answers:save`;
+        urlPath = urlPath.replace('{project_id}', encodeURIComponent(String(requestParameters['projectId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CovalReviewsAPISaveReviewFormAnswersRequestToJSON(requestParameters['covalReviewsAPISaveReviewFormAnswersRequest']),
+        };
+    }
+
+    /**
+     * Replace one reviewer\'s answers to the project\'s review form on one conversation with the full set sent, and return the live answers after the save. Answers already stored are kept as they are; an empty `answers` list clears them. Answers are checked against the form: each must fit its question\'s type and selection mode, a follow-up question can be answered only when its parent answer leads to it, and a deleted question or option is accepted only when the reviewer already holds that same answer. Required questions are not enforced here; completing the conversation reports any still missing.  Omit `assignee` and `assignee_user_id` to save the authenticated reviewer\'s own answers. Only someone on the project may save their own answers: the project creator, a reviewer on its roster, a project member or a manager; a project with no members yet accepts anyone in the organization. Anyone else gets PERMISSION_DENIED. A reviewer cannot change an answer a manager\'s edit wrote. A service key must name a reviewer on the project, and its save is that reviewer\'s own save. A personal key whose user manages the project (the project creator, a project manager, or any member while the project has no manager) may name another reviewer: the save is recorded as the manager\'s edit. Each question whose answer changes keeps the reviewer\'s earlier answer, returned as `original_values`, and the new answer carries `edited_by_email` and can no longer be changed by the reviewer; a question the manager clears can no longer be answered by the reviewer. A changed answer that was flagged or resolved becomes RESOLVED. Naming another reviewer without managing the project returns PERMISSION_DENIED.
+     * Save a reviewer\'s review form answers on a conversation
+     */
+    async saveReviewFormAnswersRaw(requestParameters: SaveReviewFormAnswersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalReviewsAPIReviewerFormAnswers>> {
+        const requestOptions = await this.saveReviewFormAnswersRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => CovalReviewsAPIReviewerFormAnswersFromJSON(jsonValue));
+    }
+
+    /**
+     * Replace one reviewer\'s answers to the project\'s review form on one conversation with the full set sent, and return the live answers after the save. Answers already stored are kept as they are; an empty `answers` list clears them. Answers are checked against the form: each must fit its question\'s type and selection mode, a follow-up question can be answered only when its parent answer leads to it, and a deleted question or option is accepted only when the reviewer already holds that same answer. Required questions are not enforced here; completing the conversation reports any still missing.  Omit `assignee` and `assignee_user_id` to save the authenticated reviewer\'s own answers. Only someone on the project may save their own answers: the project creator, a reviewer on its roster, a project member or a manager; a project with no members yet accepts anyone in the organization. Anyone else gets PERMISSION_DENIED. A reviewer cannot change an answer a manager\'s edit wrote. A service key must name a reviewer on the project, and its save is that reviewer\'s own save. A personal key whose user manages the project (the project creator, a project manager, or any member while the project has no manager) may name another reviewer: the save is recorded as the manager\'s edit. Each question whose answer changes keeps the reviewer\'s earlier answer, returned as `original_values`, and the new answer carries `edited_by_email` and can no longer be changed by the reviewer; a question the manager clears can no longer be answered by the reviewer. A changed answer that was flagged or resolved becomes RESOLVED. Naming another reviewer without managing the project returns PERMISSION_DENIED.
+     * Save a reviewer\'s review form answers on a conversation
+     */
+    async saveReviewFormAnswers(requestParameters: SaveReviewFormAnswersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalReviewsAPIReviewerFormAnswers> {
+        const response = await this.saveReviewFormAnswersRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

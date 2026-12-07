@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime.js';
-import type { CovalDashboardsAPIErrorResponseErrorDetailsInner } from './CovalDashboardsAPIErrorResponseErrorDetailsInner.js';
+import type { CovalReviewsAPIErrorResponseErrorDetailsInner } from './CovalReviewsAPIErrorResponseErrorDetailsInner.js';
 import {
-    CovalDashboardsAPIErrorResponseErrorDetailsInnerFromJSON,
-    CovalDashboardsAPIErrorResponseErrorDetailsInnerFromJSONTyped,
-    CovalDashboardsAPIErrorResponseErrorDetailsInnerToJSON,
-    CovalDashboardsAPIErrorResponseErrorDetailsInnerToJSONTyped,
-} from './CovalDashboardsAPIErrorResponseErrorDetailsInner.js';
+    CovalReviewsAPIErrorResponseErrorDetailsInnerFromJSON,
+    CovalReviewsAPIErrorResponseErrorDetailsInnerFromJSONTyped,
+    CovalReviewsAPIErrorResponseErrorDetailsInnerToJSON,
+    CovalReviewsAPIErrorResponseErrorDetailsInnerToJSONTyped,
+} from './CovalReviewsAPIErrorResponseErrorDetailsInner.js';
 
 /**
  * 
@@ -41,10 +41,10 @@ export interface CovalReviewsAPIErrorResponseError {
     message?: string;
     /**
      * Detailed error information
-     * @type {Array<CovalDashboardsAPIErrorResponseErrorDetailsInner>}
+     * @type {Array<CovalReviewsAPIErrorResponseErrorDetailsInner>}
      * @memberof CovalReviewsAPIErrorResponseError
      */
-    details?: Array<CovalDashboardsAPIErrorResponseErrorDetailsInner>;
+    details?: Array<CovalReviewsAPIErrorResponseErrorDetailsInner>;
 }
 
 /**
@@ -66,7 +66,7 @@ export function CovalReviewsAPIErrorResponseErrorFromJSONTyped(json: any, ignore
         
         'code': json['code'] == null ? undefined : json['code'],
         'message': json['message'] == null ? undefined : json['message'],
-        'details': json['details'] == null ? undefined : ((json['details'] as Array<any>).map(CovalDashboardsAPIErrorResponseErrorDetailsInnerFromJSON)),
+        'details': json['details'] == null ? undefined : ((json['details'] as Array<any>).map(CovalReviewsAPIErrorResponseErrorDetailsInnerFromJSON)),
     };
 }
 
@@ -83,7 +83,7 @@ export function CovalReviewsAPIErrorResponseErrorToJSONTyped(value?: CovalReview
         
         'code': value['code'],
         'message': value['message'],
-        'details': value['details'] == null ? undefined : ((value['details'] as Array<any>).map(CovalDashboardsAPIErrorResponseErrorDetailsInnerToJSON)),
+        'details': value['details'] == null ? undefined : ((value['details'] as Array<any>).map(CovalReviewsAPIErrorResponseErrorDetailsInnerToJSON)),
     };
 }
 

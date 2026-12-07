@@ -37,6 +37,12 @@ export interface CovalReviewsAPICompleteReviewConversationBlocker {
      * @memberof CovalReviewsAPICompleteReviewConversationBlocker
      */
     metric_id?: string | null;
+    /**
+     * The review form question still to answer, on a MISSING_REVIEW_LABEL blocker. Null on other blockers, on a project that predates the review form, and when every question on the form is deleted.
+     * @type {string}
+     * @memberof CovalReviewsAPICompleteReviewConversationBlocker
+     */
+    question_id?: string | null;
 }
 
 
@@ -73,6 +79,7 @@ export function CovalReviewsAPICompleteReviewConversationBlockerFromJSONTyped(js
         'code': json['code'],
         'message': json['message'],
         'metric_id': json['metric_id'] == null ? undefined : json['metric_id'],
+        'question_id': json['question_id'] == null ? undefined : json['question_id'],
     };
 }
 
@@ -90,6 +97,7 @@ export function CovalReviewsAPICompleteReviewConversationBlockerToJSONTyped(valu
         'code': value['code'],
         'message': value['message'],
         'metric_id': value['metric_id'],
+        'question_id': value['question_id'],
     };
 }
 

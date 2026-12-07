@@ -31,6 +31,8 @@ from coval_sdk.models.coval_reviews_api_get_review_project_response import Coval
 from coval_sdk.models.coval_reviews_api_list_review_projects_response import CovalReviewsAPIListReviewProjectsResponse
 from coval_sdk.models.coval_reviews_api_review_disagreement_state_response import CovalReviewsAPIReviewDisagreementStateResponse
 from coval_sdk.models.coval_reviews_api_review_project_progress import CovalReviewsAPIReviewProjectProgress
+from coval_sdk.models.coval_reviews_api_reviewer_form_answers import CovalReviewsAPIReviewerFormAnswers
+from coval_sdk.models.coval_reviews_api_save_review_form_answers_request import CovalReviewsAPISaveReviewFormAnswersRequest
 from coval_sdk.models.coval_reviews_api_update_review_project_request import CovalReviewsAPIUpdateReviewProjectRequest
 from coval_sdk.models.coval_reviews_api_update_review_project_response import CovalReviewsAPIUpdateReviewProjectResponse
 
@@ -2801,6 +2803,682 @@ class ReviewProjectsApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/review-projects',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def lookup_review_form_answers(
+        self,
+        project_id: Annotated[StrictStr, Field(description="Review project ID (ULID).")],
+        simulation_output_id: Annotated[str, Field(min_length=1, strict=True, description="The conversation whose answers to read.")],
+        x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
+        assignee: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True)]], Field(description="Email of the project reviewer whose answers to read. Omit both reviewer parameters to read the authenticated reviewer's answers; a service key must name one. A reviewer with no Coval user on the project must be named by `assignee_user_id`.")] = None,
+        assignee_user_id: Annotated[Optional[Annotated[str, Field(min_length=26, strict=True, max_length=26)]], Field(description="Coval User ID of the project reviewer whose answers to read. An `assignee` sent alongside it must belong to the same reviewer.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> CovalReviewsAPIReviewerFormAnswers:
+        """Get a reviewer's review form answers on a conversation
+
+        Return one reviewer's live answers to the project's review form on one conversation, in form order. Omit `assignee` and `assignee_user_id` to read the authenticated reviewer's own answers. A service key must name a reviewer on the project. A personal key may name another reviewer only when its user manages the project: the project creator, a project manager, or any member while the project has no manager. Otherwise naming another reviewer returns PERMISSION_DENIED. Unknown query parameters are rejected with INVALID_ARGUMENT.
+
+        :param project_id: Review project ID (ULID). (required)
+        :type project_id: str
+        :param simulation_output_id: The conversation whose answers to read. (required)
+        :type simulation_output_id: str
+        :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
+        :type x_coval_workspace_id: str
+        :param assignee: Email of the project reviewer whose answers to read. Omit both reviewer parameters to read the authenticated reviewer's answers; a service key must name one. A reviewer with no Coval user on the project must be named by `assignee_user_id`.
+        :type assignee: str
+        :param assignee_user_id: Coval User ID of the project reviewer whose answers to read. An `assignee` sent alongside it must belong to the same reviewer.
+        :type assignee_user_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._lookup_review_form_answers_serialize(
+            project_id=project_id,
+            simulation_output_id=simulation_output_id,
+            x_coval_workspace_id=x_coval_workspace_id,
+            assignee=assignee,
+            assignee_user_id=assignee_user_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CovalReviewsAPIReviewerFormAnswers",
+            '400': "CovalReviewsAPIErrorResponse",
+            '401': "CovalReviewsAPIErrorResponse",
+            '403': "CovalReviewsAPIErrorResponse",
+            '404': "CovalReviewsAPIErrorResponse",
+            '412': "CovalReviewsAPIErrorResponse",
+            '500': "CovalReviewsAPIErrorResponse",
+            '503': "CovalReviewsAPIErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def lookup_review_form_answers_with_http_info(
+        self,
+        project_id: Annotated[StrictStr, Field(description="Review project ID (ULID).")],
+        simulation_output_id: Annotated[str, Field(min_length=1, strict=True, description="The conversation whose answers to read.")],
+        x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
+        assignee: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True)]], Field(description="Email of the project reviewer whose answers to read. Omit both reviewer parameters to read the authenticated reviewer's answers; a service key must name one. A reviewer with no Coval user on the project must be named by `assignee_user_id`.")] = None,
+        assignee_user_id: Annotated[Optional[Annotated[str, Field(min_length=26, strict=True, max_length=26)]], Field(description="Coval User ID of the project reviewer whose answers to read. An `assignee` sent alongside it must belong to the same reviewer.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[CovalReviewsAPIReviewerFormAnswers]:
+        """Get a reviewer's review form answers on a conversation
+
+        Return one reviewer's live answers to the project's review form on one conversation, in form order. Omit `assignee` and `assignee_user_id` to read the authenticated reviewer's own answers. A service key must name a reviewer on the project. A personal key may name another reviewer only when its user manages the project: the project creator, a project manager, or any member while the project has no manager. Otherwise naming another reviewer returns PERMISSION_DENIED. Unknown query parameters are rejected with INVALID_ARGUMENT.
+
+        :param project_id: Review project ID (ULID). (required)
+        :type project_id: str
+        :param simulation_output_id: The conversation whose answers to read. (required)
+        :type simulation_output_id: str
+        :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
+        :type x_coval_workspace_id: str
+        :param assignee: Email of the project reviewer whose answers to read. Omit both reviewer parameters to read the authenticated reviewer's answers; a service key must name one. A reviewer with no Coval user on the project must be named by `assignee_user_id`.
+        :type assignee: str
+        :param assignee_user_id: Coval User ID of the project reviewer whose answers to read. An `assignee` sent alongside it must belong to the same reviewer.
+        :type assignee_user_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._lookup_review_form_answers_serialize(
+            project_id=project_id,
+            simulation_output_id=simulation_output_id,
+            x_coval_workspace_id=x_coval_workspace_id,
+            assignee=assignee,
+            assignee_user_id=assignee_user_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CovalReviewsAPIReviewerFormAnswers",
+            '400': "CovalReviewsAPIErrorResponse",
+            '401': "CovalReviewsAPIErrorResponse",
+            '403': "CovalReviewsAPIErrorResponse",
+            '404': "CovalReviewsAPIErrorResponse",
+            '412': "CovalReviewsAPIErrorResponse",
+            '500': "CovalReviewsAPIErrorResponse",
+            '503': "CovalReviewsAPIErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def lookup_review_form_answers_without_preload_content(
+        self,
+        project_id: Annotated[StrictStr, Field(description="Review project ID (ULID).")],
+        simulation_output_id: Annotated[str, Field(min_length=1, strict=True, description="The conversation whose answers to read.")],
+        x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
+        assignee: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True)]], Field(description="Email of the project reviewer whose answers to read. Omit both reviewer parameters to read the authenticated reviewer's answers; a service key must name one. A reviewer with no Coval user on the project must be named by `assignee_user_id`.")] = None,
+        assignee_user_id: Annotated[Optional[Annotated[str, Field(min_length=26, strict=True, max_length=26)]], Field(description="Coval User ID of the project reviewer whose answers to read. An `assignee` sent alongside it must belong to the same reviewer.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get a reviewer's review form answers on a conversation
+
+        Return one reviewer's live answers to the project's review form on one conversation, in form order. Omit `assignee` and `assignee_user_id` to read the authenticated reviewer's own answers. A service key must name a reviewer on the project. A personal key may name another reviewer only when its user manages the project: the project creator, a project manager, or any member while the project has no manager. Otherwise naming another reviewer returns PERMISSION_DENIED. Unknown query parameters are rejected with INVALID_ARGUMENT.
+
+        :param project_id: Review project ID (ULID). (required)
+        :type project_id: str
+        :param simulation_output_id: The conversation whose answers to read. (required)
+        :type simulation_output_id: str
+        :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
+        :type x_coval_workspace_id: str
+        :param assignee: Email of the project reviewer whose answers to read. Omit both reviewer parameters to read the authenticated reviewer's answers; a service key must name one. A reviewer with no Coval user on the project must be named by `assignee_user_id`.
+        :type assignee: str
+        :param assignee_user_id: Coval User ID of the project reviewer whose answers to read. An `assignee` sent alongside it must belong to the same reviewer.
+        :type assignee_user_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._lookup_review_form_answers_serialize(
+            project_id=project_id,
+            simulation_output_id=simulation_output_id,
+            x_coval_workspace_id=x_coval_workspace_id,
+            assignee=assignee,
+            assignee_user_id=assignee_user_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CovalReviewsAPIReviewerFormAnswers",
+            '400': "CovalReviewsAPIErrorResponse",
+            '401': "CovalReviewsAPIErrorResponse",
+            '403': "CovalReviewsAPIErrorResponse",
+            '404': "CovalReviewsAPIErrorResponse",
+            '412': "CovalReviewsAPIErrorResponse",
+            '500': "CovalReviewsAPIErrorResponse",
+            '503': "CovalReviewsAPIErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _lookup_review_form_answers_serialize(
+        self,
+        project_id,
+        simulation_output_id,
+        x_coval_workspace_id,
+        assignee,
+        assignee_user_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if project_id is not None:
+            _path_params['project_id'] = project_id
+        # process the query parameters
+        if simulation_output_id is not None:
+            
+            _query_params.append(('simulation_output_id', simulation_output_id))
+            
+        if assignee is not None:
+            
+            _query_params.append(('assignee', assignee))
+            
+        if assignee_user_id is not None:
+            
+            _query_params.append(('assignee_user_id', assignee_user_id))
+            
+        # process the header parameters
+        if x_coval_workspace_id is not None:
+            _header_params['X-Coval-Workspace-Id'] = x_coval_workspace_id
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'Coval_Reviews_API_ApiKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/review-projects/{project_id}/review-form/answers:lookup',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def save_review_form_answers(
+        self,
+        project_id: Annotated[StrictStr, Field(description="Review project ID (ULID).")],
+        coval_reviews_api_save_review_form_answers_request: CovalReviewsAPISaveReviewFormAnswersRequest,
+        x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> CovalReviewsAPIReviewerFormAnswers:
+        """Save a reviewer's review form answers on a conversation
+
+        Replace one reviewer's answers to the project's review form on one conversation with the full set sent, and return the live answers after the save. Answers already stored are kept as they are; an empty `answers` list clears them. Answers are checked against the form: each must fit its question's type and selection mode, a follow-up question can be answered only when its parent answer leads to it, and a deleted question or option is accepted only when the reviewer already holds that same answer. Required questions are not enforced here; completing the conversation reports any still missing.  Omit `assignee` and `assignee_user_id` to save the authenticated reviewer's own answers. Only someone on the project may save their own answers: the project creator, a reviewer on its roster, a project member or a manager; a project with no members yet accepts anyone in the organization. Anyone else gets PERMISSION_DENIED. A reviewer cannot change an answer a manager's edit wrote. A service key must name a reviewer on the project, and its save is that reviewer's own save. A personal key whose user manages the project (the project creator, a project manager, or any member while the project has no manager) may name another reviewer: the save is recorded as the manager's edit. Each question whose answer changes keeps the reviewer's earlier answer, returned as `original_values`, and the new answer carries `edited_by_email` and can no longer be changed by the reviewer; a question the manager clears can no longer be answered by the reviewer. A changed answer that was flagged or resolved becomes RESOLVED. Naming another reviewer without managing the project returns PERMISSION_DENIED.
+
+        :param project_id: Review project ID (ULID). (required)
+        :type project_id: str
+        :param coval_reviews_api_save_review_form_answers_request: (required)
+        :type coval_reviews_api_save_review_form_answers_request: CovalReviewsAPISaveReviewFormAnswersRequest
+        :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
+        :type x_coval_workspace_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._save_review_form_answers_serialize(
+            project_id=project_id,
+            coval_reviews_api_save_review_form_answers_request=coval_reviews_api_save_review_form_answers_request,
+            x_coval_workspace_id=x_coval_workspace_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CovalReviewsAPIReviewerFormAnswers",
+            '400': "CovalReviewsAPIErrorResponse",
+            '401': "CovalReviewsAPIErrorResponse",
+            '403': "CovalReviewsAPIErrorResponse",
+            '404': "CovalReviewsAPIErrorResponse",
+            '409': "CovalReviewsAPIErrorResponse",
+            '412': "CovalReviewsAPIErrorResponse",
+            '500': "CovalReviewsAPIErrorResponse",
+            '503': "CovalReviewsAPIErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def save_review_form_answers_with_http_info(
+        self,
+        project_id: Annotated[StrictStr, Field(description="Review project ID (ULID).")],
+        coval_reviews_api_save_review_form_answers_request: CovalReviewsAPISaveReviewFormAnswersRequest,
+        x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[CovalReviewsAPIReviewerFormAnswers]:
+        """Save a reviewer's review form answers on a conversation
+
+        Replace one reviewer's answers to the project's review form on one conversation with the full set sent, and return the live answers after the save. Answers already stored are kept as they are; an empty `answers` list clears them. Answers are checked against the form: each must fit its question's type and selection mode, a follow-up question can be answered only when its parent answer leads to it, and a deleted question or option is accepted only when the reviewer already holds that same answer. Required questions are not enforced here; completing the conversation reports any still missing.  Omit `assignee` and `assignee_user_id` to save the authenticated reviewer's own answers. Only someone on the project may save their own answers: the project creator, a reviewer on its roster, a project member or a manager; a project with no members yet accepts anyone in the organization. Anyone else gets PERMISSION_DENIED. A reviewer cannot change an answer a manager's edit wrote. A service key must name a reviewer on the project, and its save is that reviewer's own save. A personal key whose user manages the project (the project creator, a project manager, or any member while the project has no manager) may name another reviewer: the save is recorded as the manager's edit. Each question whose answer changes keeps the reviewer's earlier answer, returned as `original_values`, and the new answer carries `edited_by_email` and can no longer be changed by the reviewer; a question the manager clears can no longer be answered by the reviewer. A changed answer that was flagged or resolved becomes RESOLVED. Naming another reviewer without managing the project returns PERMISSION_DENIED.
+
+        :param project_id: Review project ID (ULID). (required)
+        :type project_id: str
+        :param coval_reviews_api_save_review_form_answers_request: (required)
+        :type coval_reviews_api_save_review_form_answers_request: CovalReviewsAPISaveReviewFormAnswersRequest
+        :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
+        :type x_coval_workspace_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._save_review_form_answers_serialize(
+            project_id=project_id,
+            coval_reviews_api_save_review_form_answers_request=coval_reviews_api_save_review_form_answers_request,
+            x_coval_workspace_id=x_coval_workspace_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CovalReviewsAPIReviewerFormAnswers",
+            '400': "CovalReviewsAPIErrorResponse",
+            '401': "CovalReviewsAPIErrorResponse",
+            '403': "CovalReviewsAPIErrorResponse",
+            '404': "CovalReviewsAPIErrorResponse",
+            '409': "CovalReviewsAPIErrorResponse",
+            '412': "CovalReviewsAPIErrorResponse",
+            '500': "CovalReviewsAPIErrorResponse",
+            '503': "CovalReviewsAPIErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def save_review_form_answers_without_preload_content(
+        self,
+        project_id: Annotated[StrictStr, Field(description="Review project ID (ULID).")],
+        coval_reviews_api_save_review_form_answers_request: CovalReviewsAPISaveReviewFormAnswersRequest,
+        x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Save a reviewer's review form answers on a conversation
+
+        Replace one reviewer's answers to the project's review form on one conversation with the full set sent, and return the live answers after the save. Answers already stored are kept as they are; an empty `answers` list clears them. Answers are checked against the form: each must fit its question's type and selection mode, a follow-up question can be answered only when its parent answer leads to it, and a deleted question or option is accepted only when the reviewer already holds that same answer. Required questions are not enforced here; completing the conversation reports any still missing.  Omit `assignee` and `assignee_user_id` to save the authenticated reviewer's own answers. Only someone on the project may save their own answers: the project creator, a reviewer on its roster, a project member or a manager; a project with no members yet accepts anyone in the organization. Anyone else gets PERMISSION_DENIED. A reviewer cannot change an answer a manager's edit wrote. A service key must name a reviewer on the project, and its save is that reviewer's own save. A personal key whose user manages the project (the project creator, a project manager, or any member while the project has no manager) may name another reviewer: the save is recorded as the manager's edit. Each question whose answer changes keeps the reviewer's earlier answer, returned as `original_values`, and the new answer carries `edited_by_email` and can no longer be changed by the reviewer; a question the manager clears can no longer be answered by the reviewer. A changed answer that was flagged or resolved becomes RESOLVED. Naming another reviewer without managing the project returns PERMISSION_DENIED.
+
+        :param project_id: Review project ID (ULID). (required)
+        :type project_id: str
+        :param coval_reviews_api_save_review_form_answers_request: (required)
+        :type coval_reviews_api_save_review_form_answers_request: CovalReviewsAPISaveReviewFormAnswersRequest
+        :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
+        :type x_coval_workspace_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._save_review_form_answers_serialize(
+            project_id=project_id,
+            coval_reviews_api_save_review_form_answers_request=coval_reviews_api_save_review_form_answers_request,
+            x_coval_workspace_id=x_coval_workspace_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CovalReviewsAPIReviewerFormAnswers",
+            '400': "CovalReviewsAPIErrorResponse",
+            '401': "CovalReviewsAPIErrorResponse",
+            '403': "CovalReviewsAPIErrorResponse",
+            '404': "CovalReviewsAPIErrorResponse",
+            '409': "CovalReviewsAPIErrorResponse",
+            '412': "CovalReviewsAPIErrorResponse",
+            '500': "CovalReviewsAPIErrorResponse",
+            '503': "CovalReviewsAPIErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _save_review_form_answers_serialize(
+        self,
+        project_id,
+        coval_reviews_api_save_review_form_answers_request,
+        x_coval_workspace_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if project_id is not None:
+            _path_params['project_id'] = project_id
+        # process the query parameters
+        # process the header parameters
+        if x_coval_workspace_id is not None:
+            _header_params['X-Coval-Workspace-Id'] = x_coval_workspace_id
+        # process the form parameters
+        # process the body parameter
+        if coval_reviews_api_save_review_form_answers_request is not None:
+            _body_params = coval_reviews_api_save_review_form_answers_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'Coval_Reviews_API_ApiKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/review-projects/{project_id}/review-form/answers:save',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
