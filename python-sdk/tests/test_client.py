@@ -84,6 +84,15 @@ def test_renamed_models_keep_their_old_names(
   assert getattr(compatibility_module, old_name) is old_model
 
 
+@pytest.mark.parametrize("value", (0, "", "OK"))
+def test_legacy_alert_and_monitor_computed_values_round_trip(value: Union[int, str]) -> None:
+  for model in (
+    coval_sdk.CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValue,
+    coval_sdk.CovalMonitorsAPIMonitorEventResourceConditionResultsInnerComputedValue,
+  ):
+    assert model.from_dict(value).to_dict() == value
+
+
 def test_client_keeps_the_legacy_conversation_simulation_and_monitor_apis() -> None:
   client = CovalClient("test-key")
   try:
