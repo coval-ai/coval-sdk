@@ -109,6 +109,12 @@ export interface CovalAlertsAPIAlertCondition {
      */
     match_value?: string | null;
     /**
+     * String targets of a SINGLE condition that matches any (EQ) or none (NEQ) of them. Null for a condition with one target.
+     * @type {Array<string>}
+     * @memberof CovalAlertsAPIAlertCondition
+     */
+    match_values?: Array<string> | null;
+    /**
      * String match mode
      * @type {CovalAlertsAPIAlertConditionMatchModeEnum}
      * @memberof CovalAlertsAPIAlertCondition
@@ -182,6 +188,7 @@ export function CovalAlertsAPIAlertConditionFromJSONTyped(json: any, ignoreDiscr
         'window_size_days': json['window_size_days'] == null ? undefined : json['window_size_days'],
         'window_size_runs': json['window_size_runs'] == null ? undefined : json['window_size_runs'],
         'match_value': json['match_value'] == null ? undefined : json['match_value'],
+        'match_values': json['match_values'] == null ? undefined : json['match_values'],
         'match_mode': json['match_mode'] == null ? undefined : json['match_mode'],
         'baseline_id': json['baseline_id'] == null ? undefined : json['baseline_id'],
         'sigma_threshold': json['sigma_threshold'] == null ? undefined : json['sigma_threshold'],
@@ -211,6 +218,7 @@ export function CovalAlertsAPIAlertConditionToJSONTyped(value?: CovalAlertsAPIAl
         'window_size_days': value['window_size_days'],
         'window_size_runs': value['window_size_runs'],
         'match_value': value['match_value'],
+        'match_values': value['match_values'],
         'match_mode': value['match_mode'],
         'baseline_id': value['baseline_id'],
         'sigma_threshold': value['sigma_threshold'],

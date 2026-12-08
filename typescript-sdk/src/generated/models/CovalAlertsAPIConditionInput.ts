@@ -103,6 +103,12 @@ export interface CovalAlertsAPIConditionInput {
      */
     match_value?: string | null;
     /**
+     * String targets for a SINGLE condition. EQ matches a metric value equal to any listed value; NEQ matches a value equal to none of them. match_mode applies to every value. Cannot be combined with match_value or threshold_string. Omit or use null for a condition with one target.
+     * @type {Array<string>}
+     * @memberof CovalAlertsAPIConditionInput
+     */
+    match_values?: Array<string> | null;
+    /**
      * 
      * @type {CovalAlertsAPIConditionInputMatchModeEnum}
      * @memberof CovalAlertsAPIConditionInput
@@ -174,6 +180,7 @@ export function CovalAlertsAPIConditionInputFromJSONTyped(json: any, ignoreDiscr
         'window_size_days': json['window_size_days'] == null ? undefined : json['window_size_days'],
         'window_size_runs': json['window_size_runs'] == null ? undefined : json['window_size_runs'],
         'match_value': json['match_value'] == null ? undefined : json['match_value'],
+        'match_values': json['match_values'] == null ? undefined : json['match_values'],
         'match_mode': json['match_mode'] == null ? undefined : json['match_mode'],
         'baseline_id': json['baseline_id'] == null ? undefined : json['baseline_id'],
         'sigma_threshold': json['sigma_threshold'] == null ? undefined : json['sigma_threshold'],
@@ -202,6 +209,7 @@ export function CovalAlertsAPIConditionInputToJSONTyped(value?: CovalAlertsAPICo
         'window_size_days': value['window_size_days'],
         'window_size_runs': value['window_size_runs'],
         'match_value': value['match_value'],
+        'match_values': value['match_values'],
         'match_mode': value['match_mode'],
         'baseline_id': value['baseline_id'],
         'sigma_threshold': value['sigma_threshold'],

@@ -59,6 +59,11 @@ import {
     CovalReviewsAPIGetReviewProjectResponseToJSON,
 } from '../models/CovalReviewsAPIGetReviewProjectResponse.js';
 import {
+    type CovalReviewsAPIListReviewFormAnswersResponse,
+    CovalReviewsAPIListReviewFormAnswersResponseFromJSON,
+    CovalReviewsAPIListReviewFormAnswersResponseToJSON,
+} from '../models/CovalReviewsAPIListReviewFormAnswersResponse.js';
+import {
     type CovalReviewsAPIListReviewProjectsResponse,
     CovalReviewsAPIListReviewProjectsResponseFromJSON,
     CovalReviewsAPIListReviewProjectsResponseToJSON,
@@ -134,6 +139,20 @@ export interface GetReviewProjectMetricAgreementRequest {
 
 export interface GetReviewProjectProgressRequest {
     projectId: string;
+}
+
+export interface ListReviewFormAnswersRequest {
+    projectId: string;
+    xCovalWorkspaceId?: string;
+    dateField?: ListReviewFormAnswersDateFieldEnum;
+    occurredAtStart?: Date;
+    occurredAtEnd?: Date;
+    assignee?: string;
+    optionId?: string;
+    flagStatus?: ListReviewFormAnswersFlagStatusEnum;
+    includeTotals?: boolean;
+    pageSize?: number;
+    pageToken?: string;
 }
 
 export interface ListReviewProjectsRequest {
@@ -381,6 +400,50 @@ export interface ReviewProjectsApiInterface {
      * Get review project progress
      */
     getReviewProjectProgress(requestParameters: GetReviewProjectProgressRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalReviewsAPIReviewProjectProgress>;
+
+    /**
+     * Creates request options for listReviewFormAnswers without sending the request
+     * @param {string} projectId Review project ID (ULID).
+     * @param {string} [xCovalWorkspaceId] Workspace that scopes this operation. When omitted, the organization\&#39;s active default workspace is used when one can be resolved.
+     * @param {'label_time' | 'occurred_at' | 'created_at'} [dateField] Which time to filter, sort and report conversations by. &#x60;label_time&#x60; is when the conversation\&#39;s newest live answer, by any reviewer, was written; a manager\&#39;s edit writes new answers, while flagging, resolving and changing a text, number or yes/no answer in place do not. &#x60;occurred_at&#x60; is when the call happened, or when the conversation was uploaded or simulated if no call time was given. &#x60;created_at&#x60; is when it was uploaded or simulated.
+     * @param {Date} [occurredAtStart] Include conversations whose &#x60;date_field&#x60; time is at or after this instant. Needs a time zone, such as &#x60;2026-12-01T00:00:00Z&#x60;. Omit for no lower bound.
+     * @param {Date} [occurredAtEnd] Include conversations whose &#x60;date_field&#x60; time is before this instant. Needs a time zone, and must be after &#x60;occurred_at_start&#x60;. Omit for no upper bound.
+     * @param {string} [assignee] Email of one reviewer. Return only that reviewer\&#39;s answers, on conversations where they have a live answer. Matched without regard to case. Omit to return every reviewer\&#39;s answers.
+     * @param {string} [optionId] ID of one option of the project\&#39;s form, live or deleted. Return only conversations where a returned answer picked this choice, has this Yes/No/Unknown value, or is a number meeting this condition. Every returned answer on those conversations comes back, not only the matching ones. An unknown option returns NOT_FOUND.
+     * @param {'FLAGGED' | 'RESOLVED'} [flagStatus] Return only conversations where a returned answer is FLAGGED, or RESOLVED. Every returned answer on those conversations comes back, not only the matching ones.
+     * @param {boolean} [includeTotals] Also return &#x60;conversation_count&#x60;, &#x60;response_count&#x60;, &#x60;flagged_answer_count&#x60; and &#x60;resolved_answer_count&#x60; for the whole filtered set.
+     * @param {number} [pageSize] Most conversations to return on this page.
+     * @param {string} [pageToken] &#x60;next_page_token&#x60; from the previous page, sent with the same filters. Omit, or send it empty, to start at the newest conversation.
+     * @throws {RequiredError}
+     * @memberof ReviewProjectsApiInterface
+     */
+    listReviewFormAnswersRequestOpts(requestParameters: ListReviewFormAnswersRequest): Promise<runtime.RequestOpts>;
+
+    /**
+     * Page through every reviewer\'s live answers to the project\'s review form, grouped by conversation, newest conversation first, for export. A conversation\'s answers never split across pages. Only a service key, or a personal key whose user manages the project (the project creator, a project manager, or any member while the project has no manager), may list answers; anyone else gets PERMISSION_DENIED. Send `next_page_token` back as `page_token` with the same filters to read the next page; a token used with other filters returns INVALID_ARGUMENT. Unknown query parameters are rejected with INVALID_ARGUMENT.
+     * @summary List a project\'s review form answers
+     * @param {string} projectId Review project ID (ULID).
+     * @param {string} [xCovalWorkspaceId] Workspace that scopes this operation. When omitted, the organization\&#39;s active default workspace is used when one can be resolved.
+     * @param {'label_time' | 'occurred_at' | 'created_at'} [dateField] Which time to filter, sort and report conversations by. &#x60;label_time&#x60; is when the conversation\&#39;s newest live answer, by any reviewer, was written; a manager\&#39;s edit writes new answers, while flagging, resolving and changing a text, number or yes/no answer in place do not. &#x60;occurred_at&#x60; is when the call happened, or when the conversation was uploaded or simulated if no call time was given. &#x60;created_at&#x60; is when it was uploaded or simulated.
+     * @param {Date} [occurredAtStart] Include conversations whose &#x60;date_field&#x60; time is at or after this instant. Needs a time zone, such as &#x60;2026-12-01T00:00:00Z&#x60;. Omit for no lower bound.
+     * @param {Date} [occurredAtEnd] Include conversations whose &#x60;date_field&#x60; time is before this instant. Needs a time zone, and must be after &#x60;occurred_at_start&#x60;. Omit for no upper bound.
+     * @param {string} [assignee] Email of one reviewer. Return only that reviewer\&#39;s answers, on conversations where they have a live answer. Matched without regard to case. Omit to return every reviewer\&#39;s answers.
+     * @param {string} [optionId] ID of one option of the project\&#39;s form, live or deleted. Return only conversations where a returned answer picked this choice, has this Yes/No/Unknown value, or is a number meeting this condition. Every returned answer on those conversations comes back, not only the matching ones. An unknown option returns NOT_FOUND.
+     * @param {'FLAGGED' | 'RESOLVED'} [flagStatus] Return only conversations where a returned answer is FLAGGED, or RESOLVED. Every returned answer on those conversations comes back, not only the matching ones.
+     * @param {boolean} [includeTotals] Also return &#x60;conversation_count&#x60;, &#x60;response_count&#x60;, &#x60;flagged_answer_count&#x60; and &#x60;resolved_answer_count&#x60; for the whole filtered set.
+     * @param {number} [pageSize] Most conversations to return on this page.
+     * @param {string} [pageToken] &#x60;next_page_token&#x60; from the previous page, sent with the same filters. Omit, or send it empty, to start at the newest conversation.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ReviewProjectsApiInterface
+     */
+    listReviewFormAnswersRaw(requestParameters: ListReviewFormAnswersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalReviewsAPIListReviewFormAnswersResponse>>;
+
+    /**
+     * Page through every reviewer\'s live answers to the project\'s review form, grouped by conversation, newest conversation first, for export. A conversation\'s answers never split across pages. Only a service key, or a personal key whose user manages the project (the project creator, a project manager, or any member while the project has no manager), may list answers; anyone else gets PERMISSION_DENIED. Send `next_page_token` back as `page_token` with the same filters to read the next page; a token used with other filters returns INVALID_ARGUMENT. Unknown query parameters are rejected with INVALID_ARGUMENT.
+     * List a project\'s review form answers
+     */
+    listReviewFormAnswers(requestParameters: ListReviewFormAnswersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalReviewsAPIListReviewFormAnswersResponse>;
 
     /**
      * Creates request options for listReviewProjects without sending the request
@@ -980,6 +1043,97 @@ export class ReviewProjectsApi extends runtime.BaseAPI implements ReviewProjects
     }
 
     /**
+     * Creates request options for listReviewFormAnswers without sending the request
+     */
+    async listReviewFormAnswersRequestOpts(requestParameters: ListReviewFormAnswersRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling listReviewFormAnswers().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['dateField'] != null) {
+            queryParameters['date_field'] = requestParameters['dateField'];
+        }
+
+        if (requestParameters['occurredAtStart'] != null) {
+            queryParameters['occurred_at_start'] = (requestParameters['occurredAtStart'] as any).toISOString();
+        }
+
+        if (requestParameters['occurredAtEnd'] != null) {
+            queryParameters['occurred_at_end'] = (requestParameters['occurredAtEnd'] as any).toISOString();
+        }
+
+        if (requestParameters['assignee'] != null) {
+            queryParameters['assignee'] = requestParameters['assignee'];
+        }
+
+        if (requestParameters['optionId'] != null) {
+            queryParameters['option_id'] = requestParameters['optionId'];
+        }
+
+        if (requestParameters['flagStatus'] != null) {
+            queryParameters['flag_status'] = requestParameters['flagStatus'];
+        }
+
+        if (requestParameters['includeTotals'] != null) {
+            queryParameters['include_totals'] = requestParameters['includeTotals'];
+        }
+
+        if (requestParameters['pageSize'] != null) {
+            queryParameters['page_size'] = requestParameters['pageSize'];
+        }
+
+        if (requestParameters['pageToken'] != null) {
+            queryParameters['page_token'] = requestParameters['pageToken'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xCovalWorkspaceId'] != null) {
+            headerParameters['X-Coval-Workspace-Id'] = String(requestParameters['xCovalWorkspaceId']);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-Key"] = await this.configuration.apiKey("X-API-Key"); // Coval_Reviews_API_ApiKeyAuth authentication
+        }
+
+
+        let urlPath = `/review-projects/{project_id}/review-form/answers`;
+        urlPath = urlPath.replace('{project_id}', encodeURIComponent(String(requestParameters['projectId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Page through every reviewer\'s live answers to the project\'s review form, grouped by conversation, newest conversation first, for export. A conversation\'s answers never split across pages. Only a service key, or a personal key whose user manages the project (the project creator, a project manager, or any member while the project has no manager), may list answers; anyone else gets PERMISSION_DENIED. Send `next_page_token` back as `page_token` with the same filters to read the next page; a token used with other filters returns INVALID_ARGUMENT. Unknown query parameters are rejected with INVALID_ARGUMENT.
+     * List a project\'s review form answers
+     */
+    async listReviewFormAnswersRaw(requestParameters: ListReviewFormAnswersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalReviewsAPIListReviewFormAnswersResponse>> {
+        const requestOptions = await this.listReviewFormAnswersRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => CovalReviewsAPIListReviewFormAnswersResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Page through every reviewer\'s live answers to the project\'s review form, grouped by conversation, newest conversation first, for export. A conversation\'s answers never split across pages. Only a service key, or a personal key whose user manages the project (the project creator, a project manager, or any member while the project has no manager), may list answers; anyone else gets PERMISSION_DENIED. Send `next_page_token` back as `page_token` with the same filters to read the next page; a token used with other filters returns INVALID_ARGUMENT. Unknown query parameters are rejected with INVALID_ARGUMENT.
+     * List a project\'s review form answers
+     */
+    async listReviewFormAnswers(requestParameters: ListReviewFormAnswersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalReviewsAPIListReviewFormAnswersResponse> {
+        const response = await this.listReviewFormAnswersRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for listReviewProjects without sending the request
      */
     async listReviewProjectsRequestOpts(requestParameters: ListReviewProjectsRequest): Promise<runtime.RequestOpts> {
@@ -1268,3 +1422,20 @@ export const GetReviewProjectMetricAgreementCriteriaViewModeEnum = {
     Criteria: 'criteria'
 } as const;
 export type GetReviewProjectMetricAgreementCriteriaViewModeEnum = typeof GetReviewProjectMetricAgreementCriteriaViewModeEnum[keyof typeof GetReviewProjectMetricAgreementCriteriaViewModeEnum];
+/**
+ * @export
+ */
+export const ListReviewFormAnswersDateFieldEnum = {
+    LabelTime: 'label_time',
+    OccurredAt: 'occurred_at',
+    CreatedAt: 'created_at'
+} as const;
+export type ListReviewFormAnswersDateFieldEnum = typeof ListReviewFormAnswersDateFieldEnum[keyof typeof ListReviewFormAnswersDateFieldEnum];
+/**
+ * @export
+ */
+export const ListReviewFormAnswersFlagStatusEnum = {
+    Flagged: 'FLAGGED',
+    Resolved: 'RESOLVED'
+} as const;
+export type ListReviewFormAnswersFlagStatusEnum = typeof ListReviewFormAnswersFlagStatusEnum[keyof typeof ListReviewFormAnswersFlagStatusEnum];

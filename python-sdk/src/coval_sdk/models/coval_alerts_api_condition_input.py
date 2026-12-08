@@ -42,13 +42,14 @@ class CovalAlertsAPIConditionInput(BaseModel):
     window_size_days: Optional[Annotated[int, Field(le=365, strict=True, ge=1)]] = None
     window_size_runs: Optional[Annotated[int, Field(le=10000, strict=True, ge=1)]] = None
     match_value: Optional[StrictStr] = None
+    match_values: Optional[Annotated[List[Annotated[str, Field(min_length=1, strict=True, max_length=1024)]], Field(min_length=1, max_length=50)]] = Field(default=None, description="String targets for a SINGLE condition. EQ matches a metric value equal to any listed value; NEQ matches a value equal to none of them. match_mode applies to every value. Cannot be combined with match_value or threshold_string. Omit or use null for a condition with one target.")
     match_mode: Optional[StrictStr] = None
     baseline_id: Optional[StrictStr] = Field(default=None, description="ULID of the metric baseline to evaluate. Required for BASELINE_DEVIATION.")
     sigma_threshold: Optional[Union[Annotated[float, Field(strict=True, gt=0)], Annotated[int, Field(strict=True, gt=0)]]] = Field(default=None, description="Sigmas from the baseline that constitute an anomaly")
     direction: Optional[CovalAlertsAPIBaselineDeviationDirection] = Field(default=None, description="Which direction of deviation counts as anomalous")
     warm_up_count: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Minimum baseline observations required before the alert can fire")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["metric_id", "aggregation", "operator", "simulation_status", "threshold_float", "threshold_string", "window_size_days", "window_size_runs", "match_value", "match_mode", "baseline_id", "sigma_threshold", "direction", "warm_up_count"]
+    __properties: ClassVar[List[str]] = ["metric_id", "aggregation", "operator", "simulation_status", "threshold_float", "threshold_string", "window_size_days", "window_size_runs", "match_value", "match_values", "match_mode", "baseline_id", "sigma_threshold", "direction", "warm_up_count"]
 
     @field_validator('match_mode')
     def match_mode_validate_enum(cls, value):
@@ -141,6 +142,11 @@ class CovalAlertsAPIConditionInput(BaseModel):
         if self.match_value is None and "match_value" in self.model_fields_set:
             _dict['match_value'] = None
 
+        # set to None if match_values (nullable) is None
+        # and model_fields_set contains the field
+        if self.match_values is None and "match_values" in self.model_fields_set:
+            _dict['match_values'] = None
+
         # set to None if match_mode (nullable) is None
         # and model_fields_set contains the field
         if self.match_mode is None and "match_mode" in self.model_fields_set:
@@ -187,6 +193,7 @@ class CovalAlertsAPIConditionInput(BaseModel):
             "window_size_days": obj.get("window_size_days"),
             "window_size_runs": obj.get("window_size_runs"),
             "match_value": obj.get("match_value"),
+            "match_values": obj.get("match_values"),
             "match_mode": obj.get("match_mode"),
             "baseline_id": obj.get("baseline_id"),
             "sigma_threshold": obj.get("sigma_threshold"),

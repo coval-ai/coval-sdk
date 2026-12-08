@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from datetime import datetime
-from pydantic import Field, StrictStr, field_validator
+from pydantic import Field, StrictBool, StrictStr, field_validator
 from typing import Any, Dict, Optional
 from typing_extensions import Annotated
 from coval_sdk.models.coval_reviews_api_complete_review_conversation_request import CovalReviewsAPICompleteReviewConversationRequest
@@ -28,6 +28,7 @@ from coval_sdk.models.coval_reviews_api_get_human_review_project_insights_respon
 from coval_sdk.models.coval_reviews_api_get_project_metric_agreement_response import CovalReviewsAPIGetProjectMetricAgreementResponse
 from coval_sdk.models.coval_reviews_api_get_review_disagreement_state_request import CovalReviewsAPIGetReviewDisagreementStateRequest
 from coval_sdk.models.coval_reviews_api_get_review_project_response import CovalReviewsAPIGetReviewProjectResponse
+from coval_sdk.models.coval_reviews_api_list_review_form_answers_response import CovalReviewsAPIListReviewFormAnswersResponse
 from coval_sdk.models.coval_reviews_api_list_review_projects_response import CovalReviewsAPIListReviewProjectsResponse
 from coval_sdk.models.coval_reviews_api_review_disagreement_state_response import CovalReviewsAPIReviewDisagreementStateResponse
 from coval_sdk.models.coval_reviews_api_review_project_progress import CovalReviewsAPIReviewProjectProgress
@@ -2479,6 +2480,474 @@ class ReviewProjectsApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/review-projects/{project_id}/progress',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def list_review_form_answers(
+        self,
+        project_id: Annotated[StrictStr, Field(description="Review project ID (ULID).")],
+        x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
+        date_field: Annotated[Optional[StrictStr], Field(description="Which time to filter, sort and report conversations by. `label_time` is when the conversation's newest live answer, by any reviewer, was written; a manager's edit writes new answers, while flagging, resolving and changing a text, number or yes/no answer in place do not. `occurred_at` is when the call happened, or when the conversation was uploaded or simulated if no call time was given. `created_at` is when it was uploaded or simulated.")] = None,
+        occurred_at_start: Annotated[Optional[datetime], Field(description="Include conversations whose `date_field` time is at or after this instant. Needs a time zone, such as `2026-12-01T00:00:00Z`. Omit for no lower bound.")] = None,
+        occurred_at_end: Annotated[Optional[datetime], Field(description="Include conversations whose `date_field` time is before this instant. Needs a time zone, and must be after `occurred_at_start`. Omit for no upper bound.")] = None,
+        assignee: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=320)]], Field(description="Email of one reviewer. Return only that reviewer's answers, on conversations where they have a live answer. Matched without regard to case. Omit to return every reviewer's answers.")] = None,
+        option_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True)]], Field(description="ID of one option of the project's form, live or deleted. Return only conversations where a returned answer picked this choice, has this Yes/No/Unknown value, or is a number meeting this condition. Every returned answer on those conversations comes back, not only the matching ones. An unknown option returns NOT_FOUND.")] = None,
+        flag_status: Annotated[Optional[StrictStr], Field(description="Return only conversations where a returned answer is FLAGGED, or RESOLVED. Every returned answer on those conversations comes back, not only the matching ones.")] = None,
+        include_totals: Annotated[Optional[StrictBool], Field(description="Also return `conversation_count`, `response_count`, `flagged_answer_count` and `resolved_answer_count` for the whole filtered set.")] = None,
+        page_size: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Most conversations to return on this page.")] = None,
+        page_token: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2048)]], Field(description="`next_page_token` from the previous page, sent with the same filters. Omit, or send it empty, to start at the newest conversation.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> CovalReviewsAPIListReviewFormAnswersResponse:
+        """List a project's review form answers
+
+        Page through every reviewer's live answers to the project's review form, grouped by conversation, newest conversation first, for export. A conversation's answers never split across pages. Only a service key, or a personal key whose user manages the project (the project creator, a project manager, or any member while the project has no manager), may list answers; anyone else gets PERMISSION_DENIED. Send `next_page_token` back as `page_token` with the same filters to read the next page; a token used with other filters returns INVALID_ARGUMENT. Unknown query parameters are rejected with INVALID_ARGUMENT.
+
+        :param project_id: Review project ID (ULID). (required)
+        :type project_id: str
+        :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
+        :type x_coval_workspace_id: str
+        :param date_field: Which time to filter, sort and report conversations by. `label_time` is when the conversation's newest live answer, by any reviewer, was written; a manager's edit writes new answers, while flagging, resolving and changing a text, number or yes/no answer in place do not. `occurred_at` is when the call happened, or when the conversation was uploaded or simulated if no call time was given. `created_at` is when it was uploaded or simulated.
+        :type date_field: str
+        :param occurred_at_start: Include conversations whose `date_field` time is at or after this instant. Needs a time zone, such as `2026-12-01T00:00:00Z`. Omit for no lower bound.
+        :type occurred_at_start: datetime
+        :param occurred_at_end: Include conversations whose `date_field` time is before this instant. Needs a time zone, and must be after `occurred_at_start`. Omit for no upper bound.
+        :type occurred_at_end: datetime
+        :param assignee: Email of one reviewer. Return only that reviewer's answers, on conversations where they have a live answer. Matched without regard to case. Omit to return every reviewer's answers.
+        :type assignee: str
+        :param option_id: ID of one option of the project's form, live or deleted. Return only conversations where a returned answer picked this choice, has this Yes/No/Unknown value, or is a number meeting this condition. Every returned answer on those conversations comes back, not only the matching ones. An unknown option returns NOT_FOUND.
+        :type option_id: str
+        :param flag_status: Return only conversations where a returned answer is FLAGGED, or RESOLVED. Every returned answer on those conversations comes back, not only the matching ones.
+        :type flag_status: str
+        :param include_totals: Also return `conversation_count`, `response_count`, `flagged_answer_count` and `resolved_answer_count` for the whole filtered set.
+        :type include_totals: bool
+        :param page_size: Most conversations to return on this page.
+        :type page_size: int
+        :param page_token: `next_page_token` from the previous page, sent with the same filters. Omit, or send it empty, to start at the newest conversation.
+        :type page_token: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_review_form_answers_serialize(
+            project_id=project_id,
+            x_coval_workspace_id=x_coval_workspace_id,
+            date_field=date_field,
+            occurred_at_start=occurred_at_start,
+            occurred_at_end=occurred_at_end,
+            assignee=assignee,
+            option_id=option_id,
+            flag_status=flag_status,
+            include_totals=include_totals,
+            page_size=page_size,
+            page_token=page_token,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CovalReviewsAPIListReviewFormAnswersResponse",
+            '400': "CovalReviewsAPIErrorResponse",
+            '401': "CovalReviewsAPIErrorResponse",
+            '403': "CovalReviewsAPIErrorResponse",
+            '404': "CovalReviewsAPIErrorResponse",
+            '412': "CovalReviewsAPIErrorResponse",
+            '500': "CovalReviewsAPIErrorResponse",
+            '503': "CovalReviewsAPIErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def list_review_form_answers_with_http_info(
+        self,
+        project_id: Annotated[StrictStr, Field(description="Review project ID (ULID).")],
+        x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
+        date_field: Annotated[Optional[StrictStr], Field(description="Which time to filter, sort and report conversations by. `label_time` is when the conversation's newest live answer, by any reviewer, was written; a manager's edit writes new answers, while flagging, resolving and changing a text, number or yes/no answer in place do not. `occurred_at` is when the call happened, or when the conversation was uploaded or simulated if no call time was given. `created_at` is when it was uploaded or simulated.")] = None,
+        occurred_at_start: Annotated[Optional[datetime], Field(description="Include conversations whose `date_field` time is at or after this instant. Needs a time zone, such as `2026-12-01T00:00:00Z`. Omit for no lower bound.")] = None,
+        occurred_at_end: Annotated[Optional[datetime], Field(description="Include conversations whose `date_field` time is before this instant. Needs a time zone, and must be after `occurred_at_start`. Omit for no upper bound.")] = None,
+        assignee: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=320)]], Field(description="Email of one reviewer. Return only that reviewer's answers, on conversations where they have a live answer. Matched without regard to case. Omit to return every reviewer's answers.")] = None,
+        option_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True)]], Field(description="ID of one option of the project's form, live or deleted. Return only conversations where a returned answer picked this choice, has this Yes/No/Unknown value, or is a number meeting this condition. Every returned answer on those conversations comes back, not only the matching ones. An unknown option returns NOT_FOUND.")] = None,
+        flag_status: Annotated[Optional[StrictStr], Field(description="Return only conversations where a returned answer is FLAGGED, or RESOLVED. Every returned answer on those conversations comes back, not only the matching ones.")] = None,
+        include_totals: Annotated[Optional[StrictBool], Field(description="Also return `conversation_count`, `response_count`, `flagged_answer_count` and `resolved_answer_count` for the whole filtered set.")] = None,
+        page_size: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Most conversations to return on this page.")] = None,
+        page_token: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2048)]], Field(description="`next_page_token` from the previous page, sent with the same filters. Omit, or send it empty, to start at the newest conversation.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[CovalReviewsAPIListReviewFormAnswersResponse]:
+        """List a project's review form answers
+
+        Page through every reviewer's live answers to the project's review form, grouped by conversation, newest conversation first, for export. A conversation's answers never split across pages. Only a service key, or a personal key whose user manages the project (the project creator, a project manager, or any member while the project has no manager), may list answers; anyone else gets PERMISSION_DENIED. Send `next_page_token` back as `page_token` with the same filters to read the next page; a token used with other filters returns INVALID_ARGUMENT. Unknown query parameters are rejected with INVALID_ARGUMENT.
+
+        :param project_id: Review project ID (ULID). (required)
+        :type project_id: str
+        :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
+        :type x_coval_workspace_id: str
+        :param date_field: Which time to filter, sort and report conversations by. `label_time` is when the conversation's newest live answer, by any reviewer, was written; a manager's edit writes new answers, while flagging, resolving and changing a text, number or yes/no answer in place do not. `occurred_at` is when the call happened, or when the conversation was uploaded or simulated if no call time was given. `created_at` is when it was uploaded or simulated.
+        :type date_field: str
+        :param occurred_at_start: Include conversations whose `date_field` time is at or after this instant. Needs a time zone, such as `2026-12-01T00:00:00Z`. Omit for no lower bound.
+        :type occurred_at_start: datetime
+        :param occurred_at_end: Include conversations whose `date_field` time is before this instant. Needs a time zone, and must be after `occurred_at_start`. Omit for no upper bound.
+        :type occurred_at_end: datetime
+        :param assignee: Email of one reviewer. Return only that reviewer's answers, on conversations where they have a live answer. Matched without regard to case. Omit to return every reviewer's answers.
+        :type assignee: str
+        :param option_id: ID of one option of the project's form, live or deleted. Return only conversations where a returned answer picked this choice, has this Yes/No/Unknown value, or is a number meeting this condition. Every returned answer on those conversations comes back, not only the matching ones. An unknown option returns NOT_FOUND.
+        :type option_id: str
+        :param flag_status: Return only conversations where a returned answer is FLAGGED, or RESOLVED. Every returned answer on those conversations comes back, not only the matching ones.
+        :type flag_status: str
+        :param include_totals: Also return `conversation_count`, `response_count`, `flagged_answer_count` and `resolved_answer_count` for the whole filtered set.
+        :type include_totals: bool
+        :param page_size: Most conversations to return on this page.
+        :type page_size: int
+        :param page_token: `next_page_token` from the previous page, sent with the same filters. Omit, or send it empty, to start at the newest conversation.
+        :type page_token: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_review_form_answers_serialize(
+            project_id=project_id,
+            x_coval_workspace_id=x_coval_workspace_id,
+            date_field=date_field,
+            occurred_at_start=occurred_at_start,
+            occurred_at_end=occurred_at_end,
+            assignee=assignee,
+            option_id=option_id,
+            flag_status=flag_status,
+            include_totals=include_totals,
+            page_size=page_size,
+            page_token=page_token,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CovalReviewsAPIListReviewFormAnswersResponse",
+            '400': "CovalReviewsAPIErrorResponse",
+            '401': "CovalReviewsAPIErrorResponse",
+            '403': "CovalReviewsAPIErrorResponse",
+            '404': "CovalReviewsAPIErrorResponse",
+            '412': "CovalReviewsAPIErrorResponse",
+            '500': "CovalReviewsAPIErrorResponse",
+            '503': "CovalReviewsAPIErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def list_review_form_answers_without_preload_content(
+        self,
+        project_id: Annotated[StrictStr, Field(description="Review project ID (ULID).")],
+        x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
+        date_field: Annotated[Optional[StrictStr], Field(description="Which time to filter, sort and report conversations by. `label_time` is when the conversation's newest live answer, by any reviewer, was written; a manager's edit writes new answers, while flagging, resolving and changing a text, number or yes/no answer in place do not. `occurred_at` is when the call happened, or when the conversation was uploaded or simulated if no call time was given. `created_at` is when it was uploaded or simulated.")] = None,
+        occurred_at_start: Annotated[Optional[datetime], Field(description="Include conversations whose `date_field` time is at or after this instant. Needs a time zone, such as `2026-12-01T00:00:00Z`. Omit for no lower bound.")] = None,
+        occurred_at_end: Annotated[Optional[datetime], Field(description="Include conversations whose `date_field` time is before this instant. Needs a time zone, and must be after `occurred_at_start`. Omit for no upper bound.")] = None,
+        assignee: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=320)]], Field(description="Email of one reviewer. Return only that reviewer's answers, on conversations where they have a live answer. Matched without regard to case. Omit to return every reviewer's answers.")] = None,
+        option_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True)]], Field(description="ID of one option of the project's form, live or deleted. Return only conversations where a returned answer picked this choice, has this Yes/No/Unknown value, or is a number meeting this condition. Every returned answer on those conversations comes back, not only the matching ones. An unknown option returns NOT_FOUND.")] = None,
+        flag_status: Annotated[Optional[StrictStr], Field(description="Return only conversations where a returned answer is FLAGGED, or RESOLVED. Every returned answer on those conversations comes back, not only the matching ones.")] = None,
+        include_totals: Annotated[Optional[StrictBool], Field(description="Also return `conversation_count`, `response_count`, `flagged_answer_count` and `resolved_answer_count` for the whole filtered set.")] = None,
+        page_size: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Most conversations to return on this page.")] = None,
+        page_token: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2048)]], Field(description="`next_page_token` from the previous page, sent with the same filters. Omit, or send it empty, to start at the newest conversation.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """List a project's review form answers
+
+        Page through every reviewer's live answers to the project's review form, grouped by conversation, newest conversation first, for export. A conversation's answers never split across pages. Only a service key, or a personal key whose user manages the project (the project creator, a project manager, or any member while the project has no manager), may list answers; anyone else gets PERMISSION_DENIED. Send `next_page_token` back as `page_token` with the same filters to read the next page; a token used with other filters returns INVALID_ARGUMENT. Unknown query parameters are rejected with INVALID_ARGUMENT.
+
+        :param project_id: Review project ID (ULID). (required)
+        :type project_id: str
+        :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
+        :type x_coval_workspace_id: str
+        :param date_field: Which time to filter, sort and report conversations by. `label_time` is when the conversation's newest live answer, by any reviewer, was written; a manager's edit writes new answers, while flagging, resolving and changing a text, number or yes/no answer in place do not. `occurred_at` is when the call happened, or when the conversation was uploaded or simulated if no call time was given. `created_at` is when it was uploaded or simulated.
+        :type date_field: str
+        :param occurred_at_start: Include conversations whose `date_field` time is at or after this instant. Needs a time zone, such as `2026-12-01T00:00:00Z`. Omit for no lower bound.
+        :type occurred_at_start: datetime
+        :param occurred_at_end: Include conversations whose `date_field` time is before this instant. Needs a time zone, and must be after `occurred_at_start`. Omit for no upper bound.
+        :type occurred_at_end: datetime
+        :param assignee: Email of one reviewer. Return only that reviewer's answers, on conversations where they have a live answer. Matched without regard to case. Omit to return every reviewer's answers.
+        :type assignee: str
+        :param option_id: ID of one option of the project's form, live or deleted. Return only conversations where a returned answer picked this choice, has this Yes/No/Unknown value, or is a number meeting this condition. Every returned answer on those conversations comes back, not only the matching ones. An unknown option returns NOT_FOUND.
+        :type option_id: str
+        :param flag_status: Return only conversations where a returned answer is FLAGGED, or RESOLVED. Every returned answer on those conversations comes back, not only the matching ones.
+        :type flag_status: str
+        :param include_totals: Also return `conversation_count`, `response_count`, `flagged_answer_count` and `resolved_answer_count` for the whole filtered set.
+        :type include_totals: bool
+        :param page_size: Most conversations to return on this page.
+        :type page_size: int
+        :param page_token: `next_page_token` from the previous page, sent with the same filters. Omit, or send it empty, to start at the newest conversation.
+        :type page_token: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_review_form_answers_serialize(
+            project_id=project_id,
+            x_coval_workspace_id=x_coval_workspace_id,
+            date_field=date_field,
+            occurred_at_start=occurred_at_start,
+            occurred_at_end=occurred_at_end,
+            assignee=assignee,
+            option_id=option_id,
+            flag_status=flag_status,
+            include_totals=include_totals,
+            page_size=page_size,
+            page_token=page_token,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CovalReviewsAPIListReviewFormAnswersResponse",
+            '400': "CovalReviewsAPIErrorResponse",
+            '401': "CovalReviewsAPIErrorResponse",
+            '403': "CovalReviewsAPIErrorResponse",
+            '404': "CovalReviewsAPIErrorResponse",
+            '412': "CovalReviewsAPIErrorResponse",
+            '500': "CovalReviewsAPIErrorResponse",
+            '503': "CovalReviewsAPIErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _list_review_form_answers_serialize(
+        self,
+        project_id,
+        x_coval_workspace_id,
+        date_field,
+        occurred_at_start,
+        occurred_at_end,
+        assignee,
+        option_id,
+        flag_status,
+        include_totals,
+        page_size,
+        page_token,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if project_id is not None:
+            _path_params['project_id'] = project_id
+        # process the query parameters
+        if date_field is not None:
+            
+            _query_params.append(('date_field', date_field))
+            
+        if occurred_at_start is not None:
+            if isinstance(occurred_at_start, datetime):
+                _query_params.append(
+                    (
+                        'occurred_at_start',
+                        occurred_at_start.strftime(
+                            self.api_client.configuration.datetime_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('occurred_at_start', occurred_at_start))
+            
+        if occurred_at_end is not None:
+            if isinstance(occurred_at_end, datetime):
+                _query_params.append(
+                    (
+                        'occurred_at_end',
+                        occurred_at_end.strftime(
+                            self.api_client.configuration.datetime_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('occurred_at_end', occurred_at_end))
+            
+        if assignee is not None:
+            
+            _query_params.append(('assignee', assignee))
+            
+        if option_id is not None:
+            
+            _query_params.append(('option_id', option_id))
+            
+        if flag_status is not None:
+            
+            _query_params.append(('flag_status', flag_status))
+            
+        if include_totals is not None:
+            
+            _query_params.append(('include_totals', include_totals))
+            
+        if page_size is not None:
+            
+            _query_params.append(('page_size', page_size))
+            
+        if page_token is not None:
+            
+            _query_params.append(('page_token', page_token))
+            
+        # process the header parameters
+        if x_coval_workspace_id is not None:
+            _header_params['X-Coval-Workspace-Id'] = x_coval_workspace_id
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'Coval_Reviews_API_ApiKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/review-projects/{project_id}/review-form/answers',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
