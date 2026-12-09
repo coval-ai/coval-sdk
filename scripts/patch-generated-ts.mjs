@@ -25,6 +25,7 @@ const ALERT_CONDITION_RESULT = 'CovalAlertsAPIMonitorConditionResult';
 const ALERT_COMPUTED_VALUE = `${ALERT_CONDITION_RESULT}ComputedValue`;
 
 const COMPATIBILITY_MODEL_ALIASES = [
+  ['CreateTestSet201Response', 'CreateTestSet200Response'],
   [
     'CovalAlertsAPIAlertEventResourceConditionResultsInner',
     ALERT_CONDITION_RESULT,
@@ -252,6 +253,35 @@ function patchUpdateRunOneOfOrdering() {
 }
 // --- end update_run oneOf ordering patch ------------------------------------
 
+function patchKeyedCreateBodies() {
+  for (const [body, unkeyed, keyed] of [
+    ['CreateAgentBody', 'CovalAgentsAPICreateAgentRequest', 'CovalAgentsAPIKeyedAgentRequest'],
+    ['CreatePersonaBody', 'CovalPersonasAPICreatePersonaRequest', 'CovalPersonasAPIKeyedPersonaRequest'],
+    ['CreateTestSetBody', 'TestSetsAPICreateTestSetRequest', 'TestSetsAPIKeyedTestSetRequest'],
+  ]) {
+    const path = join(MODELS_DIR, `${body}.ts`);
+    if (!existsSync(path)) continue;
+
+    // The generated shape checks overlap; use the contract's actual discriminator.
+    rewriteGeneratedFile(path, (contents) => {
+      for (const input of ['json', 'value']) {
+        for (const [model, negation] of [[unkeyed, '!'], [keyed, '']]) {
+          const before = `instanceOf${model}(${input})`;
+          const after = `${negation}('resource_key' in ${input})`;
+          if (contents.includes(before)) {
+            contents = contents.replace(before, after);
+          } else if (!contents.includes(after)) {
+            throw new Error(`Generated create request discriminator changed for ${body}`);
+          }
+        }
+      }
+      return contents
+        .replace(`    instanceOf${unkeyed},\n`, '')
+        .replace(`    instanceOf${keyed},\n`, '');
+    });
+  }
+}
+
 // --- ESM extension patch ----------------------------------------------------
 // openapi-generator emits extensionless relative imports (e.g., `from './runtime'`).
 // Node's strict ESM resolver requires .js extensions at runtime, so we append
@@ -430,6 +460,7 @@ writeFileSync(projectUpdateModel, projectUpdateContents);
 
 const compatibilityAliases = patchCompatibilityModelAliases();
 const updateRunOneOfPatches = patchUpdateRunOneOfOrdering();
+patchKeyedCreateBodies();
 
 console.log(
   `\n✓ Applied ${patches} enum patch${patches === 1 ? '' : 'es'} and ` +

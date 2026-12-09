@@ -117,7 +117,9 @@ def export_candidate(
 
 def _check_index(kind: str) -> None:
     paths = (
-        _git("diff", "--cached", "--name-only", "-z").decode().split("\0")[:-1]
+        _git("diff", "--cached", "--no-renames", "--name-only", "-z")
+        .decode()
+        .split("\0")[:-1]
     )
     if not paths:
         raise ValueError("A candidate must contain a change.")
@@ -204,7 +206,7 @@ def prepare_candidate(
     )
     _check_index(kind)
     deleted = (
-        _git("diff", "--cached", "--diff-filter=D", "--name-only", "-z")
+        _git("diff", "--cached", "--no-renames", "--diff-filter=D", "--name-only", "-z")
         .decode()
         .split("\0")[:-1]
     )

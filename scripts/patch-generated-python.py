@@ -35,6 +35,12 @@ API_IMPORT = re.compile(
 
 COMPATIBILITY_MODEL_ALIASES = (
   (
+    "create_test_set201_response",
+    "CreateTestSet201Response",
+    "create_test_set200_response",
+    "CreateTestSet200Response",
+  ),
+  (
     "coval_alerts_api_alert_event_resource_condition_results_inner",
     "CovalAlertsAPIAlertEventResourceConditionResultsInner",
     "coval_alerts_api_monitor_condition_result",
@@ -183,6 +189,34 @@ def patch_compatibility_model_aliases() -> int:
   MODELS_INIT.write_text(models_init_contents)
   INIT.write_text(top_level_contents)
   return patched
+
+
+def patch_create_body_types() -> None:
+  for api, body, body_class in (
+    ("agents_api", "create_agent_body", "CreateAgentBody"),
+    ("personas_api", "create_persona_body", "CreatePersonaBody"),
+    ("test_sets_api", "create_test_set_body", "CreateTestSetBody"),
+  ):
+    path = API_INIT.parent / f"{api}.py"
+    contents = path.read_text()
+    body_import = f"from coval_sdk.models.{body} import {body_class}"
+    if body_import not in contents:
+      continue
+
+    # Pydantic validates the concrete request classes directly so a previously
+    # valid call does not need to wrap its request in a generated oneOf model.
+    request_imports = list(
+      re.finditer(
+        r"^from coval_sdk\.models\.\w+ import (\w+Request)$",
+        (MODELS / f"{body}.py").read_text(),
+        re.MULTILINE,
+      )
+    )
+    request_types = [match[1] for match in request_imports]
+    if len(request_types) != 2 or sum("Keyed" in name for name in request_types) != 1:
+      raise RuntimeError(f"Unexpected create request types in {body_class}")
+    contents = contents.replace(body_import, "\n".join(match[0] for match in request_imports))
+    path.write_text(contents.replace(f": {body_class}", f": Union[{', '.join(request_types)}]"))
 
 
 def patch_api_client() -> None:
@@ -451,6 +485,7 @@ def main() -> None:
   patched_imports = patch_missing_list_import()
   patched_update_fields = patch_update_request_omission_fields()
   patch_update_run_response_compatibility()
+  patch_create_body_types()
   patch_submit_conversation_response_compatibility()
   api_count = patch_client_api_surface()
   compatibility_aliases = patch_compatibility_model_aliases()
