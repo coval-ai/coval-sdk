@@ -365,6 +365,25 @@ bundled.components.schemas ??= {};
 for (const [name, schema] of Object.entries(personaModels)) {
   bundled.components.schemas[name] ??= schema;
 }
+
+// Keep the existing operation request names when the body becomes a union.
+for (const [path, bodyName, parameterName] of [
+  ['/agents', 'CreateAgentBody', 'covalAgentsAPICreateAgentRequest'],
+  ['/personas', 'CreatePersonaBody', 'covalPersonasAPICreatePersonaRequest'],
+  ['/test-sets', 'CreateTestSetBody', 'testSetsAPICreateTestSetRequest'],
+]) {
+  const operation = bundled.paths[path]?.post;
+  const json = operation?.requestBody?.content?.['application/json'];
+  const branches = json?.schema?.oneOf;
+  if (!Array.isArray(branches)) continue;
+  const keyed = branches.find((branch) => /\/Keyed(?:Agent|Persona|TestSet)Request$|_Keyed(?:Agent|Persona|TestSet)Request$/.test(branch.$ref ?? ''));
+  if (!keyed || branches.length !== 2 || bundled.components.schemas[bodyName]) {
+    throw new Error(`Unexpected create request schema for ${path}`);
+  }
+  bundled.components.schemas[bodyName] = json.schema;
+  json.schema = { $ref: `#/components/schemas/${bodyName}` };
+  operation['x-codegen-request-body-name'] = parameterName;
+}
 writeFileSync(OUTPUT, stringify(bundled));
 
 console.log(`\n✓ Bundled spec → ${OUTPUT}`);

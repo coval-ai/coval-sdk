@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/release_candidate.py"
 VERSION = "python-sdk/pyproject.toml"
 TAG = "v1.2.3"
+GENERATED_MODEL = "typescript-sdk/src/generated/models/OldModel.ts"
 
 
 def run(root, *command, check=True):
@@ -47,6 +48,9 @@ def candidate(tmp_path):
     path.write_text('[project]\nversion = "1.2.2"\n')
     (builder / "CHANGELOG.md").write_text("# Changelog\n")
     (builder / "README.md").write_text("untouched\n")
+    model = builder / GENERATED_MODEL
+    model.parent.mkdir(parents=True)
+    model.write_text("export interface Model { name: string }\n")
     git(builder, "add", ".")
     git(builder, "commit", "-m", "initial")
     git(builder, "push", "origin", "main")
@@ -142,6 +146,33 @@ def test_candidate_is_data_until_independently_promoted(candidate):
     assert not git(
         publisher, "ls-remote", "origin", "refs/heads/main"
     ).startswith(base)
+
+
+def test_regeneration_replaces_renamed_generated_file(candidate):
+    builder, publisher, _, base = candidate
+    source = "1" * 40
+    input_file = builder / GENERATED_MODEL
+    output_file = input_file.with_name("NewModel.ts")
+    regeneration = publisher.parent / "regeneration"
+    git(builder, "checkout", "--detach", base)
+    input_file.rename(output_file)
+    git(builder, "add", "-A")
+    git(builder, "commit", "-m", "rename generated model")
+    assert git(builder, "diff", "--name-status", "-M", base, "HEAD").startswith(
+        "R100\t"
+    )
+    run(
+        builder, sys.executable, str(SCRIPT), "export", "regeneration",
+        str(regeneration), "--source", source,
+    )
+    result = run(
+        publisher, sys.executable, str(SCRIPT), "prepare", "regeneration",
+        str(regeneration), "--source", source, "--base", base, check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    assert not (publisher / GENERATED_MODEL).exists()
+    assert (publisher / output_file.relative_to(builder)).read_text() == output_file.read_text()
+    assert git(publisher, "status", "--porcelain") == ""
 
 
 @pytest.mark.parametrize(
