@@ -232,6 +232,12 @@ export interface CovalReviewsAPIReviewProjectResource {
      * @memberof CovalReviewsAPIReviewProjectResource
      */
     review_label_selection_mode?: CovalReviewsAPIReviewProjectResourceReviewLabelSelectionModeEnum | null;
+    /**
+     * Whether reviewers answer the project's review form instead of the legacy review labels. False for a project that predates the review form, and for every project while the review form is off for the organization.
+     * @type {boolean}
+     * @memberof CovalReviewsAPIReviewProjectResource
+     */
+    readonly uses_review_form?: boolean;
 }
 
 
@@ -339,6 +345,7 @@ export function CovalReviewsAPIReviewProjectResourceFromJSONTyped(json: any, ign
         'review_label_input_mode': json['review_label_input_mode'] == null ? undefined : json['review_label_input_mode'],
         'review_label_options': json['review_label_options'] == null ? undefined : json['review_label_options'],
         'review_label_selection_mode': json['review_label_selection_mode'] == null ? undefined : json['review_label_selection_mode'],
+        'uses_review_form': json['uses_review_form'] == null ? undefined : json['uses_review_form'],
     };
 }
 
@@ -346,7 +353,7 @@ export function CovalReviewsAPIReviewProjectResourceToJSON(json: any): CovalRevi
     return CovalReviewsAPIReviewProjectResourceToJSONTyped(json, false);
 }
 
-export function CovalReviewsAPIReviewProjectResourceToJSONTyped(value?: Omit<CovalReviewsAPIReviewProjectResource, 'created_at'|'created_by'|'updated_at'|'updated_by'|'progress_included_assignees'|'progress_excluded_assignees'> | null, ignoreDiscriminator: boolean = false): any {
+export function CovalReviewsAPIReviewProjectResourceToJSONTyped(value?: Omit<CovalReviewsAPIReviewProjectResource, 'created_at'|'created_by'|'updated_at'|'updated_by'|'progress_included_assignees'|'progress_excluded_assignees'|'uses_review_form'> | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

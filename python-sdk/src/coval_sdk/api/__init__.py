@@ -24,6 +24,7 @@ from coval_sdk.api.python_audio_analysis_api import PythonAudioAnalysisApi
 from coval_sdk.api.python_metrics_api import PythonMetricsApi
 from coval_sdk.api.reports_api import ReportsApi
 from coval_sdk.api.review_annotations_api import ReviewAnnotationsApi
+from coval_sdk.api.review_forms_api import ReviewFormsApi
 from coval_sdk.api.review_projects_api import ReviewProjectsApi
 from coval_sdk.api.run_templates_api import RunTemplatesApi
 from coval_sdk.api.runs_api import RunsApi

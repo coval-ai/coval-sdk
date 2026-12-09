@@ -23,6 +23,7 @@ export * from './PythonAudioAnalysisApi.js';
 export * from './PythonMetricsApi.js';
 export * from './ReportsApi.js';
 export * from './ReviewAnnotationsApi.js';
+export * from './ReviewFormsApi.js';
 export * from './ReviewProjectsApi.js';
 export * from './RunTemplatesApi.js';
 export * from './RunsApi.js';

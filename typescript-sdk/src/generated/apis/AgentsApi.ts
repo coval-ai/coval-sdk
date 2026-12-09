@@ -14,11 +14,6 @@
 
 import * as runtime from '../runtime.js';
 import {
-    type CovalAgentsAPICreateAgentRequest,
-    CovalAgentsAPICreateAgentRequestFromJSON,
-    CovalAgentsAPICreateAgentRequestToJSON,
-} from '../models/CovalAgentsAPICreateAgentRequest.js';
-import {
     type CovalAgentsAPICreateAgentResponse,
     CovalAgentsAPICreateAgentResponseFromJSON,
     CovalAgentsAPICreateAgentResponseToJSON,
@@ -54,13 +49,18 @@ import {
     CovalAgentsAPIUpdateAgentResponseToJSON,
 } from '../models/CovalAgentsAPIUpdateAgentResponse.js';
 import {
+    type CreateAgentBody,
+    CreateAgentBodyFromJSON,
+    CreateAgentBodyToJSON,
+} from '../models/CreateAgentBody.js';
+import {
     type DuplicateAgentRequest,
     DuplicateAgentRequestFromJSON,
     DuplicateAgentRequestToJSON,
 } from '../models/DuplicateAgentRequest.js';
 
 export interface CreateAgentRequest {
-    covalAgentsAPICreateAgentRequest: CovalAgentsAPICreateAgentRequest;
+    covalAgentsAPICreateAgentRequest: CreateAgentBody;
     xCovalWorkspaceId?: string;
 }
 
@@ -112,7 +112,7 @@ export interface UpdateAgentRequest {
 export interface AgentsApiInterface {
     /**
      * Creates request options for createAgent without sending the request
-     * @param {CovalAgentsAPICreateAgentRequest} covalAgentsAPICreateAgentRequest 
+     * @param {CreateAgentBody} covalAgentsAPICreateAgentRequest 
      * @param {string} [xCovalWorkspaceId] Workspace that scopes this operation. When omitted, the organization\&#39;s active default workspace is used when one can be resolved.
      * @throws {RequiredError}
      * @memberof AgentsApiInterface
@@ -120,9 +120,9 @@ export interface AgentsApiInterface {
     createAgentRequestOpts(requestParameters: CreateAgentRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Connect an agent to coval by providing the agent\'s configuration.
+     * Connect a new agent, or supply `resource_key` to create or update an Agent SDK agent in the authenticated workspace. A keyed request declares the desired state of its fields; omitted optional fields use their defaults. Repeating an equivalent request returns the same agent and execution version. 
      * @summary Connect an agent
-     * @param {CovalAgentsAPICreateAgentRequest} covalAgentsAPICreateAgentRequest 
+     * @param {CreateAgentBody} covalAgentsAPICreateAgentRequest 
      * @param {string} [xCovalWorkspaceId] Workspace that scopes this operation. When omitted, the organization\&#39;s active default workspace is used when one can be resolved.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -131,7 +131,7 @@ export interface AgentsApiInterface {
     createAgentRaw(requestParameters: CreateAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalAgentsAPICreateAgentResponse>>;
 
     /**
-     * Connect an agent to coval by providing the agent\'s configuration.
+     * Connect a new agent, or supply `resource_key` to create or update an Agent SDK agent in the authenticated workspace. A keyed request declares the desired state of its fields; omitted optional fields use their defaults. Repeating an equivalent request returns the same agent and execution version. 
      * Connect an agent
      */
     createAgent(requestParameters: CreateAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalAgentsAPICreateAgentResponse>;
@@ -366,12 +366,12 @@ export class AgentsApi extends runtime.BaseAPI implements AgentsApiInterface {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: CovalAgentsAPICreateAgentRequestToJSON(requestParameters['covalAgentsAPICreateAgentRequest']),
+            body: CreateAgentBodyToJSON(requestParameters['covalAgentsAPICreateAgentRequest']),
         };
     }
 
     /**
-     * Connect an agent to coval by providing the agent\'s configuration.
+     * Connect a new agent, or supply `resource_key` to create or update an Agent SDK agent in the authenticated workspace. A keyed request declares the desired state of its fields; omitted optional fields use their defaults. Repeating an equivalent request returns the same agent and execution version. 
      * Connect an agent
      */
     async createAgentRaw(requestParameters: CreateAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalAgentsAPICreateAgentResponse>> {
@@ -382,7 +382,7 @@ export class AgentsApi extends runtime.BaseAPI implements AgentsApiInterface {
     }
 
     /**
-     * Connect an agent to coval by providing the agent\'s configuration.
+     * Connect a new agent, or supply `resource_key` to create or update an Agent SDK agent in the authenticated workspace. A keyed request declares the desired state of its fields; omitted optional fields use their defaults. Repeating an equivalent request returns the same agent and execution version. 
      * Connect an agent
      */
     async createAgent(requestParameters: CreateAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalAgentsAPICreateAgentResponse> {

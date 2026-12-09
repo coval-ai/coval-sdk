@@ -22,7 +22,6 @@ from typing_extensions import Annotated
 from coval_sdk.models.coval_personas_api_complete_background_sound_response import CovalPersonasAPICompleteBackgroundSoundResponse
 from coval_sdk.models.coval_personas_api_create_background_sound_request import CovalPersonasAPICreateBackgroundSoundRequest
 from coval_sdk.models.coval_personas_api_create_background_sound_response import CovalPersonasAPICreateBackgroundSoundResponse
-from coval_sdk.models.coval_personas_api_create_persona_request import CovalPersonasAPICreatePersonaRequest
 from coval_sdk.models.coval_personas_api_create_persona_response import CovalPersonasAPICreatePersonaResponse
 from coval_sdk.models.coval_personas_api_get_persona_response import CovalPersonasAPIGetPersonaResponse
 from coval_sdk.models.coval_personas_api_list_background_sounds_response import CovalPersonasAPIListBackgroundSoundsResponse
@@ -35,6 +34,8 @@ from coval_sdk.models.coval_personas_api_update_background_sound_request import 
 from coval_sdk.models.coval_personas_api_update_background_sound_response import CovalPersonasAPIUpdateBackgroundSoundResponse
 from coval_sdk.models.coval_personas_api_update_persona_request import CovalPersonasAPIUpdatePersonaRequest
 from coval_sdk.models.coval_personas_api_update_persona_response import CovalPersonasAPIUpdatePersonaResponse
+from coval_sdk.models.coval_personas_api_create_persona_request import CovalPersonasAPICreatePersonaRequest
+from coval_sdk.models.coval_personas_api_keyed_persona_request import CovalPersonasAPIKeyedPersonaRequest
 
 from coval_sdk.api_client import ApiClient, RequestSerialized
 from coval_sdk.api_response import ApiResponse
@@ -613,7 +614,7 @@ class PersonasApi:
     @validate_call
     def create_persona(
         self,
-        coval_personas_api_create_persona_request: CovalPersonasAPICreatePersonaRequest,
+        coval_personas_api_create_persona_request: Union[CovalPersonasAPICreatePersonaRequest, CovalPersonasAPIKeyedPersonaRequest],
         x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
         _request_timeout: Union[
             None,
@@ -630,10 +631,10 @@ class PersonasApi:
     ) -> CovalPersonasAPICreatePersonaResponse:
         """Create persona
 
-        Create a new simulated persona with specified voice characteristics and behavior configuration.
+        Create a simulated persona, or supply `resource_key` to create or update a persona in the authenticated workspace. A keyed request declares the desired state of its fields; omitted optional fields use their defaults. Repeating an equivalent request returns the same persona and execution version. 
 
         :param coval_personas_api_create_persona_request: (required)
-        :type coval_personas_api_create_persona_request: CovalPersonasAPICreatePersonaRequest
+        :type coval_personas_api_create_persona_request: Union[CovalPersonasAPICreatePersonaRequest, CovalPersonasAPIKeyedPersonaRequest]
         :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
         :type x_coval_workspace_id: str
         :param _request_timeout: timeout setting for this request. If one
@@ -668,10 +669,14 @@ class PersonasApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CovalPersonasAPICreatePersonaResponse",
             '201': "CovalPersonasAPICreatePersonaResponse",
             '400': "CovalPersonasAPIError",
             '401': "CovalPersonasAPIError",
+            '403': None,
+            '409': None,
             '500': "CovalPersonasAPIError",
+            '503': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -687,7 +692,7 @@ class PersonasApi:
     @validate_call
     def create_persona_with_http_info(
         self,
-        coval_personas_api_create_persona_request: CovalPersonasAPICreatePersonaRequest,
+        coval_personas_api_create_persona_request: Union[CovalPersonasAPICreatePersonaRequest, CovalPersonasAPIKeyedPersonaRequest],
         x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
         _request_timeout: Union[
             None,
@@ -704,10 +709,10 @@ class PersonasApi:
     ) -> ApiResponse[CovalPersonasAPICreatePersonaResponse]:
         """Create persona
 
-        Create a new simulated persona with specified voice characteristics and behavior configuration.
+        Create a simulated persona, or supply `resource_key` to create or update a persona in the authenticated workspace. A keyed request declares the desired state of its fields; omitted optional fields use their defaults. Repeating an equivalent request returns the same persona and execution version. 
 
         :param coval_personas_api_create_persona_request: (required)
-        :type coval_personas_api_create_persona_request: CovalPersonasAPICreatePersonaRequest
+        :type coval_personas_api_create_persona_request: Union[CovalPersonasAPICreatePersonaRequest, CovalPersonasAPIKeyedPersonaRequest]
         :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
         :type x_coval_workspace_id: str
         :param _request_timeout: timeout setting for this request. If one
@@ -742,10 +747,14 @@ class PersonasApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CovalPersonasAPICreatePersonaResponse",
             '201': "CovalPersonasAPICreatePersonaResponse",
             '400': "CovalPersonasAPIError",
             '401': "CovalPersonasAPIError",
+            '403': None,
+            '409': None,
             '500': "CovalPersonasAPIError",
+            '503': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -761,7 +770,7 @@ class PersonasApi:
     @validate_call
     def create_persona_without_preload_content(
         self,
-        coval_personas_api_create_persona_request: CovalPersonasAPICreatePersonaRequest,
+        coval_personas_api_create_persona_request: Union[CovalPersonasAPICreatePersonaRequest, CovalPersonasAPIKeyedPersonaRequest],
         x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
         _request_timeout: Union[
             None,
@@ -778,10 +787,10 @@ class PersonasApi:
     ) -> RESTResponseType:
         """Create persona
 
-        Create a new simulated persona with specified voice characteristics and behavior configuration.
+        Create a simulated persona, or supply `resource_key` to create or update a persona in the authenticated workspace. A keyed request declares the desired state of its fields; omitted optional fields use their defaults. Repeating an equivalent request returns the same persona and execution version. 
 
         :param coval_personas_api_create_persona_request: (required)
-        :type coval_personas_api_create_persona_request: CovalPersonasAPICreatePersonaRequest
+        :type coval_personas_api_create_persona_request: Union[CovalPersonasAPICreatePersonaRequest, CovalPersonasAPIKeyedPersonaRequest]
         :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
         :type x_coval_workspace_id: str
         :param _request_timeout: timeout setting for this request. If one
@@ -816,10 +825,14 @@ class PersonasApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CovalPersonasAPICreatePersonaResponse",
             '201': "CovalPersonasAPICreatePersonaResponse",
             '400': "CovalPersonasAPIError",
             '401': "CovalPersonasAPIError",
+            '403': None,
+            '409': None,
             '500': "CovalPersonasAPIError",
+            '503': None,
         }
         response_data = self.api_client.call_api(
             *_param,

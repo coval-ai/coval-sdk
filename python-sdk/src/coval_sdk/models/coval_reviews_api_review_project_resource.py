@@ -65,8 +65,9 @@ class CovalReviewsAPIReviewProjectResource(BaseModel):
     review_label_input_mode: Optional[StrictStr] = None
     review_label_options: Optional[List[StrictStr]] = None
     review_label_selection_mode: Optional[StrictStr] = None
+    uses_review_form: Optional[StrictBool] = Field(default=False, description="Whether reviewers answer the project's review form instead of the legacy review labels. False for a project that predates the review form, and for every project while the review form is off for the organization.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["reviewer_user_ids", "opted_out_assignee_user_ids", "created_at", "created_by", "updated_at", "updated_by", "name", "id", "display_name", "description", "assignees", "linked_simulation_ids", "linked_metric_ids", "project_type", "notifications", "project_rules", "enforced_collaboration", "allow_metric_skipping", "skippable_metric_ids", "batch_assignment_mode", "batch_size", "batch_allocation_order", "progress_included_assignees", "progress_excluded_assignees", "create_time", "update_time", "blind_labeling_shown_metric_ids", "linked_metric_count", "linked_simulation_count", "review_label_enabled", "review_label_input_mode", "review_label_options", "review_label_selection_mode"]
+    __properties: ClassVar[List[str]] = ["reviewer_user_ids", "opted_out_assignee_user_ids", "created_at", "created_by", "updated_at", "updated_by", "name", "id", "display_name", "description", "assignees", "linked_simulation_ids", "linked_metric_ids", "project_type", "notifications", "project_rules", "enforced_collaboration", "allow_metric_skipping", "skippable_metric_ids", "batch_assignment_mode", "batch_size", "batch_allocation_order", "progress_included_assignees", "progress_excluded_assignees", "create_time", "update_time", "blind_labeling_shown_metric_ids", "linked_metric_count", "linked_simulation_count", "review_label_enabled", "review_label_input_mode", "review_label_options", "review_label_selection_mode", "uses_review_form"]
 
     @field_validator('batch_assignment_mode')
     def batch_assignment_mode_validate_enum(cls, value):
@@ -144,6 +145,7 @@ class CovalReviewsAPIReviewProjectResource(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
@@ -153,6 +155,7 @@ class CovalReviewsAPIReviewProjectResource(BaseModel):
             "updated_by",
             "progress_included_assignees",
             "progress_excluded_assignees",
+            "uses_review_form",
             "additional_properties",
         ])
 
@@ -280,7 +283,8 @@ class CovalReviewsAPIReviewProjectResource(BaseModel):
             "review_label_enabled": obj.get("review_label_enabled"),
             "review_label_input_mode": obj.get("review_label_input_mode"),
             "review_label_options": obj.get("review_label_options"),
-            "review_label_selection_mode": obj.get("review_label_selection_mode")
+            "review_label_selection_mode": obj.get("review_label_selection_mode"),
+            "uses_review_form": obj.get("uses_review_form") if obj.get("uses_review_form") is not None else False
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

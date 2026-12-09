@@ -14,10 +14,15 @@
 
 import * as runtime from '../runtime.js';
 import {
-    type CreateTestSet201Response,
-    CreateTestSet201ResponseFromJSON,
-    CreateTestSet201ResponseToJSON,
-} from '../models/CreateTestSet201Response.js';
+    type CreateTestSet200Response,
+    CreateTestSet200ResponseFromJSON,
+    CreateTestSet200ResponseToJSON,
+} from '../models/CreateTestSet200Response.js';
+import {
+    type CreateTestSetBody,
+    CreateTestSetBodyFromJSON,
+    CreateTestSetBodyToJSON,
+} from '../models/CreateTestSetBody.js';
 import {
     type ListTestSets200Response,
     ListTestSets200ResponseFromJSON,
@@ -28,11 +33,6 @@ import {
     TestSetsAPIAddTestSetAgentsRequestFromJSON,
     TestSetsAPIAddTestSetAgentsRequestToJSON,
 } from '../models/TestSetsAPIAddTestSetAgentsRequest.js';
-import {
-    type TestSetsAPICreateTestSetRequest,
-    TestSetsAPICreateTestSetRequestFromJSON,
-    TestSetsAPICreateTestSetRequestToJSON,
-} from '../models/TestSetsAPICreateTestSetRequest.js';
 import {
     type TestSetsAPIErrorResponse,
     TestSetsAPIErrorResponseFromJSON,
@@ -65,7 +65,7 @@ export interface AddTestSetAgentsRequest {
 }
 
 export interface CreateTestSetRequest {
-    testSetsAPICreateTestSetRequest: TestSetsAPICreateTestSetRequest;
+    testSetsAPICreateTestSetRequest: CreateTestSetBody;
     xCovalWorkspaceId?: string;
 }
 
@@ -155,7 +155,7 @@ export interface TestSetsApiInterface {
 
     /**
      * Creates request options for createTestSet without sending the request
-     * @param {TestSetsAPICreateTestSetRequest} testSetsAPICreateTestSetRequest 
+     * @param {CreateTestSetBody} testSetsAPICreateTestSetRequest 
      * @param {string} [xCovalWorkspaceId] Workspace that scopes this operation. When omitted, the organization\&#39;s active default workspace is used when one can be resolved.
      * @throws {RequiredError}
      * @memberof TestSetsApiInterface
@@ -163,21 +163,21 @@ export interface TestSetsApiInterface {
     createTestSetRequestOpts(requestParameters: CreateTestSetRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Create a new test set, optionally with up to 50 initial cases in one atomic write. Initial cases require both test-sets:write and test-cases:write permissions. A failure creates neither the set nor its cases. Existing name/slug conflict rules apply to retries.
+     * Create a new test set, optionally with up to 50 initial cases in one atomic write. Initial cases require both test-sets:write and test-cases:write permissions. A failure creates neither the set nor its cases. Existing name/slug conflict rules apply to retries.  Supply `resource_key` to create or update a test set and its ordered case list in the authenticated workspace. Keyed requests require both write scopes and at least one case. Omitted optional fields use their defaults. Repeating an equivalent request returns the same set and execution version. 
      * @summary Create test set
-     * @param {TestSetsAPICreateTestSetRequest} testSetsAPICreateTestSetRequest 
+     * @param {CreateTestSetBody} testSetsAPICreateTestSetRequest 
      * @param {string} [xCovalWorkspaceId] Workspace that scopes this operation. When omitted, the organization\&#39;s active default workspace is used when one can be resolved.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof TestSetsApiInterface
      */
-    createTestSetRaw(requestParameters: CreateTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateTestSet201Response>>;
+    createTestSetRaw(requestParameters: CreateTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateTestSet200Response>>;
 
     /**
-     * Create a new test set, optionally with up to 50 initial cases in one atomic write. Initial cases require both test-sets:write and test-cases:write permissions. A failure creates neither the set nor its cases. Existing name/slug conflict rules apply to retries.
+     * Create a new test set, optionally with up to 50 initial cases in one atomic write. Initial cases require both test-sets:write and test-cases:write permissions. A failure creates neither the set nor its cases. Existing name/slug conflict rules apply to retries.  Supply `resource_key` to create or update a test set and its ordered case list in the authenticated workspace. Keyed requests require both write scopes and at least one case. Omitted optional fields use their defaults. Repeating an equivalent request returns the same set and execution version. 
      * Create test set
      */
-    createTestSet(requestParameters: CreateTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateTestSet201Response>;
+    createTestSet(requestParameters: CreateTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateTestSet200Response>;
 
     /**
      * Creates request options for deleteTestSet without sending the request
@@ -221,13 +221,13 @@ export interface TestSetsApiInterface {
      * @throws {RequiredError}
      * @memberof TestSetsApiInterface
      */
-    duplicateTestSetRaw(requestParameters: DuplicateTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateTestSet201Response>>;
+    duplicateTestSetRaw(requestParameters: DuplicateTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateTestSet200Response>>;
 
     /**
      * Clone an existing test set and its active test cases into a new test set. Returns the new test set.
      * Duplicate a test set
      */
-    duplicateTestSet(requestParameters: DuplicateTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateTestSet201Response>;
+    duplicateTestSet(requestParameters: DuplicateTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateTestSet200Response>;
 
     /**
      * Creates request options for getTestSet without sending the request
@@ -247,13 +247,13 @@ export interface TestSetsApiInterface {
      * @throws {RequiredError}
      * @memberof TestSetsApiInterface
      */
-    getTestSetRaw(requestParameters: GetTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateTestSet201Response>>;
+    getTestSetRaw(requestParameters: GetTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateTestSet200Response>>;
 
     /**
      * Retrieve a test set by ID.
      * Get test set
      */
-    getTestSet(requestParameters: GetTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateTestSet201Response>;
+    getTestSet(requestParameters: GetTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateTestSet200Response>;
 
     /**
      * Creates request options for listTestSetAgents without sending the request
@@ -405,13 +405,13 @@ export interface TestSetsApiInterface {
      * @throws {RequiredError}
      * @memberof TestSetsApiInterface
      */
-    revertTestSetVersionRaw(requestParameters: RevertTestSetVersionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateTestSet201Response>>;
+    revertTestSetVersionRaw(requestParameters: RevertTestSetVersionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateTestSet200Response>>;
 
     /**
      * Re-apply a prior version\'s content (config + test-case grid) to the live test set. A revert is forward-only: it mints a new version (change_type=revert) and advances the test set, so the response reflects the test set\'s new live config. Reverting to the version the test set already points at is rejected with 400. Test cases are not included in the response; fetch them separately via GET /test-cases.
      * Revert test set version
      */
-    revertTestSetVersion(requestParameters: RevertTestSetVersionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateTestSet201Response>;
+    revertTestSetVersion(requestParameters: RevertTestSetVersionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateTestSet200Response>;
 
     /**
      * Creates request options for updateTestSet without sending the request
@@ -433,13 +433,13 @@ export interface TestSetsApiInterface {
      * @throws {RequiredError}
      * @memberof TestSetsApiInterface
      */
-    updateTestSetRaw(requestParameters: UpdateTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateTestSet201Response>>;
+    updateTestSetRaw(requestParameters: UpdateTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateTestSet200Response>>;
 
     /**
      * Update a test set.
      * Update test set
      */
-    updateTestSet(requestParameters: UpdateTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateTestSet201Response>;
+    updateTestSet(requestParameters: UpdateTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateTestSet200Response>;
 
 }
 
@@ -542,26 +542,26 @@ export class TestSetsApi extends runtime.BaseAPI implements TestSetsApiInterface
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: TestSetsAPICreateTestSetRequestToJSON(requestParameters['testSetsAPICreateTestSetRequest']),
+            body: CreateTestSetBodyToJSON(requestParameters['testSetsAPICreateTestSetRequest']),
         };
     }
 
     /**
-     * Create a new test set, optionally with up to 50 initial cases in one atomic write. Initial cases require both test-sets:write and test-cases:write permissions. A failure creates neither the set nor its cases. Existing name/slug conflict rules apply to retries.
+     * Create a new test set, optionally with up to 50 initial cases in one atomic write. Initial cases require both test-sets:write and test-cases:write permissions. A failure creates neither the set nor its cases. Existing name/slug conflict rules apply to retries.  Supply `resource_key` to create or update a test set and its ordered case list in the authenticated workspace. Keyed requests require both write scopes and at least one case. Omitted optional fields use their defaults. Repeating an equivalent request returns the same set and execution version. 
      * Create test set
      */
-    async createTestSetRaw(requestParameters: CreateTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateTestSet201Response>> {
+    async createTestSetRaw(requestParameters: CreateTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateTestSet200Response>> {
         const requestOptions = await this.createTestSetRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => CreateTestSet201ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateTestSet200ResponseFromJSON(jsonValue));
     }
 
     /**
-     * Create a new test set, optionally with up to 50 initial cases in one atomic write. Initial cases require both test-sets:write and test-cases:write permissions. A failure creates neither the set nor its cases. Existing name/slug conflict rules apply to retries.
+     * Create a new test set, optionally with up to 50 initial cases in one atomic write. Initial cases require both test-sets:write and test-cases:write permissions. A failure creates neither the set nor its cases. Existing name/slug conflict rules apply to retries.  Supply `resource_key` to create or update a test set and its ordered case list in the authenticated workspace. Keyed requests require both write scopes and at least one case. Omitted optional fields use their defaults. Repeating an equivalent request returns the same set and execution version. 
      * Create test set
      */
-    async createTestSet(requestParameters: CreateTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateTestSet201Response> {
+    async createTestSet(requestParameters: CreateTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateTestSet200Response> {
         const response = await this.createTestSetRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -656,18 +656,18 @@ export class TestSetsApi extends runtime.BaseAPI implements TestSetsApiInterface
      * Clone an existing test set and its active test cases into a new test set. Returns the new test set.
      * Duplicate a test set
      */
-    async duplicateTestSetRaw(requestParameters: DuplicateTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateTestSet201Response>> {
+    async duplicateTestSetRaw(requestParameters: DuplicateTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateTestSet200Response>> {
         const requestOptions = await this.duplicateTestSetRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => CreateTestSet201ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateTestSet200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Clone an existing test set and its active test cases into a new test set. Returns the new test set.
      * Duplicate a test set
      */
-    async duplicateTestSet(requestParameters: DuplicateTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateTestSet201Response> {
+    async duplicateTestSet(requestParameters: DuplicateTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateTestSet200Response> {
         const response = await this.duplicateTestSetRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -711,18 +711,18 @@ export class TestSetsApi extends runtime.BaseAPI implements TestSetsApiInterface
      * Retrieve a test set by ID.
      * Get test set
      */
-    async getTestSetRaw(requestParameters: GetTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateTestSet201Response>> {
+    async getTestSetRaw(requestParameters: GetTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateTestSet200Response>> {
         const requestOptions = await this.getTestSetRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => CreateTestSet201ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateTestSet200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Retrieve a test set by ID.
      * Get test set
      */
-    async getTestSet(requestParameters: GetTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateTestSet201Response> {
+    async getTestSet(requestParameters: GetTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateTestSet200Response> {
         const response = await this.getTestSetRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1049,18 +1049,18 @@ export class TestSetsApi extends runtime.BaseAPI implements TestSetsApiInterface
      * Re-apply a prior version\'s content (config + test-case grid) to the live test set. A revert is forward-only: it mints a new version (change_type=revert) and advances the test set, so the response reflects the test set\'s new live config. Reverting to the version the test set already points at is rejected with 400. Test cases are not included in the response; fetch them separately via GET /test-cases.
      * Revert test set version
      */
-    async revertTestSetVersionRaw(requestParameters: RevertTestSetVersionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateTestSet201Response>> {
+    async revertTestSetVersionRaw(requestParameters: RevertTestSetVersionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateTestSet200Response>> {
         const requestOptions = await this.revertTestSetVersionRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => CreateTestSet201ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateTestSet200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Re-apply a prior version\'s content (config + test-case grid) to the live test set. A revert is forward-only: it mints a new version (change_type=revert) and advances the test set, so the response reflects the test set\'s new live config. Reverting to the version the test set already points at is rejected with 400. Test cases are not included in the response; fetch them separately via GET /test-cases.
      * Revert test set version
      */
-    async revertTestSetVersion(requestParameters: RevertTestSetVersionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateTestSet201Response> {
+    async revertTestSetVersion(requestParameters: RevertTestSetVersionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateTestSet200Response> {
         const response = await this.revertTestSetVersionRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1114,18 +1114,18 @@ export class TestSetsApi extends runtime.BaseAPI implements TestSetsApiInterface
      * Update a test set.
      * Update test set
      */
-    async updateTestSetRaw(requestParameters: UpdateTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateTestSet201Response>> {
+    async updateTestSetRaw(requestParameters: UpdateTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateTestSet200Response>> {
         const requestOptions = await this.updateTestSetRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => CreateTestSet201ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CreateTestSet200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Update a test set.
      * Update test set
      */
-    async updateTestSet(requestParameters: UpdateTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateTestSet201Response> {
+    async updateTestSet(requestParameters: UpdateTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateTestSet200Response> {
         const response = await this.updateTestSetRaw(requestParameters, initOverrides);
         return await response.value();
     }

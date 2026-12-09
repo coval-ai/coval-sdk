@@ -29,11 +29,6 @@ import {
     CovalPersonasAPICreateBackgroundSoundResponseToJSON,
 } from '../models/CovalPersonasAPICreateBackgroundSoundResponse.js';
 import {
-    type CovalPersonasAPICreatePersonaRequest,
-    CovalPersonasAPICreatePersonaRequestFromJSON,
-    CovalPersonasAPICreatePersonaRequestToJSON,
-} from '../models/CovalPersonasAPICreatePersonaRequest.js';
-import {
     type CovalPersonasAPICreatePersonaResponse,
     CovalPersonasAPICreatePersonaResponseFromJSON,
     CovalPersonasAPICreatePersonaResponseToJSON,
@@ -98,6 +93,11 @@ import {
     CovalPersonasAPIUpdatePersonaResponseFromJSON,
     CovalPersonasAPIUpdatePersonaResponseToJSON,
 } from '../models/CovalPersonasAPIUpdatePersonaResponse.js';
+import {
+    type CreatePersonaBody,
+    CreatePersonaBodyFromJSON,
+    CreatePersonaBodyToJSON,
+} from '../models/CreatePersonaBody.js';
 
 export interface CompleteBackgroundSoundRequest {
     backgroundSoundId: string;
@@ -108,7 +108,7 @@ export interface CreateBackgroundSoundRequest {
 }
 
 export interface CreatePersonaRequest {
-    covalPersonasAPICreatePersonaRequest: CovalPersonasAPICreatePersonaRequest;
+    covalPersonasAPICreatePersonaRequest: CreatePersonaBody;
     xCovalWorkspaceId?: string;
 }
 
@@ -216,7 +216,7 @@ export interface PersonasApiInterface {
 
     /**
      * Creates request options for createPersona without sending the request
-     * @param {CovalPersonasAPICreatePersonaRequest} covalPersonasAPICreatePersonaRequest 
+     * @param {CreatePersonaBody} covalPersonasAPICreatePersonaRequest 
      * @param {string} [xCovalWorkspaceId] Workspace that scopes this operation. When omitted, the organization\&#39;s active default workspace is used when one can be resolved.
      * @throws {RequiredError}
      * @memberof PersonasApiInterface
@@ -224,9 +224,9 @@ export interface PersonasApiInterface {
     createPersonaRequestOpts(requestParameters: CreatePersonaRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Create a new simulated persona with specified voice characteristics and behavior configuration.
+     * Create a simulated persona, or supply `resource_key` to create or update a persona in the authenticated workspace. A keyed request declares the desired state of its fields; omitted optional fields use their defaults. Repeating an equivalent request returns the same persona and execution version. 
      * @summary Create persona
-     * @param {CovalPersonasAPICreatePersonaRequest} covalPersonasAPICreatePersonaRequest 
+     * @param {CreatePersonaBody} covalPersonasAPICreatePersonaRequest 
      * @param {string} [xCovalWorkspaceId] Workspace that scopes this operation. When omitted, the organization\&#39;s active default workspace is used when one can be resolved.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -235,7 +235,7 @@ export interface PersonasApiInterface {
     createPersonaRaw(requestParameters: CreatePersonaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalPersonasAPICreatePersonaResponse>>;
 
     /**
-     * Create a new simulated persona with specified voice characteristics and behavior configuration.
+     * Create a simulated persona, or supply `resource_key` to create or update a persona in the authenticated workspace. A keyed request declares the desired state of its fields; omitted optional fields use their defaults. Repeating an equivalent request returns the same persona and execution version. 
      * Create persona
      */
     createPersona(requestParameters: CreatePersonaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalPersonasAPICreatePersonaResponse>;
@@ -688,12 +688,12 @@ export class PersonasApi extends runtime.BaseAPI implements PersonasApiInterface
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: CovalPersonasAPICreatePersonaRequestToJSON(requestParameters['covalPersonasAPICreatePersonaRequest']),
+            body: CreatePersonaBodyToJSON(requestParameters['covalPersonasAPICreatePersonaRequest']),
         };
     }
 
     /**
-     * Create a new simulated persona with specified voice characteristics and behavior configuration.
+     * Create a simulated persona, or supply `resource_key` to create or update a persona in the authenticated workspace. A keyed request declares the desired state of its fields; omitted optional fields use their defaults. Repeating an equivalent request returns the same persona and execution version. 
      * Create persona
      */
     async createPersonaRaw(requestParameters: CreatePersonaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalPersonasAPICreatePersonaResponse>> {
@@ -704,7 +704,7 @@ export class PersonasApi extends runtime.BaseAPI implements PersonasApiInterface
     }
 
     /**
-     * Create a new simulated persona with specified voice characteristics and behavior configuration.
+     * Create a simulated persona, or supply `resource_key` to create or update a persona in the authenticated workspace. A keyed request declares the desired state of its fields; omitted optional fields use their defaults. Repeating an equivalent request returns the same persona and execution version. 
      * Create persona
      */
     async createPersona(requestParameters: CreatePersonaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalPersonasAPICreatePersonaResponse> {

@@ -39,6 +39,7 @@ import {
   PythonMetricsApi,
   ReportsApi,
   ReviewAnnotationsApi,
+  ReviewFormsApi,
   ReviewProjectsApi,
   RunTemplatesApi,
   RunsApi,
@@ -105,6 +106,7 @@ export const GENERATED_API_PROPERTY_NAMES = [
   'pythonMetrics',
   'reports',
   'reviewAnnotations',
+  'reviewForms',
   'reviewProjects',
   'runTemplates',
   'runs',
@@ -148,6 +150,7 @@ export class CovalClient {
   readonly pythonMetrics: PythonMetricsApi;
   readonly reports: ReportsApi;
   readonly reviewAnnotations: ReviewAnnotationsApi;
+  readonly reviewForms: ReviewFormsApi;
   readonly reviewProjects: ReviewProjectsApi;
   readonly runTemplates: RunTemplatesApi;
   readonly runs: RunsApi;
@@ -227,6 +230,7 @@ export class CovalClient {
     this.pythonMetrics = new PythonMetricsApi(this.configuration);
     this.reports = new ReportsApi(this.configuration);
     this.reviewAnnotations = new ReviewAnnotationsApi(this.configuration);
+    this.reviewForms = new ReviewFormsApi(this.configuration);
     this.reviewProjects = new ReviewProjectsApi(this.configuration);
     this.runTemplates = new RunTemplatesApi(this.configuration);
     this.runs = new RunsApi(this.configuration);

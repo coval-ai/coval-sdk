@@ -19,10 +19,11 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictStr, field_validator
 from typing import Any, Dict, List, Optional
 from typing_extensions import Annotated
-from coval_sdk.models.create_test_set201_response import CreateTestSet201Response
+from coval_sdk.models.create_test_set200_response import CreateTestSet200Response
+from coval_sdk.models.test_sets_api_create_test_set_request import TestSetsAPICreateTestSetRequest
+from coval_sdk.models.test_sets_api_keyed_test_set_request import TestSetsAPIKeyedTestSetRequest
 from coval_sdk.models.list_test_sets200_response import ListTestSets200Response
 from coval_sdk.models.test_sets_api_add_test_set_agents_request import TestSetsAPIAddTestSetAgentsRequest
-from coval_sdk.models.test_sets_api_create_test_set_request import TestSetsAPICreateTestSetRequest
 from coval_sdk.models.test_sets_api_list_test_set_agents_response import TestSetsAPIListTestSetAgentsResponse
 from coval_sdk.models.test_sets_api_list_test_set_records_response import TestSetsAPIListTestSetRecordsResponse
 from coval_sdk.models.test_sets_api_list_test_set_versions_response import TestSetsAPIListTestSetVersionsResponse
@@ -350,7 +351,7 @@ class TestSetsApi:
     @validate_call
     def create_test_set(
         self,
-        test_sets_api_create_test_set_request: TestSetsAPICreateTestSetRequest,
+        test_sets_api_create_test_set_request: Union[TestSetsAPICreateTestSetRequest, TestSetsAPIKeyedTestSetRequest],
         x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
         _request_timeout: Union[
             None,
@@ -364,13 +365,13 @@ class TestSetsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> CreateTestSet201Response:
+    ) -> CreateTestSet200Response:
         """Create test set
 
-        Create a new test set, optionally with up to 50 initial cases in one atomic write. Initial cases require both test-sets:write and test-cases:write permissions. A failure creates neither the set nor its cases. Existing name/slug conflict rules apply to retries.
+        Create a new test set, optionally with up to 50 initial cases in one atomic write. Initial cases require both test-sets:write and test-cases:write permissions. A failure creates neither the set nor its cases. Existing name/slug conflict rules apply to retries.  Supply `resource_key` to create or update a test set and its ordered case list in the authenticated workspace. Keyed requests require both write scopes and at least one case. Omitted optional fields use their defaults. Repeating an equivalent request returns the same set and execution version. 
 
         :param test_sets_api_create_test_set_request: (required)
-        :type test_sets_api_create_test_set_request: TestSetsAPICreateTestSetRequest
+        :type test_sets_api_create_test_set_request: Union[TestSetsAPICreateTestSetRequest, TestSetsAPIKeyedTestSetRequest]
         :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
         :type x_coval_workspace_id: str
         :param _request_timeout: timeout setting for this request. If one
@@ -405,12 +406,14 @@ class TestSetsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "CreateTestSet201Response",
+            '200': "CreateTestSet200Response",
+            '201': "CreateTestSet200Response",
             '400': "TestSetsAPIErrorResponse",
             '401': "TestSetsAPIErrorResponse",
             '403': "TestSetsAPIErrorResponse",
             '409': "TestSetsAPIErrorResponse",
             '500': "TestSetsAPIErrorResponse",
+            '503': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -426,7 +429,7 @@ class TestSetsApi:
     @validate_call
     def create_test_set_with_http_info(
         self,
-        test_sets_api_create_test_set_request: TestSetsAPICreateTestSetRequest,
+        test_sets_api_create_test_set_request: Union[TestSetsAPICreateTestSetRequest, TestSetsAPIKeyedTestSetRequest],
         x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
         _request_timeout: Union[
             None,
@@ -440,13 +443,13 @@ class TestSetsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[CreateTestSet201Response]:
+    ) -> ApiResponse[CreateTestSet200Response]:
         """Create test set
 
-        Create a new test set, optionally with up to 50 initial cases in one atomic write. Initial cases require both test-sets:write and test-cases:write permissions. A failure creates neither the set nor its cases. Existing name/slug conflict rules apply to retries.
+        Create a new test set, optionally with up to 50 initial cases in one atomic write. Initial cases require both test-sets:write and test-cases:write permissions. A failure creates neither the set nor its cases. Existing name/slug conflict rules apply to retries.  Supply `resource_key` to create or update a test set and its ordered case list in the authenticated workspace. Keyed requests require both write scopes and at least one case. Omitted optional fields use their defaults. Repeating an equivalent request returns the same set and execution version. 
 
         :param test_sets_api_create_test_set_request: (required)
-        :type test_sets_api_create_test_set_request: TestSetsAPICreateTestSetRequest
+        :type test_sets_api_create_test_set_request: Union[TestSetsAPICreateTestSetRequest, TestSetsAPIKeyedTestSetRequest]
         :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
         :type x_coval_workspace_id: str
         :param _request_timeout: timeout setting for this request. If one
@@ -481,12 +484,14 @@ class TestSetsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "CreateTestSet201Response",
+            '200': "CreateTestSet200Response",
+            '201': "CreateTestSet200Response",
             '400': "TestSetsAPIErrorResponse",
             '401': "TestSetsAPIErrorResponse",
             '403': "TestSetsAPIErrorResponse",
             '409': "TestSetsAPIErrorResponse",
             '500': "TestSetsAPIErrorResponse",
+            '503': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -502,7 +507,7 @@ class TestSetsApi:
     @validate_call
     def create_test_set_without_preload_content(
         self,
-        test_sets_api_create_test_set_request: TestSetsAPICreateTestSetRequest,
+        test_sets_api_create_test_set_request: Union[TestSetsAPICreateTestSetRequest, TestSetsAPIKeyedTestSetRequest],
         x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
         _request_timeout: Union[
             None,
@@ -519,10 +524,10 @@ class TestSetsApi:
     ) -> RESTResponseType:
         """Create test set
 
-        Create a new test set, optionally with up to 50 initial cases in one atomic write. Initial cases require both test-sets:write and test-cases:write permissions. A failure creates neither the set nor its cases. Existing name/slug conflict rules apply to retries.
+        Create a new test set, optionally with up to 50 initial cases in one atomic write. Initial cases require both test-sets:write and test-cases:write permissions. A failure creates neither the set nor its cases. Existing name/slug conflict rules apply to retries.  Supply `resource_key` to create or update a test set and its ordered case list in the authenticated workspace. Keyed requests require both write scopes and at least one case. Omitted optional fields use their defaults. Repeating an equivalent request returns the same set and execution version. 
 
         :param test_sets_api_create_test_set_request: (required)
-        :type test_sets_api_create_test_set_request: TestSetsAPICreateTestSetRequest
+        :type test_sets_api_create_test_set_request: Union[TestSetsAPICreateTestSetRequest, TestSetsAPIKeyedTestSetRequest]
         :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
         :type x_coval_workspace_id: str
         :param _request_timeout: timeout setting for this request. If one
@@ -557,12 +562,14 @@ class TestSetsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "CreateTestSet201Response",
+            '200': "CreateTestSet200Response",
+            '201': "CreateTestSet200Response",
             '400': "TestSetsAPIErrorResponse",
             '401': "TestSetsAPIErrorResponse",
             '403': "TestSetsAPIErrorResponse",
             '409': "TestSetsAPIErrorResponse",
             '500': "TestSetsAPIErrorResponse",
+            '503': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -955,7 +962,7 @@ class TestSetsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> CreateTestSet201Response:
+    ) -> CreateTestSet200Response:
         """Duplicate a test set
 
         Clone an existing test set and its active test cases into a new test set. Returns the new test set.
@@ -993,7 +1000,7 @@ class TestSetsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "CreateTestSet201Response",
+            '201': "CreateTestSet200Response",
             '401': "TestSetsAPIErrorResponse",
             '404': "TestSetsAPIErrorResponse",
             '500': "TestSetsAPIErrorResponse",
@@ -1025,7 +1032,7 @@ class TestSetsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[CreateTestSet201Response]:
+    ) -> ApiResponse[CreateTestSet200Response]:
         """Duplicate a test set
 
         Clone an existing test set and its active test cases into a new test set. Returns the new test set.
@@ -1063,7 +1070,7 @@ class TestSetsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "CreateTestSet201Response",
+            '201': "CreateTestSet200Response",
             '401': "TestSetsAPIErrorResponse",
             '404': "TestSetsAPIErrorResponse",
             '500': "TestSetsAPIErrorResponse",
@@ -1133,7 +1140,7 @@ class TestSetsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "CreateTestSet201Response",
+            '201': "CreateTestSet200Response",
             '401': "TestSetsAPIErrorResponse",
             '404': "TestSetsAPIErrorResponse",
             '500': "TestSetsAPIErrorResponse",
@@ -1226,7 +1233,7 @@ class TestSetsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> CreateTestSet201Response:
+    ) -> CreateTestSet200Response:
         """Get test set
 
         Retrieve a test set by ID.
@@ -1267,7 +1274,7 @@ class TestSetsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "CreateTestSet201Response",
+            '200': "CreateTestSet200Response",
             '401': "TestSetsAPIErrorResponse",
             '404': "TestSetsAPIErrorResponse",
             '500': "TestSetsAPIErrorResponse",
@@ -1300,7 +1307,7 @@ class TestSetsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[CreateTestSet201Response]:
+    ) -> ApiResponse[CreateTestSet200Response]:
         """Get test set
 
         Retrieve a test set by ID.
@@ -1341,7 +1348,7 @@ class TestSetsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "CreateTestSet201Response",
+            '200': "CreateTestSet200Response",
             '401': "TestSetsAPIErrorResponse",
             '404': "TestSetsAPIErrorResponse",
             '500': "TestSetsAPIErrorResponse",
@@ -1415,7 +1422,7 @@ class TestSetsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "CreateTestSet201Response",
+            '200': "CreateTestSet200Response",
             '401': "TestSetsAPIErrorResponse",
             '404': "TestSetsAPIErrorResponse",
             '500': "TestSetsAPIErrorResponse",
@@ -2953,7 +2960,7 @@ class TestSetsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> CreateTestSet201Response:
+    ) -> CreateTestSet200Response:
         """Revert test set version
 
         Re-apply a prior version's content (config + test-case grid) to the live test set. A revert is forward-only: it mints a new version (change_type=revert) and advances the test set, so the response reflects the test set's new live config. Reverting to the version the test set already points at is rejected with 400. Test cases are not included in the response; fetch them separately via GET /test-cases.
@@ -2994,7 +3001,7 @@ class TestSetsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "CreateTestSet201Response",
+            '200': "CreateTestSet200Response",
             '400': "TestSetsAPIErrorResponse",
             '401': "TestSetsAPIErrorResponse",
             '404': "TestSetsAPIErrorResponse",
@@ -3028,7 +3035,7 @@ class TestSetsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[CreateTestSet201Response]:
+    ) -> ApiResponse[CreateTestSet200Response]:
         """Revert test set version
 
         Re-apply a prior version's content (config + test-case grid) to the live test set. A revert is forward-only: it mints a new version (change_type=revert) and advances the test set, so the response reflects the test set's new live config. Reverting to the version the test set already points at is rejected with 400. Test cases are not included in the response; fetch them separately via GET /test-cases.
@@ -3069,7 +3076,7 @@ class TestSetsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "CreateTestSet201Response",
+            '200': "CreateTestSet200Response",
             '400': "TestSetsAPIErrorResponse",
             '401': "TestSetsAPIErrorResponse",
             '404': "TestSetsAPIErrorResponse",
@@ -3144,7 +3151,7 @@ class TestSetsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "CreateTestSet201Response",
+            '200': "CreateTestSet200Response",
             '400': "TestSetsAPIErrorResponse",
             '401': "TestSetsAPIErrorResponse",
             '404': "TestSetsAPIErrorResponse",
@@ -3242,7 +3249,7 @@ class TestSetsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> CreateTestSet201Response:
+    ) -> CreateTestSet200Response:
         """Update test set
 
         Update a test set.
@@ -3286,7 +3293,7 @@ class TestSetsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "CreateTestSet201Response",
+            '200': "CreateTestSet200Response",
             '400': "TestSetsAPIErrorResponse",
             '401': "TestSetsAPIErrorResponse",
             '404': "TestSetsAPIErrorResponse",
@@ -3322,7 +3329,7 @@ class TestSetsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[CreateTestSet201Response]:
+    ) -> ApiResponse[CreateTestSet200Response]:
         """Update test set
 
         Update a test set.
@@ -3366,7 +3373,7 @@ class TestSetsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "CreateTestSet201Response",
+            '200': "CreateTestSet200Response",
             '400': "TestSetsAPIErrorResponse",
             '401': "TestSetsAPIErrorResponse",
             '404': "TestSetsAPIErrorResponse",
@@ -3446,7 +3453,7 @@ class TestSetsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "CreateTestSet201Response",
+            '200': "CreateTestSet200Response",
             '400': "TestSetsAPIErrorResponse",
             '401': "TestSetsAPIErrorResponse",
             '404': "TestSetsAPIErrorResponse",

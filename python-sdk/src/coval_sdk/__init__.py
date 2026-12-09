@@ -26,6 +26,7 @@ __all__ = [
     "CovalMetricsAPIErrorResponseErrorDetailsInner",
     "CovalAlertsAPIAlertEventResourceConditionResultsInnerComputedValue",
     "CovalAlertsAPIAlertEventResourceConditionResultsInner",
+    "CreateTestSet201Response",
     "APIKeysApi",
     "AgentsApi",
     "AlertEventsApi",
@@ -49,6 +50,7 @@ __all__ = [
     "PythonMetricsApi",
     "ReportsApi",
     "ReviewAnnotationsApi",
+    "ReviewFormsApi",
     "ReviewProjectsApi",
     "RunTemplatesApi",
     "RunsApi",
@@ -106,6 +108,7 @@ __all__ = [
     "CovalAgentsAPIErrorResponseError",
     "CovalAgentsAPIErrorResponseErrorDetailsInner",
     "CovalAgentsAPIGetAgentResponse",
+    "CovalAgentsAPIKeyedAgentRequest",
     "CovalAgentsAPIListAgentVersionsResponse",
     "CovalAgentsAPIListAgentsResponse",
     "CovalAgentsAPISimulatorType",
@@ -392,6 +395,7 @@ __all__ = [
     "CovalPersonasAPIError",
     "CovalPersonasAPIErrorError",
     "CovalPersonasAPIGetPersonaResponse",
+    "CovalPersonasAPIKeyedPersonaRequest",
     "CovalPersonasAPIListBackgroundSoundsResponse",
     "CovalPersonasAPIListPersonaTagsResponse",
     "CovalPersonasAPIListPersonaVersionsResponse",
@@ -444,6 +448,8 @@ __all__ = [
     "CovalReviewsAPICompositeCriterionAgreementResource",
     "CovalReviewsAPICreateReviewAnnotationRequest",
     "CovalReviewsAPICreateReviewAnnotationResponse",
+    "CovalReviewsAPICreateReviewFormOptionRequest",
+    "CovalReviewsAPICreateReviewFormQuestionRequest",
     "CovalReviewsAPICreateReviewProjectRequest",
     "CovalReviewsAPICreateReviewProjectRequestOneOf",
     "CovalReviewsAPICreateReviewProjectRequestOneOf1",
@@ -463,23 +469,35 @@ __all__ = [
     "CovalReviewsAPIHumanAgreementStatsResource",
     "CovalReviewsAPIHumanReviewProjectMetricDrilldownRow",
     "CovalReviewsAPIHumanReviewProjectMetricInsightResource",
+    "CovalReviewsAPIImportReviewFormRequest",
+    "CovalReviewsAPIImportReviewFormResponse",
     "CovalReviewsAPIListReviewAnnotationsResponse",
     "CovalReviewsAPIListReviewFormAnswersResponse",
     "CovalReviewsAPIListReviewProjectsResponse",
+    "CovalReviewsAPIMergeReviewFormOptionsRequest",
     "CovalReviewsAPIProjectMetricAgreementResource",
     "CovalReviewsAPIProjectRule",
     "CovalReviewsAPIProjectType",
+    "CovalReviewsAPIReorderReviewFormOptionsRequest",
+    "CovalReviewsAPIReorderReviewFormQuestionsRequest",
     "CovalReviewsAPIReviewAnnotationResource",
     "CovalReviewsAPIReviewAnnotationWithMetricVersionResource",
     "CovalReviewsAPIReviewDisagreementProjectState",
     "CovalReviewsAPIReviewDisagreementStateResponse",
+    "CovalReviewsAPIReviewForm",
     "CovalReviewsAPIReviewFormAnswer",
     "CovalReviewsAPIReviewFormAnswerValue",
+    "CovalReviewsAPIReviewFormDocument",
+    "CovalReviewsAPIReviewFormDocumentOption",
+    "CovalReviewsAPIReviewFormDocumentQuestion",
     "CovalReviewsAPIReviewFormExportAnswer",
     "CovalReviewsAPIReviewFormExportConversation",
     "CovalReviewsAPIReviewFormExportValue",
+    "CovalReviewsAPIReviewFormImportItem",
+    "CovalReviewsAPIReviewFormOption",
     "CovalReviewsAPIReviewFormOptionRef",
     "CovalReviewsAPIReviewFormOriginalValue",
+    "CovalReviewsAPIReviewFormQuestion",
     "CovalReviewsAPIReviewFormQuestionRef",
     "CovalReviewsAPIReviewMetricOutputForAnnotationResource",
     "CovalReviewsAPIReviewProjectProgress",
@@ -488,6 +506,8 @@ __all__ = [
     "CovalReviewsAPISaveReviewFormAnswersRequest",
     "CovalReviewsAPIUpdateReviewAnnotationRequest",
     "CovalReviewsAPIUpdateReviewAnnotationResponse",
+    "CovalReviewsAPIUpdateReviewFormOptionRequest",
+    "CovalReviewsAPIUpdateReviewFormQuestionRequest",
     "CovalReviewsAPIUpdateReviewProjectRequest",
     "CovalReviewsAPIUpdateReviewProjectResponse",
     "CovalRunTemplatesAPICreateRunTemplateRequest",
@@ -667,8 +687,11 @@ __all__ = [
     "CovalWorkspacesAPIUpdateWorkspaceRequest",
     "CovalWorkspacesAPIWorkspaceResource",
     "CovalWorkspacesAPIWorkspaceResponse",
+    "CreateAgentBody",
+    "CreatePersonaBody",
     "CreateTestCase201Response",
-    "CreateTestSet201Response",
+    "CreateTestSet200Response",
+    "CreateTestSetBody",
     "DuplicateAgentRequest",
     "GetConversationMetric200Response",
     "GetMetricCatalogEntry200Response",
@@ -727,6 +750,7 @@ __all__ = [
     "TestSetsAPIErrorResponseErrorDetailsInner",
     "TestSetsAPIInitialTestCaseInput",
     "TestSetsAPIInitialTestCaseInputScriptTurnsInner",
+    "TestSetsAPIKeyedTestSetRequest",
     "TestSetsAPIListTestSetAgentsResponse",
     "TestSetsAPIListTestSetRecordsResponse",
     "TestSetsAPIListTestSetVersionsResponse",
@@ -778,6 +802,7 @@ from coval_sdk.api.python_audio_analysis_api import PythonAudioAnalysisApi as Py
 from coval_sdk.api.python_metrics_api import PythonMetricsApi as PythonMetricsApi
 from coval_sdk.api.reports_api import ReportsApi as ReportsApi
 from coval_sdk.api.review_annotations_api import ReviewAnnotationsApi as ReviewAnnotationsApi
+from coval_sdk.api.review_forms_api import ReviewFormsApi as ReviewFormsApi
 from coval_sdk.api.review_projects_api import ReviewProjectsApi as ReviewProjectsApi
 from coval_sdk.api.run_templates_api import RunTemplatesApi as RunTemplatesApi
 from coval_sdk.api.runs_api import RunsApi as RunsApi
@@ -839,6 +864,7 @@ from coval_sdk.models.coval_agents_api_error_response import CovalAgentsAPIError
 from coval_sdk.models.coval_agents_api_error_response_error import CovalAgentsAPIErrorResponseError as CovalAgentsAPIErrorResponseError
 from coval_sdk.models.coval_agents_api_error_response_error_details_inner import CovalAgentsAPIErrorResponseErrorDetailsInner as CovalAgentsAPIErrorResponseErrorDetailsInner
 from coval_sdk.models.coval_agents_api_get_agent_response import CovalAgentsAPIGetAgentResponse as CovalAgentsAPIGetAgentResponse
+from coval_sdk.models.coval_agents_api_keyed_agent_request import CovalAgentsAPIKeyedAgentRequest as CovalAgentsAPIKeyedAgentRequest
 from coval_sdk.models.coval_agents_api_list_agent_versions_response import CovalAgentsAPIListAgentVersionsResponse as CovalAgentsAPIListAgentVersionsResponse
 from coval_sdk.models.coval_agents_api_list_agents_response import CovalAgentsAPIListAgentsResponse as CovalAgentsAPIListAgentsResponse
 from coval_sdk.models.coval_agents_api_simulator_type import CovalAgentsAPISimulatorType as CovalAgentsAPISimulatorType
@@ -1125,6 +1151,7 @@ from coval_sdk.models.coval_personas_api_create_persona_response import CovalPer
 from coval_sdk.models.coval_personas_api_error import CovalPersonasAPIError as CovalPersonasAPIError
 from coval_sdk.models.coval_personas_api_error_error import CovalPersonasAPIErrorError as CovalPersonasAPIErrorError
 from coval_sdk.models.coval_personas_api_get_persona_response import CovalPersonasAPIGetPersonaResponse as CovalPersonasAPIGetPersonaResponse
+from coval_sdk.models.coval_personas_api_keyed_persona_request import CovalPersonasAPIKeyedPersonaRequest as CovalPersonasAPIKeyedPersonaRequest
 from coval_sdk.models.coval_personas_api_list_background_sounds_response import CovalPersonasAPIListBackgroundSoundsResponse as CovalPersonasAPIListBackgroundSoundsResponse
 from coval_sdk.models.coval_personas_api_list_persona_tags_response import CovalPersonasAPIListPersonaTagsResponse as CovalPersonasAPIListPersonaTagsResponse
 from coval_sdk.models.coval_personas_api_list_persona_versions_response import CovalPersonasAPIListPersonaVersionsResponse as CovalPersonasAPIListPersonaVersionsResponse
@@ -1177,6 +1204,8 @@ from coval_sdk.models.coval_reviews_api_composite_criteria_agreement_resource im
 from coval_sdk.models.coval_reviews_api_composite_criterion_agreement_resource import CovalReviewsAPICompositeCriterionAgreementResource as CovalReviewsAPICompositeCriterionAgreementResource
 from coval_sdk.models.coval_reviews_api_create_review_annotation_request import CovalReviewsAPICreateReviewAnnotationRequest as CovalReviewsAPICreateReviewAnnotationRequest
 from coval_sdk.models.coval_reviews_api_create_review_annotation_response import CovalReviewsAPICreateReviewAnnotationResponse as CovalReviewsAPICreateReviewAnnotationResponse
+from coval_sdk.models.coval_reviews_api_create_review_form_option_request import CovalReviewsAPICreateReviewFormOptionRequest as CovalReviewsAPICreateReviewFormOptionRequest
+from coval_sdk.models.coval_reviews_api_create_review_form_question_request import CovalReviewsAPICreateReviewFormQuestionRequest as CovalReviewsAPICreateReviewFormQuestionRequest
 from coval_sdk.models.coval_reviews_api_create_review_project_request import CovalReviewsAPICreateReviewProjectRequest as CovalReviewsAPICreateReviewProjectRequest
 from coval_sdk.models.coval_reviews_api_create_review_project_request_one_of import CovalReviewsAPICreateReviewProjectRequestOneOf as CovalReviewsAPICreateReviewProjectRequestOneOf
 from coval_sdk.models.coval_reviews_api_create_review_project_request_one_of1 import CovalReviewsAPICreateReviewProjectRequestOneOf1 as CovalReviewsAPICreateReviewProjectRequestOneOf1
@@ -1196,23 +1225,35 @@ from coval_sdk.models.coval_reviews_api_get_review_project_response import Coval
 from coval_sdk.models.coval_reviews_api_human_agreement_stats_resource import CovalReviewsAPIHumanAgreementStatsResource as CovalReviewsAPIHumanAgreementStatsResource
 from coval_sdk.models.coval_reviews_api_human_review_project_metric_drilldown_row import CovalReviewsAPIHumanReviewProjectMetricDrilldownRow as CovalReviewsAPIHumanReviewProjectMetricDrilldownRow
 from coval_sdk.models.coval_reviews_api_human_review_project_metric_insight_resource import CovalReviewsAPIHumanReviewProjectMetricInsightResource as CovalReviewsAPIHumanReviewProjectMetricInsightResource
+from coval_sdk.models.coval_reviews_api_import_review_form_request import CovalReviewsAPIImportReviewFormRequest as CovalReviewsAPIImportReviewFormRequest
+from coval_sdk.models.coval_reviews_api_import_review_form_response import CovalReviewsAPIImportReviewFormResponse as CovalReviewsAPIImportReviewFormResponse
 from coval_sdk.models.coval_reviews_api_list_review_annotations_response import CovalReviewsAPIListReviewAnnotationsResponse as CovalReviewsAPIListReviewAnnotationsResponse
 from coval_sdk.models.coval_reviews_api_list_review_form_answers_response import CovalReviewsAPIListReviewFormAnswersResponse as CovalReviewsAPIListReviewFormAnswersResponse
 from coval_sdk.models.coval_reviews_api_list_review_projects_response import CovalReviewsAPIListReviewProjectsResponse as CovalReviewsAPIListReviewProjectsResponse
+from coval_sdk.models.coval_reviews_api_merge_review_form_options_request import CovalReviewsAPIMergeReviewFormOptionsRequest as CovalReviewsAPIMergeReviewFormOptionsRequest
 from coval_sdk.models.coval_reviews_api_project_metric_agreement_resource import CovalReviewsAPIProjectMetricAgreementResource as CovalReviewsAPIProjectMetricAgreementResource
 from coval_sdk.models.coval_reviews_api_project_rule import CovalReviewsAPIProjectRule as CovalReviewsAPIProjectRule
 from coval_sdk.models.coval_reviews_api_project_type import CovalReviewsAPIProjectType as CovalReviewsAPIProjectType
+from coval_sdk.models.coval_reviews_api_reorder_review_form_options_request import CovalReviewsAPIReorderReviewFormOptionsRequest as CovalReviewsAPIReorderReviewFormOptionsRequest
+from coval_sdk.models.coval_reviews_api_reorder_review_form_questions_request import CovalReviewsAPIReorderReviewFormQuestionsRequest as CovalReviewsAPIReorderReviewFormQuestionsRequest
 from coval_sdk.models.coval_reviews_api_review_annotation_resource import CovalReviewsAPIReviewAnnotationResource as CovalReviewsAPIReviewAnnotationResource
 from coval_sdk.models.coval_reviews_api_review_annotation_with_metric_version_resource import CovalReviewsAPIReviewAnnotationWithMetricVersionResource as CovalReviewsAPIReviewAnnotationWithMetricVersionResource
 from coval_sdk.models.coval_reviews_api_review_disagreement_project_state import CovalReviewsAPIReviewDisagreementProjectState as CovalReviewsAPIReviewDisagreementProjectState
 from coval_sdk.models.coval_reviews_api_review_disagreement_state_response import CovalReviewsAPIReviewDisagreementStateResponse as CovalReviewsAPIReviewDisagreementStateResponse
+from coval_sdk.models.coval_reviews_api_review_form import CovalReviewsAPIReviewForm as CovalReviewsAPIReviewForm
 from coval_sdk.models.coval_reviews_api_review_form_answer import CovalReviewsAPIReviewFormAnswer as CovalReviewsAPIReviewFormAnswer
 from coval_sdk.models.coval_reviews_api_review_form_answer_value import CovalReviewsAPIReviewFormAnswerValue as CovalReviewsAPIReviewFormAnswerValue
+from coval_sdk.models.coval_reviews_api_review_form_document import CovalReviewsAPIReviewFormDocument as CovalReviewsAPIReviewFormDocument
+from coval_sdk.models.coval_reviews_api_review_form_document_option import CovalReviewsAPIReviewFormDocumentOption as CovalReviewsAPIReviewFormDocumentOption
+from coval_sdk.models.coval_reviews_api_review_form_document_question import CovalReviewsAPIReviewFormDocumentQuestion as CovalReviewsAPIReviewFormDocumentQuestion
 from coval_sdk.models.coval_reviews_api_review_form_export_answer import CovalReviewsAPIReviewFormExportAnswer as CovalReviewsAPIReviewFormExportAnswer
 from coval_sdk.models.coval_reviews_api_review_form_export_conversation import CovalReviewsAPIReviewFormExportConversation as CovalReviewsAPIReviewFormExportConversation
 from coval_sdk.models.coval_reviews_api_review_form_export_value import CovalReviewsAPIReviewFormExportValue as CovalReviewsAPIReviewFormExportValue
+from coval_sdk.models.coval_reviews_api_review_form_import_item import CovalReviewsAPIReviewFormImportItem as CovalReviewsAPIReviewFormImportItem
+from coval_sdk.models.coval_reviews_api_review_form_option import CovalReviewsAPIReviewFormOption as CovalReviewsAPIReviewFormOption
 from coval_sdk.models.coval_reviews_api_review_form_option_ref import CovalReviewsAPIReviewFormOptionRef as CovalReviewsAPIReviewFormOptionRef
 from coval_sdk.models.coval_reviews_api_review_form_original_value import CovalReviewsAPIReviewFormOriginalValue as CovalReviewsAPIReviewFormOriginalValue
+from coval_sdk.models.coval_reviews_api_review_form_question import CovalReviewsAPIReviewFormQuestion as CovalReviewsAPIReviewFormQuestion
 from coval_sdk.models.coval_reviews_api_review_form_question_ref import CovalReviewsAPIReviewFormQuestionRef as CovalReviewsAPIReviewFormQuestionRef
 from coval_sdk.models.coval_reviews_api_review_metric_output_for_annotation_resource import CovalReviewsAPIReviewMetricOutputForAnnotationResource as CovalReviewsAPIReviewMetricOutputForAnnotationResource
 from coval_sdk.models.coval_reviews_api_review_project_progress import CovalReviewsAPIReviewProjectProgress as CovalReviewsAPIReviewProjectProgress
@@ -1221,6 +1262,8 @@ from coval_sdk.models.coval_reviews_api_reviewer_form_answers import CovalReview
 from coval_sdk.models.coval_reviews_api_save_review_form_answers_request import CovalReviewsAPISaveReviewFormAnswersRequest as CovalReviewsAPISaveReviewFormAnswersRequest
 from coval_sdk.models.coval_reviews_api_update_review_annotation_request import CovalReviewsAPIUpdateReviewAnnotationRequest as CovalReviewsAPIUpdateReviewAnnotationRequest
 from coval_sdk.models.coval_reviews_api_update_review_annotation_response import CovalReviewsAPIUpdateReviewAnnotationResponse as CovalReviewsAPIUpdateReviewAnnotationResponse
+from coval_sdk.models.coval_reviews_api_update_review_form_option_request import CovalReviewsAPIUpdateReviewFormOptionRequest as CovalReviewsAPIUpdateReviewFormOptionRequest
+from coval_sdk.models.coval_reviews_api_update_review_form_question_request import CovalReviewsAPIUpdateReviewFormQuestionRequest as CovalReviewsAPIUpdateReviewFormQuestionRequest
 from coval_sdk.models.coval_reviews_api_update_review_project_request import CovalReviewsAPIUpdateReviewProjectRequest as CovalReviewsAPIUpdateReviewProjectRequest
 from coval_sdk.models.coval_reviews_api_update_review_project_response import CovalReviewsAPIUpdateReviewProjectResponse as CovalReviewsAPIUpdateReviewProjectResponse
 from coval_sdk.models.coval_run_templates_api_create_run_template_request import CovalRunTemplatesAPICreateRunTemplateRequest as CovalRunTemplatesAPICreateRunTemplateRequest
@@ -1400,8 +1443,11 @@ from coval_sdk.models.coval_workspaces_api_list_workspaces_response import Coval
 from coval_sdk.models.coval_workspaces_api_update_workspace_request import CovalWorkspacesAPIUpdateWorkspaceRequest as CovalWorkspacesAPIUpdateWorkspaceRequest
 from coval_sdk.models.coval_workspaces_api_workspace_resource import CovalWorkspacesAPIWorkspaceResource as CovalWorkspacesAPIWorkspaceResource
 from coval_sdk.models.coval_workspaces_api_workspace_response import CovalWorkspacesAPIWorkspaceResponse as CovalWorkspacesAPIWorkspaceResponse
+from coval_sdk.models.create_agent_body import CreateAgentBody as CreateAgentBody
+from coval_sdk.models.create_persona_body import CreatePersonaBody as CreatePersonaBody
 from coval_sdk.models.create_test_case201_response import CreateTestCase201Response as CreateTestCase201Response
-from coval_sdk.models.create_test_set201_response import CreateTestSet201Response as CreateTestSet201Response
+from coval_sdk.models.create_test_set200_response import CreateTestSet200Response as CreateTestSet200Response
+from coval_sdk.models.create_test_set_body import CreateTestSetBody as CreateTestSetBody
 from coval_sdk.models.duplicate_agent_request import DuplicateAgentRequest as DuplicateAgentRequest
 from coval_sdk.models.get_conversation_metric200_response import GetConversationMetric200Response as GetConversationMetric200Response
 from coval_sdk.models.get_metric_catalog_entry200_response import GetMetricCatalogEntry200Response as GetMetricCatalogEntry200Response
@@ -1460,6 +1506,7 @@ from coval_sdk.models.test_sets_api_error_response_error import TestSetsAPIError
 from coval_sdk.models.test_sets_api_error_response_error_details_inner import TestSetsAPIErrorResponseErrorDetailsInner as TestSetsAPIErrorResponseErrorDetailsInner
 from coval_sdk.models.test_sets_api_initial_test_case_input import TestSetsAPIInitialTestCaseInput as TestSetsAPIInitialTestCaseInput
 from coval_sdk.models.test_sets_api_initial_test_case_input_script_turns_inner import TestSetsAPIInitialTestCaseInputScriptTurnsInner as TestSetsAPIInitialTestCaseInputScriptTurnsInner
+from coval_sdk.models.test_sets_api_keyed_test_set_request import TestSetsAPIKeyedTestSetRequest as TestSetsAPIKeyedTestSetRequest
 from coval_sdk.models.test_sets_api_list_test_set_agents_response import TestSetsAPIListTestSetAgentsResponse as TestSetsAPIListTestSetAgentsResponse
 from coval_sdk.models.test_sets_api_list_test_set_records_response import TestSetsAPIListTestSetRecordsResponse as TestSetsAPIListTestSetRecordsResponse
 from coval_sdk.models.test_sets_api_list_test_set_versions_response import TestSetsAPIListTestSetVersionsResponse as TestSetsAPIListTestSetVersionsResponse
@@ -1485,6 +1532,8 @@ from coval_sdk.models.traces_api_trace_search_request import TracesAPITraceSearc
 from coval_sdk.models.traces_api_trace_search_response import TracesAPITraceSearchResponse as TracesAPITraceSearchResponse
 from coval_sdk.models.update_run200_response import UpdateRun200Response as UpdateRun200Response
 from coval_sdk.models.update_run200_response_run import UpdateRun200ResponseRun as UpdateRun200ResponseRun
+
+from coval_sdk.models.create_test_set201_response import CreateTestSet201Response
 
 from coval_sdk.models.coval_alerts_api_alert_event_resource_condition_results_inner import CovalAlertsAPIAlertEventResourceConditionResultsInner
 

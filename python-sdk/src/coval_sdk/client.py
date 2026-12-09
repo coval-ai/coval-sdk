@@ -37,6 +37,7 @@ from coval_sdk.api import (
   PythonMetricsApi,
   ReportsApi,
   ReviewAnnotationsApi,
+  ReviewFormsApi,
   ReviewProjectsApi,
   RunTemplatesApi,
   RunsApi,
@@ -92,6 +93,7 @@ API_PROPERTY_NAMES = (
   "python_metrics",
   "reports",
   "review_annotations",
+  "review_forms",
   "review_projects",
   "run_templates",
   "runs",
@@ -312,6 +314,7 @@ class CovalClient:
     self.python_metrics = PythonMetricsApi(self.api_client)
     self.reports = ReportsApi(self.api_client)
     self.review_annotations = ReviewAnnotationsApi(self.api_client)
+    self.review_forms = ReviewFormsApi(self.api_client)
     self.review_projects = ReviewProjectsApi(self.api_client)
     self.run_templates = RunTemplatesApi(self.api_client)
     self.runs = RunsApi(self.api_client)

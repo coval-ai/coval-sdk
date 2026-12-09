@@ -19,13 +19,14 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictStr, field_validator
 from typing import Any, Dict, List, Optional
 from typing_extensions import Annotated
-from coval_sdk.models.coval_agents_api_create_agent_request import CovalAgentsAPICreateAgentRequest
 from coval_sdk.models.coval_agents_api_create_agent_response import CovalAgentsAPICreateAgentResponse
 from coval_sdk.models.coval_agents_api_get_agent_response import CovalAgentsAPIGetAgentResponse
 from coval_sdk.models.coval_agents_api_list_agent_versions_response import CovalAgentsAPIListAgentVersionsResponse
 from coval_sdk.models.coval_agents_api_list_agents_response import CovalAgentsAPIListAgentsResponse
 from coval_sdk.models.coval_agents_api_update_agent_request import CovalAgentsAPIUpdateAgentRequest
 from coval_sdk.models.coval_agents_api_update_agent_response import CovalAgentsAPIUpdateAgentResponse
+from coval_sdk.models.coval_agents_api_create_agent_request import CovalAgentsAPICreateAgentRequest
+from coval_sdk.models.coval_agents_api_keyed_agent_request import CovalAgentsAPIKeyedAgentRequest
 from coval_sdk.models.duplicate_agent_request import DuplicateAgentRequest
 
 from coval_sdk.api_client import ApiClient, RequestSerialized
@@ -49,7 +50,7 @@ class AgentsApi:
     @validate_call
     def create_agent(
         self,
-        coval_agents_api_create_agent_request: CovalAgentsAPICreateAgentRequest,
+        coval_agents_api_create_agent_request: Union[CovalAgentsAPICreateAgentRequest, CovalAgentsAPIKeyedAgentRequest],
         x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
         _request_timeout: Union[
             None,
@@ -66,10 +67,10 @@ class AgentsApi:
     ) -> CovalAgentsAPICreateAgentResponse:
         """Connect an agent
 
-        Connect an agent to coval by providing the agent's configuration.
+        Connect a new agent, or supply `resource_key` to create or update an Agent SDK agent in the authenticated workspace. A keyed request declares the desired state of its fields; omitted optional fields use their defaults. Repeating an equivalent request returns the same agent and execution version. 
 
         :param coval_agents_api_create_agent_request: (required)
-        :type coval_agents_api_create_agent_request: CovalAgentsAPICreateAgentRequest
+        :type coval_agents_api_create_agent_request: Union[CovalAgentsAPICreateAgentRequest, CovalAgentsAPIKeyedAgentRequest]
         :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
         :type x_coval_workspace_id: str
         :param _request_timeout: timeout setting for this request. If one
@@ -104,10 +105,14 @@ class AgentsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CovalAgentsAPICreateAgentResponse",
             '201': "CovalAgentsAPICreateAgentResponse",
             '400': "CovalAgentsAPIErrorResponse",
             '401': "CovalAgentsAPIErrorResponse",
+            '403': None,
+            '409': None,
             '500': "CovalAgentsAPIErrorResponse",
+            '503': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -123,7 +128,7 @@ class AgentsApi:
     @validate_call
     def create_agent_with_http_info(
         self,
-        coval_agents_api_create_agent_request: CovalAgentsAPICreateAgentRequest,
+        coval_agents_api_create_agent_request: Union[CovalAgentsAPICreateAgentRequest, CovalAgentsAPIKeyedAgentRequest],
         x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
         _request_timeout: Union[
             None,
@@ -140,10 +145,10 @@ class AgentsApi:
     ) -> ApiResponse[CovalAgentsAPICreateAgentResponse]:
         """Connect an agent
 
-        Connect an agent to coval by providing the agent's configuration.
+        Connect a new agent, or supply `resource_key` to create or update an Agent SDK agent in the authenticated workspace. A keyed request declares the desired state of its fields; omitted optional fields use their defaults. Repeating an equivalent request returns the same agent and execution version. 
 
         :param coval_agents_api_create_agent_request: (required)
-        :type coval_agents_api_create_agent_request: CovalAgentsAPICreateAgentRequest
+        :type coval_agents_api_create_agent_request: Union[CovalAgentsAPICreateAgentRequest, CovalAgentsAPIKeyedAgentRequest]
         :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
         :type x_coval_workspace_id: str
         :param _request_timeout: timeout setting for this request. If one
@@ -178,10 +183,14 @@ class AgentsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CovalAgentsAPICreateAgentResponse",
             '201': "CovalAgentsAPICreateAgentResponse",
             '400': "CovalAgentsAPIErrorResponse",
             '401': "CovalAgentsAPIErrorResponse",
+            '403': None,
+            '409': None,
             '500': "CovalAgentsAPIErrorResponse",
+            '503': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -197,7 +206,7 @@ class AgentsApi:
     @validate_call
     def create_agent_without_preload_content(
         self,
-        coval_agents_api_create_agent_request: CovalAgentsAPICreateAgentRequest,
+        coval_agents_api_create_agent_request: Union[CovalAgentsAPICreateAgentRequest, CovalAgentsAPIKeyedAgentRequest],
         x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
         _request_timeout: Union[
             None,
@@ -214,10 +223,10 @@ class AgentsApi:
     ) -> RESTResponseType:
         """Connect an agent
 
-        Connect an agent to coval by providing the agent's configuration.
+        Connect a new agent, or supply `resource_key` to create or update an Agent SDK agent in the authenticated workspace. A keyed request declares the desired state of its fields; omitted optional fields use their defaults. Repeating an equivalent request returns the same agent and execution version. 
 
         :param coval_agents_api_create_agent_request: (required)
-        :type coval_agents_api_create_agent_request: CovalAgentsAPICreateAgentRequest
+        :type coval_agents_api_create_agent_request: Union[CovalAgentsAPICreateAgentRequest, CovalAgentsAPIKeyedAgentRequest]
         :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
         :type x_coval_workspace_id: str
         :param _request_timeout: timeout setting for this request. If one
@@ -252,10 +261,14 @@ class AgentsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CovalAgentsAPICreateAgentResponse",
             '201': "CovalAgentsAPICreateAgentResponse",
             '400': "CovalAgentsAPIErrorResponse",
             '401': "CovalAgentsAPIErrorResponse",
+            '403': None,
+            '409': None,
             '500': "CovalAgentsAPIErrorResponse",
+            '503': None,
         }
         response_data = self.api_client.call_api(
             *_param,
