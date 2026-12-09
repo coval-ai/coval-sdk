@@ -54,9 +54,11 @@ export interface CovalRunTemplatesAPIErrorResponseError {
 export const CovalRunTemplatesAPIErrorResponseErrorCodeEnum = {
     InvalidArgument: 'INVALID_ARGUMENT',
     Unauthenticated: 'UNAUTHENTICATED',
+    PermissionDenied: 'PERMISSION_DENIED',
     NotFound: 'NOT_FOUND',
     Conflict: 'CONFLICT',
     FailedPrecondition: 'FAILED_PRECONDITION',
+    ResourceExhausted: 'RESOURCE_EXHAUSTED',
     Internal: 'INTERNAL'
 } as const;
 export type CovalRunTemplatesAPIErrorResponseErrorCodeEnum = typeof CovalRunTemplatesAPIErrorResponseErrorCodeEnum[keyof typeof CovalRunTemplatesAPIErrorResponseErrorCodeEnum];

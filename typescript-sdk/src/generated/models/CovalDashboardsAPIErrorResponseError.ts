@@ -54,7 +54,10 @@ export interface CovalDashboardsAPIErrorResponseError {
 export const CovalDashboardsAPIErrorResponseErrorCodeEnum = {
     InvalidArgument: 'INVALID_ARGUMENT',
     Unauthenticated: 'UNAUTHENTICATED',
+    PermissionDenied: 'PERMISSION_DENIED',
     NotFound: 'NOT_FOUND',
+    FailedPrecondition: 'FAILED_PRECONDITION',
+    ResourceExhausted: 'RESOURCE_EXHAUSTED',
     Internal: 'INTERNAL'
 } as const;
 export type CovalDashboardsAPIErrorResponseErrorCodeEnum = typeof CovalDashboardsAPIErrorResponseErrorCodeEnum[keyof typeof CovalDashboardsAPIErrorResponseErrorCodeEnum];

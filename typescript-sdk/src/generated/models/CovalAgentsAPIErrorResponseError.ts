@@ -54,8 +54,11 @@ export interface CovalAgentsAPIErrorResponseError {
 export const CovalAgentsAPIErrorResponseErrorCodeEnum = {
     InvalidArgument: 'INVALID_ARGUMENT',
     Unauthenticated: 'UNAUTHENTICATED',
+    PermissionDenied: 'PERMISSION_DENIED',
     NotFound: 'NOT_FOUND',
     AlreadyExists: 'ALREADY_EXISTS',
+    FailedPrecondition: 'FAILED_PRECONDITION',
+    ResourceExhausted: 'RESOURCE_EXHAUSTED',
     Internal: 'INTERNAL'
 } as const;
 export type CovalAgentsAPIErrorResponseErrorCodeEnum = typeof CovalAgentsAPIErrorResponseErrorCodeEnum[keyof typeof CovalAgentsAPIErrorResponseErrorCodeEnum];

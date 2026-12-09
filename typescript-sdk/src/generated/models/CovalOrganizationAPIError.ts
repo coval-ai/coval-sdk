@@ -56,6 +56,8 @@ export const CovalOrganizationAPIErrorCodeEnum = {
     Unauthenticated: 'UNAUTHENTICATED',
     PermissionDenied: 'PERMISSION_DENIED',
     NotFound: 'NOT_FOUND',
+    FailedPrecondition: 'FAILED_PRECONDITION',
+    ResourceExhausted: 'RESOURCE_EXHAUSTED',
     Internal: 'INTERNAL'
 } as const;
 export type CovalOrganizationAPIErrorCodeEnum = typeof CovalOrganizationAPIErrorCodeEnum[keyof typeof CovalOrganizationAPIErrorCodeEnum];

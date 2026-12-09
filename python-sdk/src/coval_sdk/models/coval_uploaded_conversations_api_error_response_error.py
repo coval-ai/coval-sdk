@@ -38,8 +38,8 @@ class CovalUploadedConversationsAPIErrorResponseError(BaseModel):
     @field_validator('code')
     def code_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['INVALID_ARGUMENT', 'UNAUTHENTICATED', 'NOT_FOUND', 'ALREADY_EXISTS', 'PAYLOAD_TOO_LARGE', 'INTERNAL_ERROR', 'INTERNAL']):
-            raise ValueError("must be one of enum values ('INVALID_ARGUMENT', 'UNAUTHENTICATED', 'NOT_FOUND', 'ALREADY_EXISTS', 'PAYLOAD_TOO_LARGE', 'INTERNAL_ERROR', 'INTERNAL')")
+        if value not in set(['INVALID_ARGUMENT', 'UNAUTHENTICATED', 'PERMISSION_DENIED', 'NOT_FOUND', 'ALREADY_EXISTS', 'FAILED_PRECONDITION', 'PAYLOAD_TOO_LARGE', 'INTERNAL_ERROR', 'RESOURCE_EXHAUSTED', 'INTERNAL']):
+            raise ValueError("must be one of enum values ('INVALID_ARGUMENT', 'UNAUTHENTICATED', 'PERMISSION_DENIED', 'NOT_FOUND', 'ALREADY_EXISTS', 'FAILED_PRECONDITION', 'PAYLOAD_TOO_LARGE', 'INTERNAL_ERROR', 'RESOURCE_EXHAUSTED', 'INTERNAL')")
         return value
 
     model_config = ConfigDict(

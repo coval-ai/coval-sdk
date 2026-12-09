@@ -54,10 +54,13 @@ export interface CovalUploadedConversationsAPIErrorResponseError {
 export const CovalUploadedConversationsAPIErrorResponseErrorCodeEnum = {
     InvalidArgument: 'INVALID_ARGUMENT',
     Unauthenticated: 'UNAUTHENTICATED',
+    PermissionDenied: 'PERMISSION_DENIED',
     NotFound: 'NOT_FOUND',
     AlreadyExists: 'ALREADY_EXISTS',
+    FailedPrecondition: 'FAILED_PRECONDITION',
     PayloadTooLarge: 'PAYLOAD_TOO_LARGE',
     InternalError: 'INTERNAL_ERROR',
+    ResourceExhausted: 'RESOURCE_EXHAUSTED',
     Internal: 'INTERNAL'
 } as const;
 export type CovalUploadedConversationsAPIErrorResponseErrorCodeEnum = typeof CovalUploadedConversationsAPIErrorResponseErrorCodeEnum[keyof typeof CovalUploadedConversationsAPIErrorResponseErrorCodeEnum];

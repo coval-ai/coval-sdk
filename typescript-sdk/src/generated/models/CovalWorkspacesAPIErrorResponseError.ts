@@ -57,6 +57,8 @@ export const CovalWorkspacesAPIErrorResponseErrorCodeEnum = {
     PermissionDenied: 'PERMISSION_DENIED',
     NotFound: 'NOT_FOUND',
     AlreadyExists: 'ALREADY_EXISTS',
+    FailedPrecondition: 'FAILED_PRECONDITION',
+    ResourceExhausted: 'RESOURCE_EXHAUSTED',
     Internal: 'INTERNAL'
 } as const;
 export type CovalWorkspacesAPIErrorResponseErrorCodeEnum = typeof CovalWorkspacesAPIErrorResponseErrorCodeEnum[keyof typeof CovalWorkspacesAPIErrorResponseErrorCodeEnum];

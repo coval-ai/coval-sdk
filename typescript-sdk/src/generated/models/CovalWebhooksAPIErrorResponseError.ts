@@ -57,6 +57,8 @@ export const CovalWebhooksAPIErrorResponseErrorCodeEnum = {
     PermissionDenied: 'PERMISSION_DENIED',
     NotFound: 'NOT_FOUND',
     AlreadyExists: 'ALREADY_EXISTS',
+    FailedPrecondition: 'FAILED_PRECONDITION',
+    ResourceExhausted: 'RESOURCE_EXHAUSTED',
     Internal: 'INTERNAL'
 } as const;
 export type CovalWebhooksAPIErrorResponseErrorCodeEnum = typeof CovalWebhooksAPIErrorResponseErrorCodeEnum[keyof typeof CovalWebhooksAPIErrorResponseErrorCodeEnum];

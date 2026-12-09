@@ -54,8 +54,11 @@ export interface CovalScheduledRunsAPIErrorResponseError {
 export const CovalScheduledRunsAPIErrorResponseErrorCodeEnum = {
     InvalidArgument: 'INVALID_ARGUMENT',
     Unauthenticated: 'UNAUTHENTICATED',
+    PermissionDenied: 'PERMISSION_DENIED',
     NotFound: 'NOT_FOUND',
     Conflict: 'CONFLICT',
+    FailedPrecondition: 'FAILED_PRECONDITION',
+    ResourceExhausted: 'RESOURCE_EXHAUSTED',
     Internal: 'INTERNAL'
 } as const;
 export type CovalScheduledRunsAPIErrorResponseErrorCodeEnum = typeof CovalScheduledRunsAPIErrorResponseErrorCodeEnum[keyof typeof CovalScheduledRunsAPIErrorResponseErrorCodeEnum];

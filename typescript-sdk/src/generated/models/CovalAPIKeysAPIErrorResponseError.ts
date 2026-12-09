@@ -56,6 +56,8 @@ export const CovalAPIKeysAPIErrorResponseErrorCodeEnum = {
     Unauthenticated: 'UNAUTHENTICATED',
     PermissionDenied: 'PERMISSION_DENIED',
     NotFound: 'NOT_FOUND',
+    FailedPrecondition: 'FAILED_PRECONDITION',
+    ResourceExhausted: 'RESOURCE_EXHAUSTED',
     Internal: 'INTERNAL'
 } as const;
 export type CovalAPIKeysAPIErrorResponseErrorCodeEnum = typeof CovalAPIKeysAPIErrorResponseErrorCodeEnum[keyof typeof CovalAPIKeysAPIErrorResponseErrorCodeEnum];

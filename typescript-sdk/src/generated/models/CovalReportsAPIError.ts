@@ -57,6 +57,7 @@ export const CovalReportsAPIErrorCodeEnum = {
     PermissionDenied: 'PERMISSION_DENIED',
     NotFound: 'NOT_FOUND',
     FailedPrecondition: 'FAILED_PRECONDITION',
+    ResourceExhausted: 'RESOURCE_EXHAUSTED',
     Internal: 'INTERNAL'
 } as const;
 export type CovalReportsAPIErrorCodeEnum = typeof CovalReportsAPIErrorCodeEnum[keyof typeof CovalReportsAPIErrorCodeEnum];

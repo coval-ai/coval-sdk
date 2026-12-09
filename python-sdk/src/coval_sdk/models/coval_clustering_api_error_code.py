@@ -21,7 +21,7 @@ from typing_extensions import Self
 
 class CovalClusteringAPIErrorCode(str, Enum):
     """
-    Standard error codes following AIP-193.  Maps to HTTP status codes: - INVALID_ARGUMENT: 400 - UNAUTHENTICATED: 401 - PERMISSION_DENIED: 403 - NOT_FOUND: 404 - ALREADY_EXISTS: 409 - CONFLICT: 409 - FAILED_PRECONDITION: 412 - PAYLOAD_TOO_LARGE: 413 - RESOURCE_EXHAUSTED: 429 - INTERNAL: 500  Reference: https://google.aip.dev/193
+    Standard error codes following AIP-193.  Maps to HTTP status codes: - INVALID_ARGUMENT: 400 - UNAUTHENTICATED: 401 - PERMISSION_DENIED: 403 - NOT_FOUND: 404 - ALREADY_EXISTS: 409 - CONFLICT: 409 - FAILED_PRECONDITION: 412, or 402 for an authentication failure - PAYLOAD_TOO_LARGE: 413 - RESOURCE_EXHAUSTED: 429 - INTERNAL: 500  Reference: https://google.aip.dev/193
     """
 
     """

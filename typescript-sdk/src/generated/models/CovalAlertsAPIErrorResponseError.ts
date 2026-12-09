@@ -58,6 +58,8 @@ export const CovalAlertsAPIErrorResponseErrorCodeEnum = {
     NotFound: 'NOT_FOUND',
     AlreadyExists: 'ALREADY_EXISTS',
     Conflict: 'CONFLICT',
+    FailedPrecondition: 'FAILED_PRECONDITION',
+    ResourceExhausted: 'RESOURCE_EXHAUSTED',
     Internal: 'INTERNAL'
 } as const;
 export type CovalAlertsAPIErrorResponseErrorCodeEnum = typeof CovalAlertsAPIErrorResponseErrorCodeEnum[keyof typeof CovalAlertsAPIErrorResponseErrorCodeEnum];
