@@ -33,6 +33,16 @@ import {
     CovalClusteringAPIErrorResponseFromJSON,
     CovalClusteringAPIErrorResponseToJSON,
 } from '../models/CovalClusteringAPIErrorResponse.js';
+import {
+    type CovalClusteringAPIReplayQuery,
+    CovalClusteringAPIReplayQueryFromJSON,
+    CovalClusteringAPIReplayQueryToJSON,
+} from '../models/CovalClusteringAPIReplayQuery.js';
+import {
+    type CovalClusteringAPIReplayQueryResult,
+    CovalClusteringAPIReplayQueryResultFromJSON,
+    CovalClusteringAPIReplayQueryResultToJSON,
+} from '../models/CovalClusteringAPIReplayQueryResult.js';
 
 export interface GetClusteringRunRequest {
     xCovalWorkspaceId: string;
@@ -56,6 +66,12 @@ export interface ListClusteringRunsRequest {
     xCovalWorkspaceId: string;
     pageSize?: number;
     pageToken?: string;
+}
+
+export interface QueryClusteringReplayRequest {
+    xCovalWorkspaceId: string;
+    runId: string;
+    covalClusteringAPIReplayQuery: CovalClusteringAPIReplayQuery;
 }
 
 /**
@@ -176,6 +192,34 @@ export interface ClusteringApiInterface {
      * List clustering run history
      */
     listClusteringRuns(requestParameters: ListClusteringRunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalClusteringAPIClusteringRunHistory>;
+
+    /**
+     * Creates request options for queryClusteringReplay without sending the request
+     * @param {string} xCovalWorkspaceId Explicit workspace belonging to the authenticated organization. Missing or unauthorized workspace returns 403.
+     * @param {string} runId Completed run ID in this workspace within the history window, or its latest completed result.
+     * @param {CovalClusteringAPIReplayQuery} covalClusteringAPIReplayQuery 
+     * @throws {RequiredError}
+     * @memberof ClusteringApiInterface
+     */
+    queryClusteringReplayRequestOpts(requestParameters: QueryClusteringReplayRequest): Promise<runtime.RequestOpts>;
+
+    /**
+     * Read-only query over a pinned frozen replay. Requires conversations:read and an explicit workspace. Send at most 366 uniquely named ranges or calendar buckets and at most 5,000 period/group pairs. Counts and shares use available Pacific upload dates and assignments at arrival. A request body carries structured ranges and filters.
+     * @summary Compare cluster share across saved replay periods
+     * @param {string} xCovalWorkspaceId Explicit workspace belonging to the authenticated organization. Missing or unauthorized workspace returns 403.
+     * @param {string} runId Completed run ID in this workspace within the history window, or its latest completed result.
+     * @param {CovalClusteringAPIReplayQuery} covalClusteringAPIReplayQuery 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ClusteringApiInterface
+     */
+    queryClusteringReplayRaw(requestParameters: QueryClusteringReplayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalClusteringAPIReplayQueryResult>>;
+
+    /**
+     * Read-only query over a pinned frozen replay. Requires conversations:read and an explicit workspace. Send at most 366 uniquely named ranges or calendar buckets and at most 5,000 period/group pairs. Counts and shares use available Pacific upload dates and assignments at arrival. A request body carries structured ranges and filters.
+     * Compare cluster share across saved replay periods
+     */
+    queryClusteringReplay(requestParameters: QueryClusteringReplayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalClusteringAPIReplayQueryResult>;
 
 }
 
@@ -440,6 +484,78 @@ export class ClusteringApi extends runtime.BaseAPI implements ClusteringApiInter
      */
     async listClusteringRuns(requestParameters: ListClusteringRunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalClusteringAPIClusteringRunHistory> {
         const response = await this.listClusteringRunsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for queryClusteringReplay without sending the request
+     */
+    async queryClusteringReplayRequestOpts(requestParameters: QueryClusteringReplayRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['xCovalWorkspaceId'] == null) {
+            throw new runtime.RequiredError(
+                'xCovalWorkspaceId',
+                'Required parameter "xCovalWorkspaceId" was null or undefined when calling queryClusteringReplay().'
+            );
+        }
+
+        if (requestParameters['runId'] == null) {
+            throw new runtime.RequiredError(
+                'runId',
+                'Required parameter "runId" was null or undefined when calling queryClusteringReplay().'
+            );
+        }
+
+        if (requestParameters['covalClusteringAPIReplayQuery'] == null) {
+            throw new runtime.RequiredError(
+                'covalClusteringAPIReplayQuery',
+                'Required parameter "covalClusteringAPIReplayQuery" was null or undefined when calling queryClusteringReplay().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCovalWorkspaceId'] != null) {
+            headerParameters['X-Coval-Workspace-Id'] = String(requestParameters['xCovalWorkspaceId']);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-Key"] = await this.configuration.apiKey("X-API-Key"); // Coval_Clustering_API_ApiKeyAuth authentication
+        }
+
+
+        let urlPath = `/clustering-runs/{run_id}/queryReplay`;
+        urlPath = urlPath.replace('{run_id}', encodeURIComponent(String(requestParameters['runId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CovalClusteringAPIReplayQueryToJSON(requestParameters['covalClusteringAPIReplayQuery']),
+        };
+    }
+
+    /**
+     * Read-only query over a pinned frozen replay. Requires conversations:read and an explicit workspace. Send at most 366 uniquely named ranges or calendar buckets and at most 5,000 period/group pairs. Counts and shares use available Pacific upload dates and assignments at arrival. A request body carries structured ranges and filters.
+     * Compare cluster share across saved replay periods
+     */
+    async queryClusteringReplayRaw(requestParameters: QueryClusteringReplayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalClusteringAPIReplayQueryResult>> {
+        const requestOptions = await this.queryClusteringReplayRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => CovalClusteringAPIReplayQueryResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Read-only query over a pinned frozen replay. Requires conversations:read and an explicit workspace. Send at most 366 uniquely named ranges or calendar buckets and at most 5,000 period/group pairs. Counts and shares use available Pacific upload dates and assignments at arrival. A request body carries structured ranges and filters.
+     * Compare cluster share across saved replay periods
+     */
+    async queryClusteringReplay(requestParameters: QueryClusteringReplayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalClusteringAPIReplayQueryResult> {
+        const response = await this.queryClusteringReplayRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

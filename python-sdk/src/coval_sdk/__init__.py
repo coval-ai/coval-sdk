@@ -99,9 +99,12 @@ __all__ = [
     "CovalAgentMutationsAPIMutationResource",
     "CovalAgentMutationsAPIUpdateMutationRequest",
     "CovalAgentMutationsAPIUpdateMutationResponse",
+    "CovalAgentsAPIAgentDeploymentResource",
     "CovalAgentsAPIAgentResource",
     "CovalAgentsAPIAgentResourceModelType",
     "CovalAgentsAPIAgentVersionResource",
+    "CovalAgentsAPICreateAgentDeploymentRequest",
+    "CovalAgentsAPICreateAgentDeploymentResponse",
     "CovalAgentsAPICreateAgentRequest",
     "CovalAgentsAPICreateAgentResponse",
     "CovalAgentsAPIErrorResponse",
@@ -143,7 +146,9 @@ __all__ = [
     "CovalAlertsAPITestEvaluateAlertResponse",
     "CovalAlertsAPIUpdateAlertRequest",
     "CovalClusteringAPIAgent",
+    "CovalClusteringAPICalendarRange",
     "CovalClusteringAPIChange",
+    "CovalClusteringAPICluster",
     "CovalClusteringAPIClusteringAssignment",
     "CovalClusteringAPIClusteringAssignments",
     "CovalClusteringAPIClusteringRunHistory",
@@ -160,6 +165,7 @@ __all__ = [
     "CovalClusteringAPIConversationClusteringFailureLensOutputV2",
     "CovalClusteringAPIConversationClusteringLensOutputV1",
     "CovalClusteringAPIConversationClusteringRunLensType",
+    "CovalClusteringAPIDateRange",
     "CovalClusteringAPIDenominators",
     "CovalClusteringAPIEnded",
     "CovalClusteringAPIErrorCode",
@@ -168,13 +174,19 @@ __all__ = [
     "CovalClusteringAPIErrorResponse",
     "CovalClusteringAPIFirstFit",
     "CovalClusteringAPIFrozen",
+    "CovalClusteringAPIGroupCount",
     "CovalClusteringAPILens",
     "CovalClusteringAPILensOneOff",
+    "CovalClusteringAPINamedRange",
     "CovalClusteringAPIOutput",
     "CovalClusteringAPIParent",
+    "CovalClusteringAPIPeriodResult",
     "CovalClusteringAPIPlacement",
     "CovalClusteringAPIPool",
     "CovalClusteringAPIPromotion",
+    "CovalClusteringAPIReplayQuery",
+    "CovalClusteringAPIReplayQueryPeriods",
+    "CovalClusteringAPIReplayQueryResult",
     "CovalClusteringAPISeries",
     "CovalClusteringAPIStageCounts",
     "CovalClusteringAPITopic",
@@ -855,9 +867,12 @@ from coval_sdk.models.coval_agent_mutations_api_list_mutations_response import C
 from coval_sdk.models.coval_agent_mutations_api_mutation_resource import CovalAgentMutationsAPIMutationResource as CovalAgentMutationsAPIMutationResource
 from coval_sdk.models.coval_agent_mutations_api_update_mutation_request import CovalAgentMutationsAPIUpdateMutationRequest as CovalAgentMutationsAPIUpdateMutationRequest
 from coval_sdk.models.coval_agent_mutations_api_update_mutation_response import CovalAgentMutationsAPIUpdateMutationResponse as CovalAgentMutationsAPIUpdateMutationResponse
+from coval_sdk.models.coval_agents_api_agent_deployment_resource import CovalAgentsAPIAgentDeploymentResource as CovalAgentsAPIAgentDeploymentResource
 from coval_sdk.models.coval_agents_api_agent_resource import CovalAgentsAPIAgentResource as CovalAgentsAPIAgentResource
 from coval_sdk.models.coval_agents_api_agent_resource_model_type import CovalAgentsAPIAgentResourceModelType as CovalAgentsAPIAgentResourceModelType
 from coval_sdk.models.coval_agents_api_agent_version_resource import CovalAgentsAPIAgentVersionResource as CovalAgentsAPIAgentVersionResource
+from coval_sdk.models.coval_agents_api_create_agent_deployment_request import CovalAgentsAPICreateAgentDeploymentRequest as CovalAgentsAPICreateAgentDeploymentRequest
+from coval_sdk.models.coval_agents_api_create_agent_deployment_response import CovalAgentsAPICreateAgentDeploymentResponse as CovalAgentsAPICreateAgentDeploymentResponse
 from coval_sdk.models.coval_agents_api_create_agent_request import CovalAgentsAPICreateAgentRequest as CovalAgentsAPICreateAgentRequest
 from coval_sdk.models.coval_agents_api_create_agent_response import CovalAgentsAPICreateAgentResponse as CovalAgentsAPICreateAgentResponse
 from coval_sdk.models.coval_agents_api_error_response import CovalAgentsAPIErrorResponse as CovalAgentsAPIErrorResponse
@@ -899,7 +914,9 @@ from coval_sdk.models.coval_alerts_api_test_evaluate_alert_request import CovalA
 from coval_sdk.models.coval_alerts_api_test_evaluate_alert_response import CovalAlertsAPITestEvaluateAlertResponse as CovalAlertsAPITestEvaluateAlertResponse
 from coval_sdk.models.coval_alerts_api_update_alert_request import CovalAlertsAPIUpdateAlertRequest as CovalAlertsAPIUpdateAlertRequest
 from coval_sdk.models.coval_clustering_api_agent import CovalClusteringAPIAgent as CovalClusteringAPIAgent
+from coval_sdk.models.coval_clustering_api_calendar_range import CovalClusteringAPICalendarRange as CovalClusteringAPICalendarRange
 from coval_sdk.models.coval_clustering_api_change import CovalClusteringAPIChange as CovalClusteringAPIChange
+from coval_sdk.models.coval_clustering_api_cluster import CovalClusteringAPICluster as CovalClusteringAPICluster
 from coval_sdk.models.coval_clustering_api_clustering_assignment import CovalClusteringAPIClusteringAssignment as CovalClusteringAPIClusteringAssignment
 from coval_sdk.models.coval_clustering_api_clustering_assignments import CovalClusteringAPIClusteringAssignments as CovalClusteringAPIClusteringAssignments
 from coval_sdk.models.coval_clustering_api_clustering_run_history import CovalClusteringAPIClusteringRunHistory as CovalClusteringAPIClusteringRunHistory
@@ -916,6 +933,7 @@ from coval_sdk.models.coval_clustering_api_conversation_clustering_failure_issue
 from coval_sdk.models.coval_clustering_api_conversation_clustering_failure_lens_output_v2 import CovalClusteringAPIConversationClusteringFailureLensOutputV2 as CovalClusteringAPIConversationClusteringFailureLensOutputV2
 from coval_sdk.models.coval_clustering_api_conversation_clustering_lens_output_v1 import CovalClusteringAPIConversationClusteringLensOutputV1 as CovalClusteringAPIConversationClusteringLensOutputV1
 from coval_sdk.models.coval_clustering_api_conversation_clustering_run_lens_type import CovalClusteringAPIConversationClusteringRunLensType as CovalClusteringAPIConversationClusteringRunLensType
+from coval_sdk.models.coval_clustering_api_date_range import CovalClusteringAPIDateRange as CovalClusteringAPIDateRange
 from coval_sdk.models.coval_clustering_api_denominators import CovalClusteringAPIDenominators as CovalClusteringAPIDenominators
 from coval_sdk.models.coval_clustering_api_ended import CovalClusteringAPIEnded as CovalClusteringAPIEnded
 from coval_sdk.models.coval_clustering_api_error_code import CovalClusteringAPIErrorCode as CovalClusteringAPIErrorCode
@@ -924,13 +942,19 @@ from coval_sdk.models.coval_clustering_api_error_info import CovalClusteringAPIE
 from coval_sdk.models.coval_clustering_api_error_response import CovalClusteringAPIErrorResponse as CovalClusteringAPIErrorResponse
 from coval_sdk.models.coval_clustering_api_first_fit import CovalClusteringAPIFirstFit as CovalClusteringAPIFirstFit
 from coval_sdk.models.coval_clustering_api_frozen import CovalClusteringAPIFrozen as CovalClusteringAPIFrozen
+from coval_sdk.models.coval_clustering_api_group_count import CovalClusteringAPIGroupCount as CovalClusteringAPIGroupCount
 from coval_sdk.models.coval_clustering_api_lens import CovalClusteringAPILens as CovalClusteringAPILens
 from coval_sdk.models.coval_clustering_api_lens_one_off import CovalClusteringAPILensOneOff as CovalClusteringAPILensOneOff
+from coval_sdk.models.coval_clustering_api_named_range import CovalClusteringAPINamedRange as CovalClusteringAPINamedRange
 from coval_sdk.models.coval_clustering_api_output import CovalClusteringAPIOutput as CovalClusteringAPIOutput
 from coval_sdk.models.coval_clustering_api_parent import CovalClusteringAPIParent as CovalClusteringAPIParent
+from coval_sdk.models.coval_clustering_api_period_result import CovalClusteringAPIPeriodResult as CovalClusteringAPIPeriodResult
 from coval_sdk.models.coval_clustering_api_placement import CovalClusteringAPIPlacement as CovalClusteringAPIPlacement
 from coval_sdk.models.coval_clustering_api_pool import CovalClusteringAPIPool as CovalClusteringAPIPool
 from coval_sdk.models.coval_clustering_api_promotion import CovalClusteringAPIPromotion as CovalClusteringAPIPromotion
+from coval_sdk.models.coval_clustering_api_replay_query import CovalClusteringAPIReplayQuery as CovalClusteringAPIReplayQuery
+from coval_sdk.models.coval_clustering_api_replay_query_periods import CovalClusteringAPIReplayQueryPeriods as CovalClusteringAPIReplayQueryPeriods
+from coval_sdk.models.coval_clustering_api_replay_query_result import CovalClusteringAPIReplayQueryResult as CovalClusteringAPIReplayQueryResult
 from coval_sdk.models.coval_clustering_api_series import CovalClusteringAPISeries as CovalClusteringAPISeries
 from coval_sdk.models.coval_clustering_api_stage_counts import CovalClusteringAPIStageCounts as CovalClusteringAPIStageCounts
 from coval_sdk.models.coval_clustering_api_topic import CovalClusteringAPITopic as CovalClusteringAPITopic

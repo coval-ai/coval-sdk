@@ -19,6 +19,8 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictStr, field_validator
 from typing import Any, Dict, List, Optional
 from typing_extensions import Annotated
+from coval_sdk.models.coval_agents_api_create_agent_deployment_request import CovalAgentsAPICreateAgentDeploymentRequest
+from coval_sdk.models.coval_agents_api_create_agent_deployment_response import CovalAgentsAPICreateAgentDeploymentResponse
 from coval_sdk.models.coval_agents_api_create_agent_response import CovalAgentsAPICreateAgentResponse
 from coval_sdk.models.coval_agents_api_get_agent_response import CovalAgentsAPIGetAgentResponse
 from coval_sdk.models.coval_agents_api_list_agent_versions_response import CovalAgentsAPIListAgentVersionsResponse
@@ -342,6 +344,331 @@ class AgentsApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/agents',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def create_agent_deployment(
+        self,
+        agent_id: Annotated[str, Field(strict=True, description="Agent resource ID")],
+        coval_agents_api_create_agent_deployment_request: CovalAgentsAPICreateAgentDeploymentRequest,
+        x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> CovalAgentsAPICreateAgentDeploymentResponse:
+        """Record an agent deployment
+
+        Record that this agent went live in production. Call it from your CI pipeline right after a production deploy, naming the `version` you shipped, the `commit_sha`, or both. `deployed_at` defaults to the time of the request.  A deployment is identified by its agent, version and commit. Sending the same deployment again returns the original record with `created: false` and status 200, so a retried CI step is safe. A replay continues any unfinished finding processing.  When Close the loop is enabled for your organization, a deployment marks findings on this agent as live in production, with the source \"deploy API\", when either:  - the finding is resolved and its fix was verified at or before `deployed_at`, or - the deployment's commit is the merged commit of the finding's Coval fix pull request   (even before the fix is verified).  A fix that someone on your team marked as not live stays that way. Deployments appear in each affected finding's history. Without Close the loop, deployments are recorded and no finding changes.  Only production deployments should be sent. The API key needs the `agents:write` permission.  **CI example (GitHub Actions)**  ```yaml - name: Tell Coval about the deploy   if: success()   run: |     for attempt in {1..20}; do       status=$(curl -sS -o response.json -w '%{http_code}' -X POST \\         \"https://api.coval.dev/v1/agents/${COVAL_AGENT_ID}/deployments\" \\         -H \"x-api-key: ${COVAL_API_KEY}\" \\         -H \"Content-Type: application/json\" \\         -d \"{\\\"version\\\": \\\"${GITHUB_REF_NAME}\\\", \\\"commit_sha\\\": \\\"${GITHUB_SHA}\\\"}\") || status=000       case \"$status\" in         200|201) jq -e '.complete == true' response.json >/dev/null && exit 0 ;;         503|000) ;;         *) cat response.json >&2; exit 1 ;;       esac       sleep 1     done     echo \"Deployment was not fully recorded after 20 attempts\" >&2     exit 1   env:     COVAL_API_KEY: ${{ secrets.COVAL_API_KEY }}     COVAL_AGENT_ID: ${{ vars.COVAL_AGENT_ID }} ```  Retry on a 503. The deployment may or may not have been recorded, and a retry is always safe: a deployment that was already recorded comes back with `created: false`. If `complete` is false, replay the same agent, version and commit until `complete` is true. A replay can mark additional findings live; `findings_marked_live` counts only that request. 
+
+        :param agent_id: Agent resource ID (required)
+        :type agent_id: str
+        :param coval_agents_api_create_agent_deployment_request: (required)
+        :type coval_agents_api_create_agent_deployment_request: CovalAgentsAPICreateAgentDeploymentRequest
+        :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
+        :type x_coval_workspace_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_agent_deployment_serialize(
+            agent_id=agent_id,
+            coval_agents_api_create_agent_deployment_request=coval_agents_api_create_agent_deployment_request,
+            x_coval_workspace_id=x_coval_workspace_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CovalAgentsAPICreateAgentDeploymentResponse",
+            '201': "CovalAgentsAPICreateAgentDeploymentResponse",
+            '400': "CovalAgentsAPIErrorResponse",
+            '401': "CovalAgentsAPIErrorResponse",
+            '403': "CovalAgentsAPIErrorResponse",
+            '404': "CovalAgentsAPIErrorResponse",
+            '500': "CovalAgentsAPIErrorResponse",
+            '503': "CovalAgentsAPIErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def create_agent_deployment_with_http_info(
+        self,
+        agent_id: Annotated[str, Field(strict=True, description="Agent resource ID")],
+        coval_agents_api_create_agent_deployment_request: CovalAgentsAPICreateAgentDeploymentRequest,
+        x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[CovalAgentsAPICreateAgentDeploymentResponse]:
+        """Record an agent deployment
+
+        Record that this agent went live in production. Call it from your CI pipeline right after a production deploy, naming the `version` you shipped, the `commit_sha`, or both. `deployed_at` defaults to the time of the request.  A deployment is identified by its agent, version and commit. Sending the same deployment again returns the original record with `created: false` and status 200, so a retried CI step is safe. A replay continues any unfinished finding processing.  When Close the loop is enabled for your organization, a deployment marks findings on this agent as live in production, with the source \"deploy API\", when either:  - the finding is resolved and its fix was verified at or before `deployed_at`, or - the deployment's commit is the merged commit of the finding's Coval fix pull request   (even before the fix is verified).  A fix that someone on your team marked as not live stays that way. Deployments appear in each affected finding's history. Without Close the loop, deployments are recorded and no finding changes.  Only production deployments should be sent. The API key needs the `agents:write` permission.  **CI example (GitHub Actions)**  ```yaml - name: Tell Coval about the deploy   if: success()   run: |     for attempt in {1..20}; do       status=$(curl -sS -o response.json -w '%{http_code}' -X POST \\         \"https://api.coval.dev/v1/agents/${COVAL_AGENT_ID}/deployments\" \\         -H \"x-api-key: ${COVAL_API_KEY}\" \\         -H \"Content-Type: application/json\" \\         -d \"{\\\"version\\\": \\\"${GITHUB_REF_NAME}\\\", \\\"commit_sha\\\": \\\"${GITHUB_SHA}\\\"}\") || status=000       case \"$status\" in         200|201) jq -e '.complete == true' response.json >/dev/null && exit 0 ;;         503|000) ;;         *) cat response.json >&2; exit 1 ;;       esac       sleep 1     done     echo \"Deployment was not fully recorded after 20 attempts\" >&2     exit 1   env:     COVAL_API_KEY: ${{ secrets.COVAL_API_KEY }}     COVAL_AGENT_ID: ${{ vars.COVAL_AGENT_ID }} ```  Retry on a 503. The deployment may or may not have been recorded, and a retry is always safe: a deployment that was already recorded comes back with `created: false`. If `complete` is false, replay the same agent, version and commit until `complete` is true. A replay can mark additional findings live; `findings_marked_live` counts only that request. 
+
+        :param agent_id: Agent resource ID (required)
+        :type agent_id: str
+        :param coval_agents_api_create_agent_deployment_request: (required)
+        :type coval_agents_api_create_agent_deployment_request: CovalAgentsAPICreateAgentDeploymentRequest
+        :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
+        :type x_coval_workspace_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_agent_deployment_serialize(
+            agent_id=agent_id,
+            coval_agents_api_create_agent_deployment_request=coval_agents_api_create_agent_deployment_request,
+            x_coval_workspace_id=x_coval_workspace_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CovalAgentsAPICreateAgentDeploymentResponse",
+            '201': "CovalAgentsAPICreateAgentDeploymentResponse",
+            '400': "CovalAgentsAPIErrorResponse",
+            '401': "CovalAgentsAPIErrorResponse",
+            '403': "CovalAgentsAPIErrorResponse",
+            '404': "CovalAgentsAPIErrorResponse",
+            '500': "CovalAgentsAPIErrorResponse",
+            '503': "CovalAgentsAPIErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def create_agent_deployment_without_preload_content(
+        self,
+        agent_id: Annotated[str, Field(strict=True, description="Agent resource ID")],
+        coval_agents_api_create_agent_deployment_request: CovalAgentsAPICreateAgentDeploymentRequest,
+        x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Record an agent deployment
+
+        Record that this agent went live in production. Call it from your CI pipeline right after a production deploy, naming the `version` you shipped, the `commit_sha`, or both. `deployed_at` defaults to the time of the request.  A deployment is identified by its agent, version and commit. Sending the same deployment again returns the original record with `created: false` and status 200, so a retried CI step is safe. A replay continues any unfinished finding processing.  When Close the loop is enabled for your organization, a deployment marks findings on this agent as live in production, with the source \"deploy API\", when either:  - the finding is resolved and its fix was verified at or before `deployed_at`, or - the deployment's commit is the merged commit of the finding's Coval fix pull request   (even before the fix is verified).  A fix that someone on your team marked as not live stays that way. Deployments appear in each affected finding's history. Without Close the loop, deployments are recorded and no finding changes.  Only production deployments should be sent. The API key needs the `agents:write` permission.  **CI example (GitHub Actions)**  ```yaml - name: Tell Coval about the deploy   if: success()   run: |     for attempt in {1..20}; do       status=$(curl -sS -o response.json -w '%{http_code}' -X POST \\         \"https://api.coval.dev/v1/agents/${COVAL_AGENT_ID}/deployments\" \\         -H \"x-api-key: ${COVAL_API_KEY}\" \\         -H \"Content-Type: application/json\" \\         -d \"{\\\"version\\\": \\\"${GITHUB_REF_NAME}\\\", \\\"commit_sha\\\": \\\"${GITHUB_SHA}\\\"}\") || status=000       case \"$status\" in         200|201) jq -e '.complete == true' response.json >/dev/null && exit 0 ;;         503|000) ;;         *) cat response.json >&2; exit 1 ;;       esac       sleep 1     done     echo \"Deployment was not fully recorded after 20 attempts\" >&2     exit 1   env:     COVAL_API_KEY: ${{ secrets.COVAL_API_KEY }}     COVAL_AGENT_ID: ${{ vars.COVAL_AGENT_ID }} ```  Retry on a 503. The deployment may or may not have been recorded, and a retry is always safe: a deployment that was already recorded comes back with `created: false`. If `complete` is false, replay the same agent, version and commit until `complete` is true. A replay can mark additional findings live; `findings_marked_live` counts only that request. 
+
+        :param agent_id: Agent resource ID (required)
+        :type agent_id: str
+        :param coval_agents_api_create_agent_deployment_request: (required)
+        :type coval_agents_api_create_agent_deployment_request: CovalAgentsAPICreateAgentDeploymentRequest
+        :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
+        :type x_coval_workspace_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_agent_deployment_serialize(
+            agent_id=agent_id,
+            coval_agents_api_create_agent_deployment_request=coval_agents_api_create_agent_deployment_request,
+            x_coval_workspace_id=x_coval_workspace_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CovalAgentsAPICreateAgentDeploymentResponse",
+            '201': "CovalAgentsAPICreateAgentDeploymentResponse",
+            '400': "CovalAgentsAPIErrorResponse",
+            '401': "CovalAgentsAPIErrorResponse",
+            '403': "CovalAgentsAPIErrorResponse",
+            '404': "CovalAgentsAPIErrorResponse",
+            '500': "CovalAgentsAPIErrorResponse",
+            '503': "CovalAgentsAPIErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _create_agent_deployment_serialize(
+        self,
+        agent_id,
+        coval_agents_api_create_agent_deployment_request,
+        x_coval_workspace_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if agent_id is not None:
+            _path_params['agent_id'] = agent_id
+        # process the query parameters
+        # process the header parameters
+        if x_coval_workspace_id is not None:
+            _header_params['X-Coval-Workspace-Id'] = x_coval_workspace_id
+        # process the form parameters
+        # process the body parameter
+        if coval_agents_api_create_agent_deployment_request is not None:
+            _body_params = coval_agents_api_create_agent_deployment_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'Coval_Agents_API_ApiKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/agents/{agent_id}/deployments',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -1241,6 +1568,7 @@ class AgentsApi:
     def list_agent_versions(
         self,
         agent_id: Annotated[str, Field(strict=True, description="Agent resource ID")],
+        filter: Annotated[Optional[Annotated[str, Field(strict=True, max_length=1000)]], Field(description="Filter expression syntax. Omit it to list the full history.  **Supported fields:** `create_time`, `change_type`  **Operators:** `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Timestamps are ISO 8601 (for example `2026-12-01T00:00:00Z`). `change_type` is `save` or `revert`. ")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1260,6 +1588,8 @@ class AgentsApi:
 
         :param agent_id: Agent resource ID (required)
         :type agent_id: str
+        :param filter: Filter expression syntax. Omit it to list the full history.  **Supported fields:** `create_time`, `change_type`  **Operators:** `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Timestamps are ISO 8601 (for example `2026-12-01T00:00:00Z`). `change_type` is `save` or `revert`. 
+        :type filter: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1284,6 +1614,7 @@ class AgentsApi:
 
         _param = self._list_agent_versions_serialize(
             agent_id=agent_id,
+            filter=filter,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1292,6 +1623,7 @@ class AgentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CovalAgentsAPIListAgentVersionsResponse",
+            '400': "CovalAgentsAPIErrorResponse",
             '401': "CovalAgentsAPIErrorResponse",
             '404': "CovalAgentsAPIErrorResponse",
             '500': "CovalAgentsAPIErrorResponse",
@@ -1311,6 +1643,7 @@ class AgentsApi:
     def list_agent_versions_with_http_info(
         self,
         agent_id: Annotated[str, Field(strict=True, description="Agent resource ID")],
+        filter: Annotated[Optional[Annotated[str, Field(strict=True, max_length=1000)]], Field(description="Filter expression syntax. Omit it to list the full history.  **Supported fields:** `create_time`, `change_type`  **Operators:** `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Timestamps are ISO 8601 (for example `2026-12-01T00:00:00Z`). `change_type` is `save` or `revert`. ")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1330,6 +1663,8 @@ class AgentsApi:
 
         :param agent_id: Agent resource ID (required)
         :type agent_id: str
+        :param filter: Filter expression syntax. Omit it to list the full history.  **Supported fields:** `create_time`, `change_type`  **Operators:** `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Timestamps are ISO 8601 (for example `2026-12-01T00:00:00Z`). `change_type` is `save` or `revert`. 
+        :type filter: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1354,6 +1689,7 @@ class AgentsApi:
 
         _param = self._list_agent_versions_serialize(
             agent_id=agent_id,
+            filter=filter,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1362,6 +1698,7 @@ class AgentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CovalAgentsAPIListAgentVersionsResponse",
+            '400': "CovalAgentsAPIErrorResponse",
             '401': "CovalAgentsAPIErrorResponse",
             '404': "CovalAgentsAPIErrorResponse",
             '500': "CovalAgentsAPIErrorResponse",
@@ -1381,6 +1718,7 @@ class AgentsApi:
     def list_agent_versions_without_preload_content(
         self,
         agent_id: Annotated[str, Field(strict=True, description="Agent resource ID")],
+        filter: Annotated[Optional[Annotated[str, Field(strict=True, max_length=1000)]], Field(description="Filter expression syntax. Omit it to list the full history.  **Supported fields:** `create_time`, `change_type`  **Operators:** `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Timestamps are ISO 8601 (for example `2026-12-01T00:00:00Z`). `change_type` is `save` or `revert`. ")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1400,6 +1738,8 @@ class AgentsApi:
 
         :param agent_id: Agent resource ID (required)
         :type agent_id: str
+        :param filter: Filter expression syntax. Omit it to list the full history.  **Supported fields:** `create_time`, `change_type`  **Operators:** `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Timestamps are ISO 8601 (for example `2026-12-01T00:00:00Z`). `change_type` is `save` or `revert`. 
+        :type filter: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1424,6 +1764,7 @@ class AgentsApi:
 
         _param = self._list_agent_versions_serialize(
             agent_id=agent_id,
+            filter=filter,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1432,6 +1773,7 @@ class AgentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CovalAgentsAPIListAgentVersionsResponse",
+            '400': "CovalAgentsAPIErrorResponse",
             '401': "CovalAgentsAPIErrorResponse",
             '404': "CovalAgentsAPIErrorResponse",
             '500': "CovalAgentsAPIErrorResponse",
@@ -1446,6 +1788,7 @@ class AgentsApi:
     def _list_agent_versions_serialize(
         self,
         agent_id,
+        filter,
         _request_auth,
         _content_type,
         _headers,
@@ -1470,6 +1813,10 @@ class AgentsApi:
         if agent_id is not None:
             _path_params['agent_id'] = agent_id
         # process the query parameters
+        if filter is not None:
+            
+            _query_params.append(('filter', filter))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter

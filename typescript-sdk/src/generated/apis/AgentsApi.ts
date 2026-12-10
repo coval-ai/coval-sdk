@@ -14,6 +14,16 @@
 
 import * as runtime from '../runtime.js';
 import {
+    type CovalAgentsAPICreateAgentDeploymentRequest,
+    CovalAgentsAPICreateAgentDeploymentRequestFromJSON,
+    CovalAgentsAPICreateAgentDeploymentRequestToJSON,
+} from '../models/CovalAgentsAPICreateAgentDeploymentRequest.js';
+import {
+    type CovalAgentsAPICreateAgentDeploymentResponse,
+    CovalAgentsAPICreateAgentDeploymentResponseFromJSON,
+    CovalAgentsAPICreateAgentDeploymentResponseToJSON,
+} from '../models/CovalAgentsAPICreateAgentDeploymentResponse.js';
+import {
     type CovalAgentsAPICreateAgentResponse,
     CovalAgentsAPICreateAgentResponseFromJSON,
     CovalAgentsAPICreateAgentResponseToJSON,
@@ -64,6 +74,12 @@ export interface CreateAgentRequest {
     xCovalWorkspaceId?: string;
 }
 
+export interface CreateAgentDeploymentRequest {
+    agentId: string;
+    covalAgentsAPICreateAgentDeploymentRequest: CovalAgentsAPICreateAgentDeploymentRequest;
+    xCovalWorkspaceId?: string;
+}
+
 export interface DeleteAgentRequest {
     agentId: string;
     xCovalWorkspaceId?: string;
@@ -81,6 +97,7 @@ export interface GetAgentRequest {
 
 export interface ListAgentVersionsRequest {
     agentId: string;
+    filter?: string;
 }
 
 export interface ListAgentsRequest {
@@ -135,6 +152,34 @@ export interface AgentsApiInterface {
      * Connect an agent
      */
     createAgent(requestParameters: CreateAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalAgentsAPICreateAgentResponse>;
+
+    /**
+     * Creates request options for createAgentDeployment without sending the request
+     * @param {string} agentId Agent resource ID
+     * @param {CovalAgentsAPICreateAgentDeploymentRequest} covalAgentsAPICreateAgentDeploymentRequest 
+     * @param {string} [xCovalWorkspaceId] Workspace that scopes this operation. When omitted, the organization\&#39;s active default workspace is used when one can be resolved.
+     * @throws {RequiredError}
+     * @memberof AgentsApiInterface
+     */
+    createAgentDeploymentRequestOpts(requestParameters: CreateAgentDeploymentRequest): Promise<runtime.RequestOpts>;
+
+    /**
+     * Record that this agent went live in production. Call it from your CI pipeline right after a production deploy, naming the `version` you shipped, the `commit_sha`, or both. `deployed_at` defaults to the time of the request.  A deployment is identified by its agent, version and commit. Sending the same deployment again returns the original record with `created: false` and status 200, so a retried CI step is safe. A replay continues any unfinished finding processing.  When Close the loop is enabled for your organization, a deployment marks findings on this agent as live in production, with the source \"deploy API\", when either:  - the finding is resolved and its fix was verified at or before `deployed_at`, or - the deployment\'s commit is the merged commit of the finding\'s Coval fix pull request   (even before the fix is verified).  A fix that someone on your team marked as not live stays that way. Deployments appear in each affected finding\'s history. Without Close the loop, deployments are recorded and no finding changes.  Only production deployments should be sent. The API key needs the `agents:write` permission.  **CI example (GitHub Actions)**  ```yaml - name: Tell Coval about the deploy   if: success()   run: |     for attempt in {1..20}; do       status=$(curl -sS -o response.json -w \'%{http_code}\' -X POST \\         \"https://api.coval.dev/v1/agents/${COVAL_AGENT_ID}/deployments\" \\         -H \"x-api-key: ${COVAL_API_KEY}\" \\         -H \"Content-Type: application/json\" \\         -d \"{\\\"version\\\": \\\"${GITHUB_REF_NAME}\\\", \\\"commit_sha\\\": \\\"${GITHUB_SHA}\\\"}\") || status=000       case \"$status\" in         200|201) jq -e \'.complete == true\' response.json >/dev/null && exit 0 ;;         503|000) ;;         *) cat response.json >&2; exit 1 ;;       esac       sleep 1     done     echo \"Deployment was not fully recorded after 20 attempts\" >&2     exit 1   env:     COVAL_API_KEY: ${{ secrets.COVAL_API_KEY }}     COVAL_AGENT_ID: ${{ vars.COVAL_AGENT_ID }} ```  Retry on a 503. The deployment may or may not have been recorded, and a retry is always safe: a deployment that was already recorded comes back with `created: false`. If `complete` is false, replay the same agent, version and commit until `complete` is true. A replay can mark additional findings live; `findings_marked_live` counts only that request. 
+     * @summary Record an agent deployment
+     * @param {string} agentId Agent resource ID
+     * @param {CovalAgentsAPICreateAgentDeploymentRequest} covalAgentsAPICreateAgentDeploymentRequest 
+     * @param {string} [xCovalWorkspaceId] Workspace that scopes this operation. When omitted, the organization\&#39;s active default workspace is used when one can be resolved.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentsApiInterface
+     */
+    createAgentDeploymentRaw(requestParameters: CreateAgentDeploymentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalAgentsAPICreateAgentDeploymentResponse>>;
+
+    /**
+     * Record that this agent went live in production. Call it from your CI pipeline right after a production deploy, naming the `version` you shipped, the `commit_sha`, or both. `deployed_at` defaults to the time of the request.  A deployment is identified by its agent, version and commit. Sending the same deployment again returns the original record with `created: false` and status 200, so a retried CI step is safe. A replay continues any unfinished finding processing.  When Close the loop is enabled for your organization, a deployment marks findings on this agent as live in production, with the source \"deploy API\", when either:  - the finding is resolved and its fix was verified at or before `deployed_at`, or - the deployment\'s commit is the merged commit of the finding\'s Coval fix pull request   (even before the fix is verified).  A fix that someone on your team marked as not live stays that way. Deployments appear in each affected finding\'s history. Without Close the loop, deployments are recorded and no finding changes.  Only production deployments should be sent. The API key needs the `agents:write` permission.  **CI example (GitHub Actions)**  ```yaml - name: Tell Coval about the deploy   if: success()   run: |     for attempt in {1..20}; do       status=$(curl -sS -o response.json -w \'%{http_code}\' -X POST \\         \"https://api.coval.dev/v1/agents/${COVAL_AGENT_ID}/deployments\" \\         -H \"x-api-key: ${COVAL_API_KEY}\" \\         -H \"Content-Type: application/json\" \\         -d \"{\\\"version\\\": \\\"${GITHUB_REF_NAME}\\\", \\\"commit_sha\\\": \\\"${GITHUB_SHA}\\\"}\") || status=000       case \"$status\" in         200|201) jq -e \'.complete == true\' response.json >/dev/null && exit 0 ;;         503|000) ;;         *) cat response.json >&2; exit 1 ;;       esac       sleep 1     done     echo \"Deployment was not fully recorded after 20 attempts\" >&2     exit 1   env:     COVAL_API_KEY: ${{ secrets.COVAL_API_KEY }}     COVAL_AGENT_ID: ${{ vars.COVAL_AGENT_ID }} ```  Retry on a 503. The deployment may or may not have been recorded, and a retry is always safe: a deployment that was already recorded comes back with `created: false`. If `complete` is false, replay the same agent, version and commit until `complete` is true. A replay can mark additional findings live; `findings_marked_live` counts only that request. 
+     * Record an agent deployment
+     */
+    createAgentDeployment(requestParameters: CreateAgentDeploymentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalAgentsAPICreateAgentDeploymentResponse>;
 
     /**
      * Creates request options for deleteAgent without sending the request
@@ -217,6 +262,7 @@ export interface AgentsApiInterface {
     /**
      * Creates request options for listAgentVersions without sending the request
      * @param {string} agentId Agent resource ID
+     * @param {string} [filter] Filter expression syntax. Omit it to list the full history.  **Supported fields:** &#x60;create_time&#x60;, &#x60;change_type&#x60;  **Operators:** &#x60;&#x3D;&#x60;, &#x60;!&#x3D;&#x60;, &#x60;&gt;&#x60;, &#x60;&lt;&#x60;, &#x60;&gt;&#x3D;&#x60;, &#x60;&lt;&#x3D;&#x60;, &#x60;AND&#x60;, &#x60;OR&#x60;  Timestamps are ISO 8601 (for example &#x60;2026-12-01T00:00:00Z&#x60;). &#x60;change_type&#x60; is &#x60;save&#x60; or &#x60;revert&#x60;. 
      * @throws {RequiredError}
      * @memberof AgentsApiInterface
      */
@@ -226,6 +272,7 @@ export interface AgentsApiInterface {
      * List the version history for an agent, newest first. The newest entry is the agent\'s current live config; earlier entries are prior states displaced by later saves. Only behavioral config is versioned; identity and cosmetic fields are not.
      * @summary List agent versions
      * @param {string} agentId Agent resource ID
+     * @param {string} [filter] Filter expression syntax. Omit it to list the full history.  **Supported fields:** &#x60;create_time&#x60;, &#x60;change_type&#x60;  **Operators:** &#x60;&#x3D;&#x60;, &#x60;!&#x3D;&#x60;, &#x60;&gt;&#x60;, &#x60;&lt;&#x60;, &#x60;&gt;&#x3D;&#x60;, &#x60;&lt;&#x3D;&#x60;, &#x60;AND&#x60;, &#x60;OR&#x60;  Timestamps are ISO 8601 (for example &#x60;2026-12-01T00:00:00Z&#x60;). &#x60;change_type&#x60; is &#x60;save&#x60; or &#x60;revert&#x60;. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof AgentsApiInterface
@@ -387,6 +434,71 @@ export class AgentsApi extends runtime.BaseAPI implements AgentsApiInterface {
      */
     async createAgent(requestParameters: CreateAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalAgentsAPICreateAgentResponse> {
         const response = await this.createAgentRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createAgentDeployment without sending the request
+     */
+    async createAgentDeploymentRequestOpts(requestParameters: CreateAgentDeploymentRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['agentId'] == null) {
+            throw new runtime.RequiredError(
+                'agentId',
+                'Required parameter "agentId" was null or undefined when calling createAgentDeployment().'
+            );
+        }
+
+        if (requestParameters['covalAgentsAPICreateAgentDeploymentRequest'] == null) {
+            throw new runtime.RequiredError(
+                'covalAgentsAPICreateAgentDeploymentRequest',
+                'Required parameter "covalAgentsAPICreateAgentDeploymentRequest" was null or undefined when calling createAgentDeployment().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCovalWorkspaceId'] != null) {
+            headerParameters['X-Coval-Workspace-Id'] = String(requestParameters['xCovalWorkspaceId']);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["x-api-key"] = await this.configuration.apiKey("x-api-key"); // Coval_Agents_API_ApiKeyAuth authentication
+        }
+
+
+        let urlPath = `/agents/{agent_id}/deployments`;
+        urlPath = urlPath.replace('{agent_id}', encodeURIComponent(String(requestParameters['agentId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CovalAgentsAPICreateAgentDeploymentRequestToJSON(requestParameters['covalAgentsAPICreateAgentDeploymentRequest']),
+        };
+    }
+
+    /**
+     * Record that this agent went live in production. Call it from your CI pipeline right after a production deploy, naming the `version` you shipped, the `commit_sha`, or both. `deployed_at` defaults to the time of the request.  A deployment is identified by its agent, version and commit. Sending the same deployment again returns the original record with `created: false` and status 200, so a retried CI step is safe. A replay continues any unfinished finding processing.  When Close the loop is enabled for your organization, a deployment marks findings on this agent as live in production, with the source \"deploy API\", when either:  - the finding is resolved and its fix was verified at or before `deployed_at`, or - the deployment\'s commit is the merged commit of the finding\'s Coval fix pull request   (even before the fix is verified).  A fix that someone on your team marked as not live stays that way. Deployments appear in each affected finding\'s history. Without Close the loop, deployments are recorded and no finding changes.  Only production deployments should be sent. The API key needs the `agents:write` permission.  **CI example (GitHub Actions)**  ```yaml - name: Tell Coval about the deploy   if: success()   run: |     for attempt in {1..20}; do       status=$(curl -sS -o response.json -w \'%{http_code}\' -X POST \\         \"https://api.coval.dev/v1/agents/${COVAL_AGENT_ID}/deployments\" \\         -H \"x-api-key: ${COVAL_API_KEY}\" \\         -H \"Content-Type: application/json\" \\         -d \"{\\\"version\\\": \\\"${GITHUB_REF_NAME}\\\", \\\"commit_sha\\\": \\\"${GITHUB_SHA}\\\"}\") || status=000       case \"$status\" in         200|201) jq -e \'.complete == true\' response.json >/dev/null && exit 0 ;;         503|000) ;;         *) cat response.json >&2; exit 1 ;;       esac       sleep 1     done     echo \"Deployment was not fully recorded after 20 attempts\" >&2     exit 1   env:     COVAL_API_KEY: ${{ secrets.COVAL_API_KEY }}     COVAL_AGENT_ID: ${{ vars.COVAL_AGENT_ID }} ```  Retry on a 503. The deployment may or may not have been recorded, and a retry is always safe: a deployment that was already recorded comes back with `created: false`. If `complete` is false, replay the same agent, version and commit until `complete` is true. A replay can mark additional findings live; `findings_marked_live` counts only that request. 
+     * Record an agent deployment
+     */
+    async createAgentDeploymentRaw(requestParameters: CreateAgentDeploymentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalAgentsAPICreateAgentDeploymentResponse>> {
+        const requestOptions = await this.createAgentDeploymentRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => CovalAgentsAPICreateAgentDeploymentResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Record that this agent went live in production. Call it from your CI pipeline right after a production deploy, naming the `version` you shipped, the `commit_sha`, or both. `deployed_at` defaults to the time of the request.  A deployment is identified by its agent, version and commit. Sending the same deployment again returns the original record with `created: false` and status 200, so a retried CI step is safe. A replay continues any unfinished finding processing.  When Close the loop is enabled for your organization, a deployment marks findings on this agent as live in production, with the source \"deploy API\", when either:  - the finding is resolved and its fix was verified at or before `deployed_at`, or - the deployment\'s commit is the merged commit of the finding\'s Coval fix pull request   (even before the fix is verified).  A fix that someone on your team marked as not live stays that way. Deployments appear in each affected finding\'s history. Without Close the loop, deployments are recorded and no finding changes.  Only production deployments should be sent. The API key needs the `agents:write` permission.  **CI example (GitHub Actions)**  ```yaml - name: Tell Coval about the deploy   if: success()   run: |     for attempt in {1..20}; do       status=$(curl -sS -o response.json -w \'%{http_code}\' -X POST \\         \"https://api.coval.dev/v1/agents/${COVAL_AGENT_ID}/deployments\" \\         -H \"x-api-key: ${COVAL_API_KEY}\" \\         -H \"Content-Type: application/json\" \\         -d \"{\\\"version\\\": \\\"${GITHUB_REF_NAME}\\\", \\\"commit_sha\\\": \\\"${GITHUB_SHA}\\\"}\") || status=000       case \"$status\" in         200|201) jq -e \'.complete == true\' response.json >/dev/null && exit 0 ;;         503|000) ;;         *) cat response.json >&2; exit 1 ;;       esac       sleep 1     done     echo \"Deployment was not fully recorded after 20 attempts\" >&2     exit 1   env:     COVAL_API_KEY: ${{ secrets.COVAL_API_KEY }}     COVAL_AGENT_ID: ${{ vars.COVAL_AGENT_ID }} ```  Retry on a 503. The deployment may or may not have been recorded, and a retry is always safe: a deployment that was already recorded comes back with `created: false`. If `complete` is false, replay the same agent, version and commit until `complete` is true. A replay can mark additional findings live; `findings_marked_live` counts only that request. 
+     * Record an agent deployment
+     */
+    async createAgentDeployment(requestParameters: CreateAgentDeploymentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalAgentsAPICreateAgentDeploymentResponse> {
+        const response = await this.createAgentDeploymentRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -566,6 +678,10 @@ export class AgentsApi extends runtime.BaseAPI implements AgentsApiInterface {
         }
 
         const queryParameters: any = {};
+
+        if (requestParameters['filter'] != null) {
+            queryParameters['filter'] = requestParameters['filter'];
+        }
 
         const headerParameters: runtime.HTTPHeaders = {};
 
