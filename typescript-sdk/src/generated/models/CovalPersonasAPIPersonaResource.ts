@@ -95,6 +95,24 @@ export interface CovalPersonasAPIPersonaResource {
      */
     custom_voice_id?: string | null;
     /**
+     * Voice simulations only. Seconds without speech from the agent or the persona before the persona checks in with the next idle_checkin_texts line instead of re-prompting its LLM. Unset keeps the simulator's idle timeout (30 seconds on WebSocket agents). Setting any idle check-in field replaces the hold_music_timeout_seconds hang-up. Not used by silent, scripted or uploaded-audio simulations.
+     * @type {number}
+     * @memberof CovalPersonasAPIPersonaResource
+     */
+    idle_checkin_seconds?: number | null;
+    /**
+     * Lines the persona says at idle check-ins, word for word and never generated: the first line at the first check-in since the agent last spoke, then the next, cycling. 1-5 lines of up to 60 characters. Defaults to 'Hello?' then 'Are you still there?'.
+     * @type {Array<string>}
+     * @memberof CovalPersonasAPIPersonaResource
+     */
+    idle_checkin_texts?: Array<string> | null;
+    /**
+     * Unanswered idle check-ins after which the next silence ends the call with end reason IDLE_TIMEOUT. 0 hangs up at the first silence. Unset never hangs up for silence; the simulation time limit still applies.
+     * @type {number}
+     * @memberof CovalPersonasAPIPersonaResource
+     */
+    idle_max_checkins_before_hangup?: number | null;
+    /**
      * Resource name in format "personas/{persona_id}"
      * @type {string}
      * @memberof CovalPersonasAPIPersonaResource
@@ -322,6 +340,9 @@ export function CovalPersonasAPIPersonaResourceFromJSONTyped(json: any, ignoreDi
         'custom_persona_data': json['custom_persona_data'] == null ? undefined : json['custom_persona_data'],
         'voice': json['voice'] == null ? undefined : json['voice'],
         'custom_voice_id': json['custom_voice_id'] == null ? undefined : json['custom_voice_id'],
+        'idle_checkin_seconds': json['idle_checkin_seconds'] == null ? undefined : json['idle_checkin_seconds'],
+        'idle_checkin_texts': json['idle_checkin_texts'] == null ? undefined : json['idle_checkin_texts'],
+        'idle_max_checkins_before_hangup': json['idle_max_checkins_before_hangup'] == null ? undefined : json['idle_max_checkins_before_hangup'],
         'resource_name': json['resource_name'],
         'id': json['id'],
         'name': json['name'],
@@ -363,6 +384,9 @@ export function CovalPersonasAPIPersonaResourceToJSONTyped(value?: Omit<CovalPer
         'custom_persona_data': value['custom_persona_data'],
         'voice': value['voice'],
         'custom_voice_id': value['custom_voice_id'],
+        'idle_checkin_seconds': value['idle_checkin_seconds'],
+        'idle_checkin_texts': value['idle_checkin_texts'],
+        'idle_max_checkins_before_hangup': value['idle_max_checkins_before_hangup'],
         'resource_name': value['resource_name'],
         'id': value['id'],
         'name': value['name'],

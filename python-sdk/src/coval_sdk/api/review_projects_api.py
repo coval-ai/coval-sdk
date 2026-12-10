@@ -403,7 +403,7 @@ class ReviewProjectsApi:
     ) -> CovalReviewsAPICreateReviewProjectResponse:
         """Create review project
 
-        Create a new review project defining assignments for the configured (simulation, metric, assignee) combinations. Assignments track review work separately from saved annotations. Submit review data with POST `/review-annotations` and use the returned annotation ID for later edits. 
+        Create a new review project defining assignments for the configured (simulation, metric, assignee) combinations. Assignments track review work separately from saved annotations. Submit review data with POST `/review-annotations` and use the returned annotation ID for later edits.  A key that acts for a user, such as a personal key, makes that user the project's manager. If the key acts for no user, or its user can't be looked up, the first assignee becomes the manager. 
 
         :param coval_reviews_api_create_review_project_request: (required)
         :type coval_reviews_api_create_review_project_request: CovalReviewsAPICreateReviewProjectRequest
@@ -478,7 +478,7 @@ class ReviewProjectsApi:
     ) -> ApiResponse[CovalReviewsAPICreateReviewProjectResponse]:
         """Create review project
 
-        Create a new review project defining assignments for the configured (simulation, metric, assignee) combinations. Assignments track review work separately from saved annotations. Submit review data with POST `/review-annotations` and use the returned annotation ID for later edits. 
+        Create a new review project defining assignments for the configured (simulation, metric, assignee) combinations. Assignments track review work separately from saved annotations. Submit review data with POST `/review-annotations` and use the returned annotation ID for later edits.  A key that acts for a user, such as a personal key, makes that user the project's manager. If the key acts for no user, or its user can't be looked up, the first assignee becomes the manager. 
 
         :param coval_reviews_api_create_review_project_request: (required)
         :type coval_reviews_api_create_review_project_request: CovalReviewsAPICreateReviewProjectRequest
@@ -553,7 +553,7 @@ class ReviewProjectsApi:
     ) -> RESTResponseType:
         """Create review project
 
-        Create a new review project defining assignments for the configured (simulation, metric, assignee) combinations. Assignments track review work separately from saved annotations. Submit review data with POST `/review-annotations` and use the returned annotation ID for later edits. 
+        Create a new review project defining assignments for the configured (simulation, metric, assignee) combinations. Assignments track review work separately from saved annotations. Submit review data with POST `/review-annotations` and use the returned annotation ID for later edits.  A key that acts for a user, such as a personal key, makes that user the project's manager. If the key acts for no user, or its user can't be looked up, the first assignee becomes the manager. 
 
         :param coval_reviews_api_create_review_project_request: (required)
         :type coval_reviews_api_create_review_project_request: CovalReviewsAPICreateReviewProjectRequest

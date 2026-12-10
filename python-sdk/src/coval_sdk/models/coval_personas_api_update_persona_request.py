@@ -37,6 +37,9 @@ class CovalPersonasAPIUpdatePersonaRequest(BaseModel):
     custom_persona_data: Optional[Annotated[str, Field(strict=True, max_length=16383)]] = Field(default=None, description="Additional serialized JSON object sent as the chat request's customPersonaData, overriding the agent-level customPersonaData. Included only when the HTTP text agent does not configure input_template; a template-configured agent shapes its own request and does not receive it. Must parse as a JSON object and stay under 16 KiB. Null clears it.")
     voice: Optional[StrictStr] = Field(default=None, description="Agent voice override for OpenAI Realtime endpoint simulations. Null clears it.")
     custom_voice_id: Optional[Annotated[str, Field(min_length=1, strict=True)]] = Field(default=None, description="Server-issued custom voice reference belonging to this organization. Null selects the built-in voice again.")
+    idle_checkin_seconds: Optional[Union[Annotated[float, Field(le=300, strict=True, ge=5)], Annotated[int, Field(le=300, strict=True, ge=5)]]] = Field(default=None, description="Voice simulations only. Seconds without speech from the agent or the persona before the persona checks in with the next idle_checkin_texts line instead of re-prompting its LLM. Unset keeps the simulator's idle timeout (30 seconds on WebSocket agents). Setting any idle check-in field replaces the hold_music_timeout_seconds hang-up. Not used by silent, scripted or uploaded-audio simulations. Send null to clear.")
+    idle_checkin_texts: Optional[Annotated[List[Annotated[str, Field(min_length=1, strict=True, max_length=60)]], Field(min_length=1, max_length=5)]] = Field(default=None, description="Lines the persona says at idle check-ins, word for word and never generated: the first line at the first check-in since the agent last spoke, then the next, cycling. 1-5 lines of up to 60 characters. Defaults to 'Hello?' then 'Are you still there?'. Send null to clear.")
+    idle_max_checkins_before_hangup: Optional[Annotated[int, Field(le=10, strict=True, ge=0)]] = Field(default=None, description="Unanswered idle check-ins after which the next silence ends the call with end reason IDLE_TIMEOUT. 0 hangs up at the first silence. Unset never hangs up for silence; the simulation time limit still applies. Send null to clear.")
     name: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = Field(default=None, description="Human-readable persona name. Null is ignored; omit the field to leave it unchanged.")
     persona_prompt: Optional[StrictStr] = Field(default=None, description="Optional instructions for persona behavior. Send null or an empty string to clear; omit the field to leave it unchanged.")
     voice_name: Optional[StrictStr] = Field(default=None, description="Coval voice name. Use GET /personas/voices to discover available voices and their supported language codes. Null is ignored; omit the field to leave it unchanged. ")
@@ -55,7 +58,7 @@ class CovalPersonasAPIUpdatePersonaRequest(BaseModel):
     audio_degradation: Optional[CovalPersonasAPIAudioDegradationConfig] = Field(default=None, description="Channel degradation preset. Send null to clear an existing audio_degradation preset. ")
     tags: Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=200)]], Field(max_length=20)]] = Field(default=None, description="Tags to associate with this persona. Null or omitted leaves tags unchanged. Pass [] to clear all tags.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["silent_mode", "multi_phone_config", "initialization_parameters", "custom_persona_data", "voice", "custom_voice_id", "name", "persona_prompt", "voice_name", "language_code", "background_sound", "background_sound_volume", "voice_volume", "voice_speed", "wait_seconds", "conversation_initiation", "interruption_rate", "interruption_instructions_enabled", "multi_language_stt", "hold_music_timeout_seconds", "situate_speaker", "audio_degradation", "tags"]
+    __properties: ClassVar[List[str]] = ["silent_mode", "multi_phone_config", "initialization_parameters", "custom_persona_data", "voice", "custom_voice_id", "idle_checkin_seconds", "idle_checkin_texts", "idle_max_checkins_before_hangup", "name", "persona_prompt", "voice_name", "language_code", "background_sound", "background_sound_volume", "voice_volume", "voice_speed", "wait_seconds", "conversation_initiation", "interruption_rate", "interruption_instructions_enabled", "multi_language_stt", "hold_music_timeout_seconds", "situate_speaker", "audio_degradation", "tags"]
 
     @field_validator('voice')
     def voice_validate_enum(cls, value):
@@ -192,6 +195,21 @@ class CovalPersonasAPIUpdatePersonaRequest(BaseModel):
         if self.custom_voice_id is None and "custom_voice_id" in self.model_fields_set:
             _dict['custom_voice_id'] = None
 
+        # set to None if idle_checkin_seconds (nullable) is None
+        # and model_fields_set contains the field
+        if self.idle_checkin_seconds is None and "idle_checkin_seconds" in self.model_fields_set:
+            _dict['idle_checkin_seconds'] = None
+
+        # set to None if idle_checkin_texts (nullable) is None
+        # and model_fields_set contains the field
+        if self.idle_checkin_texts is None and "idle_checkin_texts" in self.model_fields_set:
+            _dict['idle_checkin_texts'] = None
+
+        # set to None if idle_max_checkins_before_hangup (nullable) is None
+        # and model_fields_set contains the field
+        if self.idle_max_checkins_before_hangup is None and "idle_max_checkins_before_hangup" in self.model_fields_set:
+            _dict['idle_max_checkins_before_hangup'] = None
+
         # set to None if name (nullable) is None
         # and model_fields_set contains the field
         if self.name is None and "name" in self.model_fields_set:
@@ -295,6 +313,9 @@ class CovalPersonasAPIUpdatePersonaRequest(BaseModel):
             "custom_persona_data": obj.get("custom_persona_data"),
             "voice": obj.get("voice"),
             "custom_voice_id": obj.get("custom_voice_id"),
+            "idle_checkin_seconds": obj.get("idle_checkin_seconds"),
+            "idle_checkin_texts": obj.get("idle_checkin_texts"),
+            "idle_max_checkins_before_hangup": obj.get("idle_max_checkins_before_hangup"),
             "name": obj.get("name"),
             "persona_prompt": obj.get("persona_prompt"),
             "voice_name": obj.get("voice_name"),
