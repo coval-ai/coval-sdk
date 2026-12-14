@@ -1,6 +1,20 @@
 # CHANGELOG
 
 
+## v0.9.65 (2026-12-14)
+
+### Bug Fixes
+
+- **sdks**: Regenerate from published OpenAPI specs
+  ([`2eb73c9`](https://github.com/coval-ai/coval-sdk/commit/2eb73c9563374af42fa4a96a2e83d75ac9b71470))
+
+### Chores
+
+- **sdks**: Normalize nullable Python model defaults [COVAL-10537]
+  ([#17](https://github.com/coval-ai/coval-sdk/pull/17),
+  [`00c7ba4`](https://github.com/coval-ai/coval-sdk/commit/00c7ba40e07eef7584d3212599d8ef77e4369558))
+
+
 ## v0.9.64 (2026-12-11)
 
 ### Bug Fixes
