@@ -1,6 +1,14 @@
 # CHANGELOG
 
 
+## v0.9.67 (2026-12-14)
+
+### Bug Fixes
+
+- **sdks**: Regenerate from published OpenAPI specs
+  ([`727445b`](https://github.com/coval-ai/coval-sdk/commit/727445bf3f012c124dbbf5741bf4027449e7e265))
+
+
 ## v0.9.66 (2026-12-14)
 
 ### Bug Fixes
