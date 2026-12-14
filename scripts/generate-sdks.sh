@@ -108,7 +108,8 @@ for handwritten in "$PY_HANDWRITTEN"/*.py; do
     cp "$handwritten" "$PY_OUT/coval_sdk/"
   fi
 done
-cp "$TMP_PY/README.md" "$REPO_ROOT/python-sdk/GENERATED_README.md" 2>/dev/null || true
+# A release changes the package version independently of the OpenAPI contract.
+sed '/^- Package version: /d' "$TMP_PY/README.md" > "$REPO_ROOT/python-sdk/GENERATED_README.md"
 python3 "$REPO_ROOT/scripts/patch-generated-python.py"
 echo "✓ $PY_OUT ($(find "$PY_OUT/coval_sdk" -type f | wc -l | xargs) files)"
 
