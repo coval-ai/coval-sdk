@@ -93,6 +93,12 @@ UPDATE_REQUEST_MODELS = "*_update_*_request.py"
 FIELD_DECLARATION = re.compile(r"^    (?P<name>[a-z][a-z0-9_]*): (?P<annotation>.+?) = (?P<value>.+)$", re.MULTILINE)
 # The `default=` argument of `Field(default=..., description=...)`.
 FIELD_DEFAULT = re.compile(r"^Field\(default=(?P<default>[^,)]+)(?P<rest>[,)].*)$")
+NULL_FIELD_DEFAULT = re.compile(r"^(    \w+: .+? = Field\(default=)null(?=[,)])", re.MULTILINE)
+NULL_DICT_DEFAULT = re.compile(
+  r'^(?P<indent> {12})"(?P<key>\w+)": obj\.get\("(?P=key)"\)'
+  r' if obj\.get\("(?P=key)"\) is not None else null,?$',
+  re.MULTILINE,
+)
 
 
 def replace_marked_block(contents: str, start_marker: str, end_marker: str, lines: list[str]) -> str:
@@ -312,6 +318,17 @@ def patch_missing_list_import() -> int:
   return patched
 
 
+def normalize_null_model_defaults(contents: str) -> str:
+  # The Python generator can emit the JSON literal for a schema's explicit null default.
+  contents = NULL_FIELD_DEFAULT.sub(r"\g<1>None", contents)
+
+  def preserve_key_presence(match: re.Match[str]) -> str:
+    key = match["key"]
+    return f'{match["indent"]}**({{"{key}": obj["{key}"]}} if "{key}" in obj else {{}}),'
+
+  return NULL_DICT_DEFAULT.sub(preserve_key_presence, contents)
+
+
 def patch_update_request_omission_fields() -> int:
   paths = sorted(MODELS.glob(UPDATE_REQUEST_MODELS))
   if not paths:
@@ -483,6 +500,11 @@ def main() -> None:
   patch_api_client()
   patched_lists = patch_response_model_lists()
   patched_imports = patch_missing_list_import()
+  for path in sorted(MODELS.glob("*.py")):
+    contents = path.read_text()
+    updated = normalize_null_model_defaults(contents)
+    if updated != contents:
+      path.write_text(updated)
   patched_update_fields = patch_update_request_omission_fields()
   patch_update_run_response_compatibility()
   patch_create_body_types()
