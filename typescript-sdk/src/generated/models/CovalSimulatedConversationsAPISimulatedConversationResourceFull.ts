@@ -151,7 +151,8 @@ export interface CovalSimulatedConversationsAPISimulatedConversationResourceFull
     /**
      * Numeric value per metric on this simulation, keyed by metric id. Present when the list
      * request sets include=metric_values or filters by metric value (filter=metric.<id> ...);
-     * omitted from the default summary view. Only numeric (float) metric values are included —
+     * omitted from the default summary view. With include=metric_values alone, simulations
+     * without numeric metric values are included with an empty object. Only numeric (float) metric values are included —
      * string-metric values are not. On this metric-aware path the simulation is a summary
      * projection: has_audio and is_public are reported false and test_case_id / mutation /
      * endpoint / simulation_start_time fields are null regardless of the record — fetch GET /v1/conversations/simulated/{id} for
