@@ -76,7 +76,7 @@ export interface WorkspacesApiInterface {
     archiveWorkspaceRequestOpts(requestParameters: ArchiveWorkspaceRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Archive a workspace. Archiving is idempotent. Default workspaces cannot be archived.
+     * Archive an active custom workspace. An already archived workspace returns 403 to scoped keys when workspace scoping is enforced. For other keys, archiving is idempotent. Default workspaces cannot be archived.
      * @summary Archive workspace
      * @param {string} workspaceId Workspace resource ID
      * @param {*} [options] Override http request option.
@@ -86,7 +86,7 @@ export interface WorkspacesApiInterface {
     archiveWorkspaceRaw(requestParameters: ArchiveWorkspaceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalWorkspacesAPIWorkspaceResponse>>;
 
     /**
-     * Archive a workspace. Archiving is idempotent. Default workspaces cannot be archived.
+     * Archive an active custom workspace. An already archived workspace returns 403 to scoped keys when workspace scoping is enforced. For other keys, archiving is idempotent. Default workspaces cannot be archived.
      * Archive workspace
      */
     archiveWorkspace(requestParameters: ArchiveWorkspaceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalWorkspacesAPIWorkspaceResponse>;
@@ -148,7 +148,7 @@ export interface WorkspacesApiInterface {
     getWorkspaceRequestOpts(requestParameters: GetWorkspaceRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Retrieve a workspace by ID. Active and archived workspaces are returned; deleted workspaces return 404.
+     * Retrieve a workspace by ID. A scoped key returns 403 for an inaccessible workspace when workspace scoping is enforced. Otherwise, active and archived workspaces are returned and deleted workspaces return 404.
      * @summary Get workspace
      * @param {string} workspaceId Workspace resource ID
      * @param {*} [options] Override http request option.
@@ -158,7 +158,7 @@ export interface WorkspacesApiInterface {
     getWorkspaceRaw(requestParameters: GetWorkspaceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalWorkspacesAPIWorkspaceResponse>>;
 
     /**
-     * Retrieve a workspace by ID. Active and archived workspaces are returned; deleted workspaces return 404.
+     * Retrieve a workspace by ID. A scoped key returns 403 for an inaccessible workspace when workspace scoping is enforced. Otherwise, active and archived workspaces are returned and deleted workspaces return 404.
      * Get workspace
      */
     getWorkspace(requestParameters: GetWorkspaceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalWorkspacesAPIWorkspaceResponse>;
@@ -171,7 +171,7 @@ export interface WorkspacesApiInterface {
     listWorkspacesRequestOpts(): Promise<runtime.RequestOpts>;
 
     /**
-     * Retrieve active and archived workspaces for your organization.
+     * Retrieve workspaces for your organization. Scoped keys list accessible active workspaces when workspace scoping is enforced. Otherwise, active and archived workspaces are returned.
      * @summary List workspaces
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -180,7 +180,7 @@ export interface WorkspacesApiInterface {
     listWorkspacesRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalWorkspacesAPIListWorkspacesResponse>>;
 
     /**
-     * Retrieve active and archived workspaces for your organization.
+     * Retrieve workspaces for your organization. Scoped keys list accessible active workspaces when workspace scoping is enforced. Otherwise, active and archived workspaces are returned.
      * List workspaces
      */
     listWorkspaces(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalWorkspacesAPIListWorkspacesResponse>;
@@ -250,7 +250,7 @@ export class WorkspacesApi extends runtime.BaseAPI implements WorkspacesApiInter
     }
 
     /**
-     * Archive a workspace. Archiving is idempotent. Default workspaces cannot be archived.
+     * Archive an active custom workspace. An already archived workspace returns 403 to scoped keys when workspace scoping is enforced. For other keys, archiving is idempotent. Default workspaces cannot be archived.
      * Archive workspace
      */
     async archiveWorkspaceRaw(requestParameters: ArchiveWorkspaceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalWorkspacesAPIWorkspaceResponse>> {
@@ -261,7 +261,7 @@ export class WorkspacesApi extends runtime.BaseAPI implements WorkspacesApiInter
     }
 
     /**
-     * Archive a workspace. Archiving is idempotent. Default workspaces cannot be archived.
+     * Archive an active custom workspace. An already archived workspace returns 403 to scoped keys when workspace scoping is enforced. For other keys, archiving is idempotent. Default workspaces cannot be archived.
      * Archive workspace
      */
     async archiveWorkspace(requestParameters: ArchiveWorkspaceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalWorkspacesAPIWorkspaceResponse> {
@@ -405,7 +405,7 @@ export class WorkspacesApi extends runtime.BaseAPI implements WorkspacesApiInter
     }
 
     /**
-     * Retrieve a workspace by ID. Active and archived workspaces are returned; deleted workspaces return 404.
+     * Retrieve a workspace by ID. A scoped key returns 403 for an inaccessible workspace when workspace scoping is enforced. Otherwise, active and archived workspaces are returned and deleted workspaces return 404.
      * Get workspace
      */
     async getWorkspaceRaw(requestParameters: GetWorkspaceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalWorkspacesAPIWorkspaceResponse>> {
@@ -416,7 +416,7 @@ export class WorkspacesApi extends runtime.BaseAPI implements WorkspacesApiInter
     }
 
     /**
-     * Retrieve a workspace by ID. Active and archived workspaces are returned; deleted workspaces return 404.
+     * Retrieve a workspace by ID. A scoped key returns 403 for an inaccessible workspace when workspace scoping is enforced. Otherwise, active and archived workspaces are returned and deleted workspaces return 404.
      * Get workspace
      */
     async getWorkspace(requestParameters: GetWorkspaceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalWorkspacesAPIWorkspaceResponse> {
@@ -448,7 +448,7 @@ export class WorkspacesApi extends runtime.BaseAPI implements WorkspacesApiInter
     }
 
     /**
-     * Retrieve active and archived workspaces for your organization.
+     * Retrieve workspaces for your organization. Scoped keys list accessible active workspaces when workspace scoping is enforced. Otherwise, active and archived workspaces are returned.
      * List workspaces
      */
     async listWorkspacesRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalWorkspacesAPIListWorkspacesResponse>> {
@@ -459,7 +459,7 @@ export class WorkspacesApi extends runtime.BaseAPI implements WorkspacesApiInter
     }
 
     /**
-     * Retrieve active and archived workspaces for your organization.
+     * Retrieve workspaces for your organization. Scoped keys list accessible active workspaces when workspace scoping is enforced. Otherwise, active and archived workspaces are returned.
      * List workspaces
      */
     async listWorkspaces(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalWorkspacesAPIListWorkspacesResponse> {

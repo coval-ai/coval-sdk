@@ -62,7 +62,7 @@ class APIKeysApi:
     ) -> CovalAPIKeysAPICreateApiKeyResponse:
         """Create API key
 
-        Create a new API key. The full key value is only returned once in this response.
+        Create a key with a fixed workspace role. An ADMIN key can create either role and assign active custom workspaces to a MEMBER key. A MEMBER key can create only MEMBER keys with DEFAULT access. Existing unscoped keys can also create only MEMBER keys with DEFAULT access. While workspace issuance is disabled, omitting role and workspace_ids preserves legacy unscoped access instead, except that an enforced MEMBER key cannot create keys until scoped issuance is enabled. Key type and permission scopes apply independently of the workspace role. The full key value is only returned once in this response. 
 
         :param coval_api_keys_api_create_api_key_request: (required)
         :type coval_api_keys_api_create_api_key_request: CovalAPIKeysAPICreateApiKeyRequest
@@ -102,6 +102,7 @@ class APIKeysApi:
             '401': "CovalAPIKeysAPIErrorResponse",
             '403': "CovalAPIKeysAPIErrorResponse",
             '500': "CovalAPIKeysAPIErrorResponse",
+            '503': "CovalAPIKeysAPIErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -133,7 +134,7 @@ class APIKeysApi:
     ) -> ApiResponse[CovalAPIKeysAPICreateApiKeyResponse]:
         """Create API key
 
-        Create a new API key. The full key value is only returned once in this response.
+        Create a key with a fixed workspace role. An ADMIN key can create either role and assign active custom workspaces to a MEMBER key. A MEMBER key can create only MEMBER keys with DEFAULT access. Existing unscoped keys can also create only MEMBER keys with DEFAULT access. While workspace issuance is disabled, omitting role and workspace_ids preserves legacy unscoped access instead, except that an enforced MEMBER key cannot create keys until scoped issuance is enabled. Key type and permission scopes apply independently of the workspace role. The full key value is only returned once in this response. 
 
         :param coval_api_keys_api_create_api_key_request: (required)
         :type coval_api_keys_api_create_api_key_request: CovalAPIKeysAPICreateApiKeyRequest
@@ -173,6 +174,7 @@ class APIKeysApi:
             '401': "CovalAPIKeysAPIErrorResponse",
             '403': "CovalAPIKeysAPIErrorResponse",
             '500': "CovalAPIKeysAPIErrorResponse",
+            '503': "CovalAPIKeysAPIErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -204,7 +206,7 @@ class APIKeysApi:
     ) -> RESTResponseType:
         """Create API key
 
-        Create a new API key. The full key value is only returned once in this response.
+        Create a key with a fixed workspace role. An ADMIN key can create either role and assign active custom workspaces to a MEMBER key. A MEMBER key can create only MEMBER keys with DEFAULT access. Existing unscoped keys can also create only MEMBER keys with DEFAULT access. While workspace issuance is disabled, omitting role and workspace_ids preserves legacy unscoped access instead, except that an enforced MEMBER key cannot create keys until scoped issuance is enabled. Key type and permission scopes apply independently of the workspace role. The full key value is only returned once in this response. 
 
         :param coval_api_keys_api_create_api_key_request: (required)
         :type coval_api_keys_api_create_api_key_request: CovalAPIKeysAPICreateApiKeyRequest
@@ -244,6 +246,7 @@ class APIKeysApi:
             '401': "CovalAPIKeysAPIErrorResponse",
             '403': "CovalAPIKeysAPIErrorResponse",
             '500': "CovalAPIKeysAPIErrorResponse",
+            '503': "CovalAPIKeysAPIErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,

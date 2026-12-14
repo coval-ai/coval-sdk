@@ -78,6 +78,7 @@ __all__ = [
     "CopyMetricCatalogEntry201Response",
     "CovalAPIKeysAPIApiKeyResource",
     "CovalAPIKeysAPIApiKeyResourceUnmasked",
+    "CovalAPIKeysAPIApiKeyRole",
     "CovalAPIKeysAPIApiKeyStatus",
     "CovalAPIKeysAPICreateApiKeyRequest",
     "CovalAPIKeysAPICreateApiKeyResponse",
@@ -846,6 +847,7 @@ from coval_sdk.exceptions import ApiException as ApiException
 from coval_sdk.models.copy_metric_catalog_entry201_response import CopyMetricCatalogEntry201Response as CopyMetricCatalogEntry201Response
 from coval_sdk.models.coval_api_keys_api_api_key_resource import CovalAPIKeysAPIApiKeyResource as CovalAPIKeysAPIApiKeyResource
 from coval_sdk.models.coval_api_keys_api_api_key_resource_unmasked import CovalAPIKeysAPIApiKeyResourceUnmasked as CovalAPIKeysAPIApiKeyResourceUnmasked
+from coval_sdk.models.coval_api_keys_api_api_key_role import CovalAPIKeysAPIApiKeyRole as CovalAPIKeysAPIApiKeyRole
 from coval_sdk.models.coval_api_keys_api_api_key_status import CovalAPIKeysAPIApiKeyStatus as CovalAPIKeysAPIApiKeyStatus
 from coval_sdk.models.coval_api_keys_api_create_api_key_request import CovalAPIKeysAPICreateApiKeyRequest as CovalAPIKeysAPICreateApiKeyRequest
 from coval_sdk.models.coval_api_keys_api_create_api_key_response import CovalAPIKeysAPICreateApiKeyResponse as CovalAPIKeysAPICreateApiKeyResponse

@@ -41,13 +41,15 @@ class CovalAPIKeysAPIApiKeyResourceUnmasked(BaseModel):
     name: Optional[Annotated[str, Field(strict=True, max_length=200)]] = Field(default=None, description="Human-readable name for the API key")
     description: Optional[Annotated[str, Field(strict=True, max_length=2000)]] = Field(default=None, description="Detailed description of the API key purpose")
     permissions: Optional[List[CovalAPIKeysAPIPermissionScope]] = Field(default=None, description="Permission scopes granted to this key. Empty array grants full access. See `PermissionScope` for valid values. ")
+    role: Optional[StrictStr] = None
+    workspace_ids: Optional[List[Annotated[str, Field(min_length=26, strict=True, max_length=26)]]] = Field(default=None, description="Explicit custom workspace IDs. DEFAULT is implicit for member keys.")
     create_time: datetime = Field(description="Creation timestamp (ISO 8601)")
     update_time: Optional[datetime] = Field(default=None, description="Last update timestamp (ISO 8601)")
     last_used_at: Optional[datetime] = Field(default=None, description="Timestamp of last API key usage (ISO 8601)")
     created_by_id: Optional[StrictStr] = Field(default=None, description="User ULID of whoever created the key")
     environment: Optional[StrictStr] = Field(default='PRODUCTION', description="API key environment")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "organization_id", "api_key", "key_type", "status", "name", "description", "permissions", "create_time", "update_time", "last_used_at", "created_by_id", "environment"]
+    __properties: ClassVar[List[str]] = ["id", "organization_id", "api_key", "key_type", "status", "name", "description", "permissions", "role", "workspace_ids", "create_time", "update_time", "last_used_at", "created_by_id", "environment"]
 
     @field_validator('id')
     def id_validate_regular_expression(cls, value):
@@ -57,6 +59,16 @@ class CovalAPIKeysAPIApiKeyResourceUnmasked(BaseModel):
 
         if not re.match(r"^[0-9A-Z]{26}$", value):
             raise ValueError(r"must validate the regular expression /^[0-9A-Z]{26}$/")
+        return value
+
+    @field_validator('role')
+    def role_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['ADMIN', 'MEMBER']):
+            raise ValueError("must be one of enum values ('ADMIN', 'MEMBER')")
         return value
 
     @field_validator('environment')
@@ -115,6 +127,11 @@ class CovalAPIKeysAPIApiKeyResourceUnmasked(BaseModel):
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
 
+        # set to None if role (nullable) is None
+        # and model_fields_set contains the field
+        if self.role is None and "role" in self.model_fields_set:
+            _dict['role'] = None
+
         # set to None if update_time (nullable) is None
         # and model_fields_set contains the field
         if self.update_time is None and "update_time" in self.model_fields_set:
@@ -150,6 +167,8 @@ class CovalAPIKeysAPIApiKeyResourceUnmasked(BaseModel):
             "name": obj.get("name"),
             "description": obj.get("description"),
             "permissions": obj.get("permissions"),
+            "role": obj.get("role"),
+            "workspace_ids": obj.get("workspace_ids"),
             "create_time": obj.get("create_time"),
             "update_time": obj.get("update_time"),
             "last_used_at": obj.get("last_used_at"),

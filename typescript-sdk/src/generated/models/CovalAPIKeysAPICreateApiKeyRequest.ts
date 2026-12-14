@@ -35,6 +35,18 @@ import {
  */
 export interface CovalAPIKeysAPICreateApiKeyRequest {
     /**
+     * Workspace role. Omit to use MEMBER when workspace issuance is enabled, or to preserve legacy unscoped access while it is disabled. Only admins can issue ADMIN keys.
+     * @type {CovalAPIKeysAPICreateApiKeyRequestRoleEnum}
+     * @memberof CovalAPIKeysAPICreateApiKeyRequest
+     */
+    role?: CovalAPIKeysAPICreateApiKeyRequestRoleEnum | null;
+    /**
+     * Active custom workspace IDs for a MEMBER key. Only admins may assign these. DEFAULT is implicit.
+     * @type {Array<string>}
+     * @memberof CovalAPIKeysAPICreateApiKeyRequest
+     */
+    workspace_ids?: Array<string>;
+    /**
      * Human-readable name for the API key
      * @type {string}
      * @memberof CovalAPIKeysAPICreateApiKeyRequest
@@ -70,6 +82,15 @@ export interface CovalAPIKeysAPICreateApiKeyRequest {
 /**
  * @export
  */
+export const CovalAPIKeysAPICreateApiKeyRequestRoleEnum = {
+    Admin: 'ADMIN',
+    Member: 'MEMBER'
+} as const;
+export type CovalAPIKeysAPICreateApiKeyRequestRoleEnum = typeof CovalAPIKeysAPICreateApiKeyRequestRoleEnum[keyof typeof CovalAPIKeysAPICreateApiKeyRequestRoleEnum];
+
+/**
+ * @export
+ */
 export const CovalAPIKeysAPICreateApiKeyRequestEnvironmentEnum = {
     Production: 'PRODUCTION',
     Staging: 'STAGING',
@@ -95,6 +116,8 @@ export function CovalAPIKeysAPICreateApiKeyRequestFromJSONTyped(json: any, ignor
     }
     return {
         
+        'role': json['role'] == null ? undefined : json['role'],
+        'workspace_ids': json['workspace_ids'] == null ? undefined : json['workspace_ids'],
         'name': json['name'] == null ? undefined : json['name'],
         'description': json['description'] == null ? undefined : json['description'],
         'key_type': json['key_type'] == null ? undefined : CovalAPIKeysAPIKeyTypeFromJSON(json['key_type']),
@@ -114,6 +137,8 @@ export function CovalAPIKeysAPICreateApiKeyRequestToJSONTyped(value?: CovalAPIKe
 
     return {
         
+        'role': value['role'],
+        'workspace_ids': value['workspace_ids'],
         'name': value['name'],
         'description': value['description'],
         'key_type': CovalAPIKeysAPIKeyTypeToJSON(value['key_type']),

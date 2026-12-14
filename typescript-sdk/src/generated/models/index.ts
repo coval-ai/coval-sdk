@@ -3,6 +3,7 @@
 export * from './CopyMetricCatalogEntry201Response.js';
 export * from './CovalAPIKeysAPIApiKeyResource.js';
 export * from './CovalAPIKeysAPIApiKeyResourceUnmasked.js';
+export * from './CovalAPIKeysAPIApiKeyRole.js';
 export * from './CovalAPIKeysAPIApiKeyStatus.js';
 export * from './CovalAPIKeysAPICreateApiKeyRequest.js';
 export * from './CovalAPIKeysAPICreateApiKeyResponse.js';

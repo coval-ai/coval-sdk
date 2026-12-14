@@ -1239,6 +1239,7 @@ class SimulatedConversationsApi:
             '404': "CovalSimulatedConversationsAPIErrorResponse",
             '409': None,
             '500': "CovalSimulatedConversationsAPIErrorResponse",
+            '503': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1311,6 +1312,7 @@ class SimulatedConversationsApi:
             '404': "CovalSimulatedConversationsAPIErrorResponse",
             '409': None,
             '500': "CovalSimulatedConversationsAPIErrorResponse",
+            '503': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1383,6 +1385,7 @@ class SimulatedConversationsApi:
             '404': "CovalSimulatedConversationsAPIErrorResponse",
             '409': None,
             '500': "CovalSimulatedConversationsAPIErrorResponse",
+            '503': None,
         }
         response_data = self.api_client.call_api(
             *_param,

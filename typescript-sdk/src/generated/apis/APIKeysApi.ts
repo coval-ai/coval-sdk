@@ -79,7 +79,7 @@ export interface APIKeysApiInterface {
     createApiKeyRequestOpts(requestParameters: CreateApiKeyRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Create a new API key. The full key value is only returned once in this response.
+     * Create a key with a fixed workspace role. An ADMIN key can create either role and assign active custom workspaces to a MEMBER key. A MEMBER key can create only MEMBER keys with DEFAULT access. Existing unscoped keys can also create only MEMBER keys with DEFAULT access. While workspace issuance is disabled, omitting role and workspace_ids preserves legacy unscoped access instead, except that an enforced MEMBER key cannot create keys until scoped issuance is enabled. Key type and permission scopes apply independently of the workspace role. The full key value is only returned once in this response. 
      * @summary Create API key
      * @param {CovalAPIKeysAPICreateApiKeyRequest} covalAPIKeysAPICreateApiKeyRequest 
      * @param {*} [options] Override http request option.
@@ -89,7 +89,7 @@ export interface APIKeysApiInterface {
     createApiKeyRaw(requestParameters: CreateApiKeyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalAPIKeysAPICreateApiKeyResponse>>;
 
     /**
-     * Create a new API key. The full key value is only returned once in this response.
+     * Create a key with a fixed workspace role. An ADMIN key can create either role and assign active custom workspaces to a MEMBER key. A MEMBER key can create only MEMBER keys with DEFAULT access. Existing unscoped keys can also create only MEMBER keys with DEFAULT access. While workspace issuance is disabled, omitting role and workspace_ids preserves legacy unscoped access instead, except that an enforced MEMBER key cannot create keys until scoped issuance is enabled. Key type and permission scopes apply independently of the workspace role. The full key value is only returned once in this response. 
      * Create API key
      */
     createApiKey(requestParameters: CreateApiKeyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalAPIKeysAPICreateApiKeyResponse>;
@@ -213,7 +213,7 @@ export class APIKeysApi extends runtime.BaseAPI implements APIKeysApiInterface {
     }
 
     /**
-     * Create a new API key. The full key value is only returned once in this response.
+     * Create a key with a fixed workspace role. An ADMIN key can create either role and assign active custom workspaces to a MEMBER key. A MEMBER key can create only MEMBER keys with DEFAULT access. Existing unscoped keys can also create only MEMBER keys with DEFAULT access. While workspace issuance is disabled, omitting role and workspace_ids preserves legacy unscoped access instead, except that an enforced MEMBER key cannot create keys until scoped issuance is enabled. Key type and permission scopes apply independently of the workspace role. The full key value is only returned once in this response. 
      * Create API key
      */
     async createApiKeyRaw(requestParameters: CreateApiKeyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalAPIKeysAPICreateApiKeyResponse>> {
@@ -224,7 +224,7 @@ export class APIKeysApi extends runtime.BaseAPI implements APIKeysApiInterface {
     }
 
     /**
-     * Create a new API key. The full key value is only returned once in this response.
+     * Create a key with a fixed workspace role. An ADMIN key can create either role and assign active custom workspaces to a MEMBER key. A MEMBER key can create only MEMBER keys with DEFAULT access. Existing unscoped keys can also create only MEMBER keys with DEFAULT access. While workspace issuance is disabled, omitting role and workspace_ids preserves legacy unscoped access instead, except that an enforced MEMBER key cannot create keys until scoped issuance is enabled. Key type and permission scopes apply independently of the workspace role. The full key value is only returned once in this response. 
      * Create API key
      */
     async createApiKey(requestParameters: CreateApiKeyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalAPIKeysAPICreateApiKeyResponse> {

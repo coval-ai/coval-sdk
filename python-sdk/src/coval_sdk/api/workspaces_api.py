@@ -60,7 +60,7 @@ class WorkspacesApi:
     ) -> CovalWorkspacesAPIWorkspaceResponse:
         """Archive workspace
 
-        Archive a workspace. Archiving is idempotent. Default workspaces cannot be archived.
+        Archive an active custom workspace. An already archived workspace returns 403 to scoped keys when workspace scoping is enforced. For other keys, archiving is idempotent. Default workspaces cannot be archived.
 
         :param workspace_id: Workspace resource ID (required)
         :type workspace_id: str
@@ -133,7 +133,7 @@ class WorkspacesApi:
     ) -> ApiResponse[CovalWorkspacesAPIWorkspaceResponse]:
         """Archive workspace
 
-        Archive a workspace. Archiving is idempotent. Default workspaces cannot be archived.
+        Archive an active custom workspace. An already archived workspace returns 403 to scoped keys when workspace scoping is enforced. For other keys, archiving is idempotent. Default workspaces cannot be archived.
 
         :param workspace_id: Workspace resource ID (required)
         :type workspace_id: str
@@ -206,7 +206,7 @@ class WorkspacesApi:
     ) -> RESTResponseType:
         """Archive workspace
 
-        Archive a workspace. Archiving is idempotent. Default workspaces cannot be archived.
+        Archive an active custom workspace. An already archived workspace returns 403 to scoped keys when workspace scoping is enforced. For other keys, archiving is idempotent. Default workspaces cannot be archived.
 
         :param workspace_id: Workspace resource ID (required)
         :type workspace_id: str
@@ -910,7 +910,7 @@ class WorkspacesApi:
     ) -> CovalWorkspacesAPIWorkspaceResponse:
         """Get workspace
 
-        Retrieve a workspace by ID. Active and archived workspaces are returned; deleted workspaces return 404.
+        Retrieve a workspace by ID. A scoped key returns 403 for an inaccessible workspace when workspace scoping is enforced. Otherwise, active and archived workspaces are returned and deleted workspaces return 404.
 
         :param workspace_id: Workspace resource ID (required)
         :type workspace_id: str
@@ -982,7 +982,7 @@ class WorkspacesApi:
     ) -> ApiResponse[CovalWorkspacesAPIWorkspaceResponse]:
         """Get workspace
 
-        Retrieve a workspace by ID. Active and archived workspaces are returned; deleted workspaces return 404.
+        Retrieve a workspace by ID. A scoped key returns 403 for an inaccessible workspace when workspace scoping is enforced. Otherwise, active and archived workspaces are returned and deleted workspaces return 404.
 
         :param workspace_id: Workspace resource ID (required)
         :type workspace_id: str
@@ -1054,7 +1054,7 @@ class WorkspacesApi:
     ) -> RESTResponseType:
         """Get workspace
 
-        Retrieve a workspace by ID. Active and archived workspaces are returned; deleted workspaces return 404.
+        Retrieve a workspace by ID. A scoped key returns 403 for an inaccessible workspace when workspace scoping is enforced. Otherwise, active and archived workspaces are returned and deleted workspaces return 404.
 
         :param workspace_id: Workspace resource ID (required)
         :type workspace_id: str
@@ -1185,7 +1185,7 @@ class WorkspacesApi:
     ) -> CovalWorkspacesAPIListWorkspacesResponse:
         """List workspaces
 
-        Retrieve active and archived workspaces for your organization.
+        Retrieve workspaces for your organization. Scoped keys list accessible active workspaces when workspace scoping is enforced. Otherwise, active and archived workspaces are returned.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1252,7 +1252,7 @@ class WorkspacesApi:
     ) -> ApiResponse[CovalWorkspacesAPIListWorkspacesResponse]:
         """List workspaces
 
-        Retrieve active and archived workspaces for your organization.
+        Retrieve workspaces for your organization. Scoped keys list accessible active workspaces when workspace scoping is enforced. Otherwise, active and archived workspaces are returned.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1319,7 +1319,7 @@ class WorkspacesApi:
     ) -> RESTResponseType:
         """List workspaces
 
-        Retrieve active and archived workspaces for your organization.
+        Retrieve workspaces for your organization. Scoped keys list accessible active workspaces when workspace scoping is enforced. Otherwise, active and archived workspaces are returned.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

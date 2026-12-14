@@ -92,6 +92,18 @@ export interface CovalAPIKeysAPIApiKeyResource {
      */
     permissions?: Array<CovalAPIKeysAPIPermissionScope>;
     /**
+     * Fixed workspace role. Null identifies an unscoped legacy key.
+     * @type {CovalAPIKeysAPIApiKeyResourceRoleEnum}
+     * @memberof CovalAPIKeysAPIApiKeyResource
+     */
+    role?: CovalAPIKeysAPIApiKeyResourceRoleEnum | null;
+    /**
+     * Explicit custom workspace IDs. DEFAULT is implicit for member keys.
+     * @type {Array<string>}
+     * @memberof CovalAPIKeysAPIApiKeyResource
+     */
+    workspace_ids?: Array<string>;
+    /**
      * Creation timestamp (ISO 8601)
      * @type {Date}
      * @memberof CovalAPIKeysAPIApiKeyResource
@@ -123,6 +135,15 @@ export interface CovalAPIKeysAPIApiKeyResource {
     environment?: CovalAPIKeysAPIApiKeyResourceEnvironmentEnum;
 }
 
+
+/**
+ * @export
+ */
+export const CovalAPIKeysAPIApiKeyResourceRoleEnum = {
+    Admin: 'ADMIN',
+    Member: 'MEMBER'
+} as const;
+export type CovalAPIKeysAPIApiKeyResourceRoleEnum = typeof CovalAPIKeysAPIApiKeyResourceRoleEnum[keyof typeof CovalAPIKeysAPIApiKeyResourceRoleEnum];
 
 /**
  * @export
@@ -164,6 +185,8 @@ export function CovalAPIKeysAPIApiKeyResourceFromJSONTyped(json: any, ignoreDisc
         'name': json['name'] == null ? undefined : json['name'],
         'description': json['description'] == null ? undefined : json['description'],
         'permissions': json['permissions'] == null ? undefined : ((json['permissions'] as Array<any>).map(CovalAPIKeysAPIPermissionScopeFromJSON)),
+        'role': json['role'] == null ? undefined : json['role'],
+        'workspace_ids': json['workspace_ids'] == null ? undefined : json['workspace_ids'],
         'create_time': (new Date(json['create_time'])),
         'update_time': json['update_time'] == null ? undefined : (new Date(json['update_time'])),
         'last_used_at': json['last_used_at'] == null ? undefined : (new Date(json['last_used_at'])),
@@ -191,6 +214,8 @@ export function CovalAPIKeysAPIApiKeyResourceToJSONTyped(value?: CovalAPIKeysAPI
         'name': value['name'],
         'description': value['description'],
         'permissions': value['permissions'] == null ? undefined : ((value['permissions'] as Array<any>).map(CovalAPIKeysAPIPermissionScopeToJSON)),
+        'role': value['role'],
+        'workspace_ids': value['workspace_ids'],
         'create_time': value['create_time'].toISOString(),
         'update_time': value['update_time'] == null ? value['update_time'] : value['update_time'].toISOString(),
         'last_used_at': value['last_used_at'] == null ? value['last_used_at'] : value['last_used_at'].toISOString(),
