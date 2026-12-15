@@ -125,6 +125,7 @@ Class | Method | HTTP request | Description
 *ClusteringApi* | [**list_clustering_assignments**](docs/ClusteringApi.md#list_clustering_assignments) | **GET** /clustering-assignments | List latest-result assignments
 *ClusteringApi* | [**list_clustering_runs**](docs/ClusteringApi.md#list_clustering_runs) | **GET** /clustering-runs | List clustering run history
 *ClusteringApi* | [**query_clustering_replay**](docs/ClusteringApi.md#query_clustering_replay) | **POST** /clustering-runs/{run_id}/queryReplay | Compare cluster share across saved replay periods
+*ClusteringApi* | [**query_clustering_replay_members**](docs/ClusteringApi.md#query_clustering_replay_members) | **POST** /clustering-runs/{run_id}/queryReplayMembers | Sample the members of a saved replay cluster
 *ConversationCommentsApi* | [**get_simulated_conversation_comment**](docs/ConversationCommentsApi.md#get_simulated_conversation_comment) | **GET** /conversations/simulated/{conversation_id}/comments/{comment_id} | Get a simulated conversation comment
 *ConversationCommentsApi* | [**get_uploaded_conversation_comment**](docs/ConversationCommentsApi.md#get_uploaded_conversation_comment) | **GET** /conversations/uploaded/{conversation_id}/comments/{comment_id} | Get a uploaded conversation comment
 *ConversationCommentsApi* | [**list_simulated_conversation_comments**](docs/ConversationCommentsApi.md#list_simulated_conversation_comments) | **GET** /conversations/simulated/{conversation_id}/comments | List simulated conversation comments
@@ -456,6 +457,8 @@ Class | Method | HTTP request | Description
  - [CovalClusteringAPIGroupCount](docs/CovalClusteringAPIGroupCount.md)
  - [CovalClusteringAPILens](docs/CovalClusteringAPILens.md)
  - [CovalClusteringAPILensOneOff](docs/CovalClusteringAPILensOneOff.md)
+ - [CovalClusteringAPIMemberAssignment](docs/CovalClusteringAPIMemberAssignment.md)
+ - [CovalClusteringAPIMembership](docs/CovalClusteringAPIMembership.md)
  - [CovalClusteringAPINamedRange](docs/CovalClusteringAPINamedRange.md)
  - [CovalClusteringAPIOutput](docs/CovalClusteringAPIOutput.md)
  - [CovalClusteringAPIParent](docs/CovalClusteringAPIParent.md)
@@ -463,9 +466,13 @@ Class | Method | HTTP request | Description
  - [CovalClusteringAPIPlacement](docs/CovalClusteringAPIPlacement.md)
  - [CovalClusteringAPIPool](docs/CovalClusteringAPIPool.md)
  - [CovalClusteringAPIPromotion](docs/CovalClusteringAPIPromotion.md)
+ - [CovalClusteringAPIReplayMember](docs/CovalClusteringAPIReplayMember.md)
+ - [CovalClusteringAPIReplayMembersQuery](docs/CovalClusteringAPIReplayMembersQuery.md)
+ - [CovalClusteringAPIReplayMembersResult](docs/CovalClusteringAPIReplayMembersResult.md)
  - [CovalClusteringAPIReplayQuery](docs/CovalClusteringAPIReplayQuery.md)
  - [CovalClusteringAPIReplayQueryPeriods](docs/CovalClusteringAPIReplayQueryPeriods.md)
  - [CovalClusteringAPIReplayQueryResult](docs/CovalClusteringAPIReplayQueryResult.md)
+ - [CovalClusteringAPIReplayTopic](docs/CovalClusteringAPIReplayTopic.md)
  - [CovalClusteringAPISeries](docs/CovalClusteringAPISeries.md)
  - [CovalClusteringAPIStageCounts](docs/CovalClusteringAPIStageCounts.md)
  - [CovalClusteringAPITopic](docs/CovalClusteringAPITopic.md)
@@ -775,6 +782,7 @@ Class | Method | HTTP request | Description
  - [CovalReviewsAPIReviewAnnotationWithMetricVersionResource](docs/CovalReviewsAPIReviewAnnotationWithMetricVersionResource.md)
  - [CovalReviewsAPIReviewDisagreementProjectState](docs/CovalReviewsAPIReviewDisagreementProjectState.md)
  - [CovalReviewsAPIReviewDisagreementStateResponse](docs/CovalReviewsAPIReviewDisagreementStateResponse.md)
+ - [CovalReviewsAPIReviewFollowUpRoundLink](docs/CovalReviewsAPIReviewFollowUpRoundLink.md)
  - [CovalReviewsAPIReviewForm](docs/CovalReviewsAPIReviewForm.md)
  - [CovalReviewsAPIReviewFormAnswer](docs/CovalReviewsAPIReviewFormAnswer.md)
  - [CovalReviewsAPIReviewFormAnswerValue](docs/CovalReviewsAPIReviewFormAnswerValue.md)

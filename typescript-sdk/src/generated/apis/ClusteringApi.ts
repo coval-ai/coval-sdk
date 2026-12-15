@@ -34,6 +34,16 @@ import {
     CovalClusteringAPIErrorResponseToJSON,
 } from '../models/CovalClusteringAPIErrorResponse.js';
 import {
+    type CovalClusteringAPIReplayMembersQuery,
+    CovalClusteringAPIReplayMembersQueryFromJSON,
+    CovalClusteringAPIReplayMembersQueryToJSON,
+} from '../models/CovalClusteringAPIReplayMembersQuery.js';
+import {
+    type CovalClusteringAPIReplayMembersResult,
+    CovalClusteringAPIReplayMembersResultFromJSON,
+    CovalClusteringAPIReplayMembersResultToJSON,
+} from '../models/CovalClusteringAPIReplayMembersResult.js';
+import {
     type CovalClusteringAPIReplayQuery,
     CovalClusteringAPIReplayQueryFromJSON,
     CovalClusteringAPIReplayQueryToJSON,
@@ -72,6 +82,12 @@ export interface QueryClusteringReplayRequest {
     xCovalWorkspaceId: string;
     runId: string;
     covalClusteringAPIReplayQuery: CovalClusteringAPIReplayQuery;
+}
+
+export interface QueryClusteringReplayMembersRequest {
+    xCovalWorkspaceId: string;
+    runId: string;
+    covalClusteringAPIReplayMembersQuery: CovalClusteringAPIReplayMembersQuery;
 }
 
 /**
@@ -220,6 +236,34 @@ export interface ClusteringApiInterface {
      * Compare cluster share across saved replay periods
      */
     queryClusteringReplay(requestParameters: QueryClusteringReplayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalClusteringAPIReplayQueryResult>;
+
+    /**
+     * Creates request options for queryClusteringReplayMembers without sending the request
+     * @param {string} xCovalWorkspaceId Explicit workspace belonging to the authenticated organization. Missing or unauthorized workspace returns 403.
+     * @param {string} runId Completed run ID in this workspace within the history window, or its latest completed result.
+     * @param {CovalClusteringAPIReplayMembersQuery} covalClusteringAPIReplayMembersQuery 
+     * @throws {RequiredError}
+     * @memberof ClusteringApiInterface
+     */
+    queryClusteringReplayMembersRequestOpts(requestParameters: QueryClusteringReplayMembersRequest): Promise<runtime.RequestOpts>;
+
+    /**
+     * Read-only query over a pinned frozen replay. Requires conversations:read and an explicit workspace. Select a topic (or pool) or a parent, Pacific upload dates, the saved assignment\'s weak flag, or exact conversation IDs. Membership at arrival is the default and matches queryClusteringReplay counts; membership_day selects the membership in effect on that day instead. Returns total matching items and distinct calls, at most 100 members per page in a deterministic order, a topic legend, and a continuation token bound to the query. Conversation IDs work with the conversations API.
+     * @summary Sample the members of a saved replay cluster
+     * @param {string} xCovalWorkspaceId Explicit workspace belonging to the authenticated organization. Missing or unauthorized workspace returns 403.
+     * @param {string} runId Completed run ID in this workspace within the history window, or its latest completed result.
+     * @param {CovalClusteringAPIReplayMembersQuery} covalClusteringAPIReplayMembersQuery 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ClusteringApiInterface
+     */
+    queryClusteringReplayMembersRaw(requestParameters: QueryClusteringReplayMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalClusteringAPIReplayMembersResult>>;
+
+    /**
+     * Read-only query over a pinned frozen replay. Requires conversations:read and an explicit workspace. Select a topic (or pool) or a parent, Pacific upload dates, the saved assignment\'s weak flag, or exact conversation IDs. Membership at arrival is the default and matches queryClusteringReplay counts; membership_day selects the membership in effect on that day instead. Returns total matching items and distinct calls, at most 100 members per page in a deterministic order, a topic legend, and a continuation token bound to the query. Conversation IDs work with the conversations API.
+     * Sample the members of a saved replay cluster
+     */
+    queryClusteringReplayMembers(requestParameters: QueryClusteringReplayMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalClusteringAPIReplayMembersResult>;
 
 }
 
@@ -556,6 +600,78 @@ export class ClusteringApi extends runtime.BaseAPI implements ClusteringApiInter
      */
     async queryClusteringReplay(requestParameters: QueryClusteringReplayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalClusteringAPIReplayQueryResult> {
         const response = await this.queryClusteringReplayRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for queryClusteringReplayMembers without sending the request
+     */
+    async queryClusteringReplayMembersRequestOpts(requestParameters: QueryClusteringReplayMembersRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['xCovalWorkspaceId'] == null) {
+            throw new runtime.RequiredError(
+                'xCovalWorkspaceId',
+                'Required parameter "xCovalWorkspaceId" was null or undefined when calling queryClusteringReplayMembers().'
+            );
+        }
+
+        if (requestParameters['runId'] == null) {
+            throw new runtime.RequiredError(
+                'runId',
+                'Required parameter "runId" was null or undefined when calling queryClusteringReplayMembers().'
+            );
+        }
+
+        if (requestParameters['covalClusteringAPIReplayMembersQuery'] == null) {
+            throw new runtime.RequiredError(
+                'covalClusteringAPIReplayMembersQuery',
+                'Required parameter "covalClusteringAPIReplayMembersQuery" was null or undefined when calling queryClusteringReplayMembers().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xCovalWorkspaceId'] != null) {
+            headerParameters['X-Coval-Workspace-Id'] = String(requestParameters['xCovalWorkspaceId']);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-Key"] = await this.configuration.apiKey("X-API-Key"); // Coval_Clustering_API_ApiKeyAuth authentication
+        }
+
+
+        let urlPath = `/clustering-runs/{run_id}/queryReplayMembers`;
+        urlPath = urlPath.replace('{run_id}', encodeURIComponent(String(requestParameters['runId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CovalClusteringAPIReplayMembersQueryToJSON(requestParameters['covalClusteringAPIReplayMembersQuery']),
+        };
+    }
+
+    /**
+     * Read-only query over a pinned frozen replay. Requires conversations:read and an explicit workspace. Select a topic (or pool) or a parent, Pacific upload dates, the saved assignment\'s weak flag, or exact conversation IDs. Membership at arrival is the default and matches queryClusteringReplay counts; membership_day selects the membership in effect on that day instead. Returns total matching items and distinct calls, at most 100 members per page in a deterministic order, a topic legend, and a continuation token bound to the query. Conversation IDs work with the conversations API.
+     * Sample the members of a saved replay cluster
+     */
+    async queryClusteringReplayMembersRaw(requestParameters: QueryClusteringReplayMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalClusteringAPIReplayMembersResult>> {
+        const requestOptions = await this.queryClusteringReplayMembersRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => CovalClusteringAPIReplayMembersResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Read-only query over a pinned frozen replay. Requires conversations:read and an explicit workspace. Select a topic (or pool) or a parent, Pacific upload dates, the saved assignment\'s weak flag, or exact conversation IDs. Membership at arrival is the default and matches queryClusteringReplay counts; membership_day selects the membership in effect on that day instead. Returns total matching items and distinct calls, at most 100 members per page in a deterministic order, a topic legend, and a continuation token bound to the query. Conversation IDs work with the conversations API.
+     * Sample the members of a saved replay cluster
+     */
+    async queryClusteringReplayMembers(requestParameters: QueryClusteringReplayMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalClusteringAPIReplayMembersResult> {
+        const response = await this.queryClusteringReplayMembersRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

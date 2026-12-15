@@ -19,7 +19,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from coval_sdk.models.coval_personas_api_audio_degradation_config import CovalPersonasAPIAudioDegradationConfig
@@ -54,11 +54,13 @@ class CovalPersonasAPIPersonaResource(BaseModel):
     background_sound: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Built-in background sound id, or custom:<background_sound_id> for an active custom sound returned by GET /personas/background-sounds.")
     background_sound_volume: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="Volume level for background sound (>= 0.0, no upper limit). Default is provider-controlled when omitted.")
     voice_volume: Optional[Union[Annotated[float, Field(le=2, strict=True, ge=0)], Annotated[int, Field(le=2, strict=True, ge=0)]]] = Field(default=None, description="Voice gain multiplier. 0.0 is silent, 1.0 is unchanged, and 2.0 is double volume.")
-    voice_speed: Optional[Union[Annotated[float, Field(le=2, strict=True, ge=0.25)], Annotated[int, Field(le=2, strict=True, ge=1)]]] = Field(default=None, description="Voice speed multiplier accepted and stored from 0.25 to 2.0. 1.0 is unchanged. The selected voice may enforce a narrower effective range or ignore speed changes.")
+    voice_speed: Optional[Union[Annotated[float, Field(le=2, strict=True, ge=0.25)], Annotated[int, Field(le=2, strict=True, ge=1)]]] = Field(default=None, description="Voice speed multiplier accepted and stored from 0.25 to 2.0. 1.0 is unchanged. Each voice applies the range it supports, which for most voices is narrower than the stored range (0.7-1.2 at the narrowest). A value outside the voice's range is stored and held to the nearest end of that range at run time, and some voices ignore speed. effective_voice_speed in the response is the speed the selected voice applies.")
+    effective_voice_speed: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The speed the selected voice applies for voice_speed, which is voice_speed held to the range the voice supports. null when voice_speed is unset, when the voice ignores speed, or when the persona uses a custom voice. ")
     wait_seconds: Optional[Union[Annotated[float, Field(le=2, strict=True, ge=0.1)], Annotated[int, Field(le=2, strict=True, ge=1)]]] = Field(default=None, description="Response delay in seconds")
     conversation_initiation: Optional[StrictStr] = Field(default=None, description="Who initiates the conversation")
     interruption_rate: Optional[StrictStr] = Field(default='NONE', description="How often the persona interrupts the agent. While the agent is speaking, the persona forces a new turn once about 90 seconds (LOW), 45 seconds (MEDIUM), or 30 seconds (HIGH) have passed since the call started or since its last interruption. NONE never interrupts. This is a timer, not a semantic barge-in. ")
     interruption_instructions_enabled: Optional[StrictBool] = Field(default=False, description="Enable Smart Interruptions for this persona in scenario-based voice tests. Describe when the persona should interrupt in the test-case prompt. ")
+    loudness_normalization: Optional[StrictBool] = Field(default=False, description="Level the persona's voice to one loudness (about -20 LUFS) before voice_volume applies, and play built-in background sounds at a matched level (about -40 LUFS at the sound's default volume), so the same volume settings mean the same loudness for every voice and built-in sound. Some voices are also synthesized with less variation between utterances, which steadies their loudness and pace and makes their delivery less expressive. Custom background sounds and pre-recorded persona audio are not changed. When false, voice and sound-file levels are used as they are. ")
     multi_language_stt: Optional[StrictBool] = Field(default=None, description="Enable multilingual speech-to-text so callers speaking languages other than the primary language_code are still transcribed accurately. Useful for personas simulating callers in bilingual regions or contact centers that serve diverse populations. ")
     hold_music_timeout_seconds: Optional[Union[Annotated[float, Field(le=300, strict=True, ge=5)], Annotated[int, Field(le=300, strict=True, ge=5)]]] = Field(default=None, description="Disconnect after this many seconds of no speech (5-300). Used for hold music scenarios.")
     situate_speaker: Optional[StrictStr] = Field(default=None, description="Persona placement preset. - speakerphone-easy: User speaking from a distance from the microphone - speakerphone-hard: User speaking from a distance from the microphone in an acoustically challenging environment. ")
@@ -67,7 +69,7 @@ class CovalPersonasAPIPersonaResource(BaseModel):
     create_time: datetime = Field(description="Persona creation timestamp (ISO 8601)")
     update_time: Optional[datetime] = Field(default=None, description="Last update timestamp (ISO 8601)")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["created_at", "created_by", "updated_at", "updated_by", "silent_mode", "multi_phone_config", "initialization_parameters", "custom_persona_data", "voice", "custom_voice_id", "idle_checkin_seconds", "idle_checkin_texts", "idle_max_checkins_before_hangup", "resource_name", "id", "name", "persona_prompt", "voice_name", "language_code", "background_sound", "background_sound_volume", "voice_volume", "voice_speed", "wait_seconds", "conversation_initiation", "interruption_rate", "interruption_instructions_enabled", "multi_language_stt", "hold_music_timeout_seconds", "situate_speaker", "audio_degradation", "tags", "create_time", "update_time"]
+    __properties: ClassVar[List[str]] = ["created_at", "created_by", "updated_at", "updated_by", "silent_mode", "multi_phone_config", "initialization_parameters", "custom_persona_data", "voice", "custom_voice_id", "idle_checkin_seconds", "idle_checkin_texts", "idle_max_checkins_before_hangup", "resource_name", "id", "name", "persona_prompt", "voice_name", "language_code", "background_sound", "background_sound_volume", "voice_volume", "voice_speed", "effective_voice_speed", "wait_seconds", "conversation_initiation", "interruption_rate", "interruption_instructions_enabled", "loudness_normalization", "multi_language_stt", "hold_music_timeout_seconds", "situate_speaker", "audio_degradation", "tags", "create_time", "update_time"]
 
     @field_validator('voice')
     def voice_validate_enum(cls, value):
@@ -156,6 +158,7 @@ class CovalPersonasAPIPersonaResource(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
@@ -163,6 +166,7 @@ class CovalPersonasAPIPersonaResource(BaseModel):
             "created_by",
             "updated_at",
             "updated_by",
+            "effective_voice_speed",
             "additional_properties",
         ])
 
@@ -282,6 +286,11 @@ class CovalPersonasAPIPersonaResource(BaseModel):
         if self.voice_speed is None and "voice_speed" in self.model_fields_set:
             _dict['voice_speed'] = None
 
+        # set to None if effective_voice_speed (nullable) is None
+        # and model_fields_set contains the field
+        if self.effective_voice_speed is None and "effective_voice_speed" in self.model_fields_set:
+            _dict['effective_voice_speed'] = None
+
         # set to None if wait_seconds (nullable) is None
         # and model_fields_set contains the field
         if self.wait_seconds is None and "wait_seconds" in self.model_fields_set:
@@ -352,10 +361,12 @@ class CovalPersonasAPIPersonaResource(BaseModel):
             "background_sound_volume": obj.get("background_sound_volume"),
             "voice_volume": obj.get("voice_volume"),
             "voice_speed": obj.get("voice_speed"),
+            "effective_voice_speed": obj.get("effective_voice_speed"),
             "wait_seconds": obj.get("wait_seconds"),
             "conversation_initiation": obj.get("conversation_initiation"),
             "interruption_rate": obj.get("interruption_rate") if obj.get("interruption_rate") is not None else 'NONE',
             "interruption_instructions_enabled": obj.get("interruption_instructions_enabled") if obj.get("interruption_instructions_enabled") is not None else False,
+            "loudness_normalization": obj.get("loudness_normalization") if obj.get("loudness_normalization") is not None else False,
             "multi_language_stt": obj.get("multi_language_stt"),
             "hold_music_timeout_seconds": obj.get("hold_music_timeout_seconds"),
             "situate_speaker": obj.get("situate_speaker"),

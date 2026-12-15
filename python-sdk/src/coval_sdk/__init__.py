@@ -178,6 +178,8 @@ __all__ = [
     "CovalClusteringAPIGroupCount",
     "CovalClusteringAPILens",
     "CovalClusteringAPILensOneOff",
+    "CovalClusteringAPIMemberAssignment",
+    "CovalClusteringAPIMembership",
     "CovalClusteringAPINamedRange",
     "CovalClusteringAPIOutput",
     "CovalClusteringAPIParent",
@@ -185,9 +187,13 @@ __all__ = [
     "CovalClusteringAPIPlacement",
     "CovalClusteringAPIPool",
     "CovalClusteringAPIPromotion",
+    "CovalClusteringAPIReplayMember",
+    "CovalClusteringAPIReplayMembersQuery",
+    "CovalClusteringAPIReplayMembersResult",
     "CovalClusteringAPIReplayQuery",
     "CovalClusteringAPIReplayQueryPeriods",
     "CovalClusteringAPIReplayQueryResult",
+    "CovalClusteringAPIReplayTopic",
     "CovalClusteringAPISeries",
     "CovalClusteringAPIStageCounts",
     "CovalClusteringAPITopic",
@@ -497,6 +503,7 @@ __all__ = [
     "CovalReviewsAPIReviewAnnotationWithMetricVersionResource",
     "CovalReviewsAPIReviewDisagreementProjectState",
     "CovalReviewsAPIReviewDisagreementStateResponse",
+    "CovalReviewsAPIReviewFollowUpRoundLink",
     "CovalReviewsAPIReviewForm",
     "CovalReviewsAPIReviewFormAnswer",
     "CovalReviewsAPIReviewFormAnswerValue",
@@ -947,6 +954,8 @@ from coval_sdk.models.coval_clustering_api_frozen import CovalClusteringAPIFroze
 from coval_sdk.models.coval_clustering_api_group_count import CovalClusteringAPIGroupCount as CovalClusteringAPIGroupCount
 from coval_sdk.models.coval_clustering_api_lens import CovalClusteringAPILens as CovalClusteringAPILens
 from coval_sdk.models.coval_clustering_api_lens_one_off import CovalClusteringAPILensOneOff as CovalClusteringAPILensOneOff
+from coval_sdk.models.coval_clustering_api_member_assignment import CovalClusteringAPIMemberAssignment as CovalClusteringAPIMemberAssignment
+from coval_sdk.models.coval_clustering_api_membership import CovalClusteringAPIMembership as CovalClusteringAPIMembership
 from coval_sdk.models.coval_clustering_api_named_range import CovalClusteringAPINamedRange as CovalClusteringAPINamedRange
 from coval_sdk.models.coval_clustering_api_output import CovalClusteringAPIOutput as CovalClusteringAPIOutput
 from coval_sdk.models.coval_clustering_api_parent import CovalClusteringAPIParent as CovalClusteringAPIParent
@@ -954,9 +963,13 @@ from coval_sdk.models.coval_clustering_api_period_result import CovalClusteringA
 from coval_sdk.models.coval_clustering_api_placement import CovalClusteringAPIPlacement as CovalClusteringAPIPlacement
 from coval_sdk.models.coval_clustering_api_pool import CovalClusteringAPIPool as CovalClusteringAPIPool
 from coval_sdk.models.coval_clustering_api_promotion import CovalClusteringAPIPromotion as CovalClusteringAPIPromotion
+from coval_sdk.models.coval_clustering_api_replay_member import CovalClusteringAPIReplayMember as CovalClusteringAPIReplayMember
+from coval_sdk.models.coval_clustering_api_replay_members_query import CovalClusteringAPIReplayMembersQuery as CovalClusteringAPIReplayMembersQuery
+from coval_sdk.models.coval_clustering_api_replay_members_result import CovalClusteringAPIReplayMembersResult as CovalClusteringAPIReplayMembersResult
 from coval_sdk.models.coval_clustering_api_replay_query import CovalClusteringAPIReplayQuery as CovalClusteringAPIReplayQuery
 from coval_sdk.models.coval_clustering_api_replay_query_periods import CovalClusteringAPIReplayQueryPeriods as CovalClusteringAPIReplayQueryPeriods
 from coval_sdk.models.coval_clustering_api_replay_query_result import CovalClusteringAPIReplayQueryResult as CovalClusteringAPIReplayQueryResult
+from coval_sdk.models.coval_clustering_api_replay_topic import CovalClusteringAPIReplayTopic as CovalClusteringAPIReplayTopic
 from coval_sdk.models.coval_clustering_api_series import CovalClusteringAPISeries as CovalClusteringAPISeries
 from coval_sdk.models.coval_clustering_api_stage_counts import CovalClusteringAPIStageCounts as CovalClusteringAPIStageCounts
 from coval_sdk.models.coval_clustering_api_topic import CovalClusteringAPITopic as CovalClusteringAPITopic
@@ -1266,6 +1279,7 @@ from coval_sdk.models.coval_reviews_api_review_annotation_resource import CovalR
 from coval_sdk.models.coval_reviews_api_review_annotation_with_metric_version_resource import CovalReviewsAPIReviewAnnotationWithMetricVersionResource as CovalReviewsAPIReviewAnnotationWithMetricVersionResource
 from coval_sdk.models.coval_reviews_api_review_disagreement_project_state import CovalReviewsAPIReviewDisagreementProjectState as CovalReviewsAPIReviewDisagreementProjectState
 from coval_sdk.models.coval_reviews_api_review_disagreement_state_response import CovalReviewsAPIReviewDisagreementStateResponse as CovalReviewsAPIReviewDisagreementStateResponse
+from coval_sdk.models.coval_reviews_api_review_follow_up_round_link import CovalReviewsAPIReviewFollowUpRoundLink as CovalReviewsAPIReviewFollowUpRoundLink
 from coval_sdk.models.coval_reviews_api_review_form import CovalReviewsAPIReviewForm as CovalReviewsAPIReviewForm
 from coval_sdk.models.coval_reviews_api_review_form_answer import CovalReviewsAPIReviewFormAnswer as CovalReviewsAPIReviewFormAnswer
 from coval_sdk.models.coval_reviews_api_review_form_answer_value import CovalReviewsAPIReviewFormAnswerValue as CovalReviewsAPIReviewFormAnswerValue

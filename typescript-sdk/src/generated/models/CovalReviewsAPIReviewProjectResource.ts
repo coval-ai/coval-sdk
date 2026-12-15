@@ -27,6 +27,13 @@ import {
     CovalReviewsAPIProjectRuleToJSON,
     CovalReviewsAPIProjectRuleToJSONTyped,
 } from './CovalReviewsAPIProjectRule.js';
+import type { CovalReviewsAPIReviewFollowUpRoundLink } from './CovalReviewsAPIReviewFollowUpRoundLink.js';
+import {
+    CovalReviewsAPIReviewFollowUpRoundLinkFromJSON,
+    CovalReviewsAPIReviewFollowUpRoundLinkFromJSONTyped,
+    CovalReviewsAPIReviewFollowUpRoundLinkToJSON,
+    CovalReviewsAPIReviewFollowUpRoundLinkToJSONTyped,
+} from './CovalReviewsAPIReviewFollowUpRoundLink.js';
 
 /**
  * A single review project resource.
@@ -178,6 +185,12 @@ export interface CovalReviewsAPIReviewProjectResource {
      * @memberof CovalReviewsAPIReviewProjectResource
      */
     readonly progress_excluded_assignees?: Array<string>;
+    /**
+     * Set on a project started as a follow-up round of another project, with a sample of that project's conversations. Null otherwise.
+     * @type {CovalReviewsAPIReviewFollowUpRoundLink}
+     * @memberof CovalReviewsAPIReviewProjectResource
+     */
+    readonly follow_up_round?: CovalReviewsAPIReviewFollowUpRoundLink | null;
     /**
      * Creation timestamp (ISO 8601)
      * @type {Date}
@@ -336,6 +349,7 @@ export function CovalReviewsAPIReviewProjectResourceFromJSONTyped(json: any, ign
         'batch_allocation_order': json['batch_allocation_order'] == null ? undefined : json['batch_allocation_order'],
         'progress_included_assignees': json['progress_included_assignees'] == null ? undefined : json['progress_included_assignees'],
         'progress_excluded_assignees': json['progress_excluded_assignees'] == null ? undefined : json['progress_excluded_assignees'],
+        'follow_up_round': json['follow_up_round'] == null ? undefined : CovalReviewsAPIReviewFollowUpRoundLinkFromJSON(json['follow_up_round']),
         'create_time': (new Date(json['create_time'])),
         'update_time': (new Date(json['update_time'])),
         'blind_labeling_shown_metric_ids': json['blind_labeling_shown_metric_ids'] == null ? undefined : json['blind_labeling_shown_metric_ids'],
@@ -353,7 +367,7 @@ export function CovalReviewsAPIReviewProjectResourceToJSON(json: any): CovalRevi
     return CovalReviewsAPIReviewProjectResourceToJSONTyped(json, false);
 }
 
-export function CovalReviewsAPIReviewProjectResourceToJSONTyped(value?: Omit<CovalReviewsAPIReviewProjectResource, 'created_at'|'created_by'|'updated_at'|'updated_by'|'progress_included_assignees'|'progress_excluded_assignees'|'uses_review_form'> | null, ignoreDiscriminator: boolean = false): any {
+export function CovalReviewsAPIReviewProjectResourceToJSONTyped(value?: Omit<CovalReviewsAPIReviewProjectResource, 'created_at'|'created_by'|'updated_at'|'updated_by'|'progress_included_assignees'|'progress_excluded_assignees'|'follow_up_round'|'uses_review_form'> | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

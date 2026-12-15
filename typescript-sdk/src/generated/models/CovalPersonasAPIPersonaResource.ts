@@ -172,11 +172,20 @@ export interface CovalPersonasAPIPersonaResource {
      */
     voice_volume?: number | null;
     /**
-     * Voice speed multiplier accepted and stored from 0.25 to 2.0. 1.0 is unchanged. The selected voice may enforce a narrower effective range or ignore speed changes.
+     * Voice speed multiplier accepted and stored from 0.25 to 2.0. 1.0 is unchanged. Each voice applies the range it supports, which for most voices is narrower than the stored range (0.7-1.2 at the narrowest). A value outside the voice's range is stored and held to the nearest end of that range at run time, and some voices ignore speed. effective_voice_speed in the response is the speed the selected voice applies.
      * @type {number}
      * @memberof CovalPersonasAPIPersonaResource
      */
     voice_speed?: number | null;
+    /**
+     * The speed the selected voice applies for voice_speed, which is voice_speed held to the range the
+     * voice supports. null when voice_speed is unset, when the voice ignores speed, or when the persona
+     * uses a custom voice.
+     * 
+     * @type {number}
+     * @memberof CovalPersonasAPIPersonaResource
+     */
+    readonly effective_voice_speed?: number | null;
     /**
      * Response delay in seconds
      * @type {number}
@@ -207,6 +216,19 @@ export interface CovalPersonasAPIPersonaResource {
      * @memberof CovalPersonasAPIPersonaResource
      */
     interruption_instructions_enabled?: boolean;
+    /**
+     * Level the persona's voice to one loudness (about -20 LUFS) before voice_volume applies, and
+     * play built-in background sounds at a matched level (about -40 LUFS at the sound's default
+     * volume), so the same volume settings mean the same loudness for every voice and built-in
+     * sound. Some voices are also synthesized with less variation between utterances, which steadies
+     * their loudness and pace and makes their delivery less expressive. Custom background sounds and
+     * pre-recorded persona audio are not changed. When false, voice and sound-file levels are used as
+     * they are.
+     * 
+     * @type {boolean}
+     * @memberof CovalPersonasAPIPersonaResource
+     */
+    loudness_normalization?: boolean;
     /**
      * Enable multilingual speech-to-text so callers speaking languages
      * other than the primary language_code are still transcribed accurately.
@@ -353,10 +375,12 @@ export function CovalPersonasAPIPersonaResourceFromJSONTyped(json: any, ignoreDi
         'background_sound_volume': json['background_sound_volume'] == null ? undefined : json['background_sound_volume'],
         'voice_volume': json['voice_volume'] == null ? undefined : json['voice_volume'],
         'voice_speed': json['voice_speed'] == null ? undefined : json['voice_speed'],
+        'effective_voice_speed': json['effective_voice_speed'] == null ? undefined : json['effective_voice_speed'],
         'wait_seconds': json['wait_seconds'] == null ? undefined : json['wait_seconds'],
         'conversation_initiation': json['conversation_initiation'] == null ? undefined : json['conversation_initiation'],
         'interruption_rate': json['interruption_rate'] == null ? undefined : json['interruption_rate'],
         'interruption_instructions_enabled': json['interruption_instructions_enabled'] == null ? undefined : json['interruption_instructions_enabled'],
+        'loudness_normalization': json['loudness_normalization'] == null ? undefined : json['loudness_normalization'],
         'multi_language_stt': json['multi_language_stt'] == null ? undefined : json['multi_language_stt'],
         'hold_music_timeout_seconds': json['hold_music_timeout_seconds'] == null ? undefined : json['hold_music_timeout_seconds'],
         'situate_speaker': json['situate_speaker'] == null ? undefined : json['situate_speaker'],
@@ -371,7 +395,7 @@ export function CovalPersonasAPIPersonaResourceToJSON(json: any): CovalPersonasA
     return CovalPersonasAPIPersonaResourceToJSONTyped(json, false);
 }
 
-export function CovalPersonasAPIPersonaResourceToJSONTyped(value?: Omit<CovalPersonasAPIPersonaResource, 'created_at'|'created_by'|'updated_at'|'updated_by'> | null, ignoreDiscriminator: boolean = false): any {
+export function CovalPersonasAPIPersonaResourceToJSONTyped(value?: Omit<CovalPersonasAPIPersonaResource, 'created_at'|'created_by'|'updated_at'|'updated_by'|'effective_voice_speed'> | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -401,6 +425,7 @@ export function CovalPersonasAPIPersonaResourceToJSONTyped(value?: Omit<CovalPer
         'conversation_initiation': value['conversation_initiation'],
         'interruption_rate': value['interruption_rate'],
         'interruption_instructions_enabled': value['interruption_instructions_enabled'],
+        'loudness_normalization': value['loudness_normalization'],
         'multi_language_stt': value['multi_language_stt'],
         'hold_music_timeout_seconds': value['hold_music_timeout_seconds'],
         'situate_speaker': value['situate_speaker'],

@@ -24,6 +24,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from coval_sdk.models.coval_reviews_api_project_rule import CovalReviewsAPIProjectRule
 from coval_sdk.models.coval_reviews_api_project_type import CovalReviewsAPIProjectType
+from coval_sdk.models.coval_reviews_api_review_follow_up_round_link import CovalReviewsAPIReviewFollowUpRoundLink
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -56,6 +57,7 @@ class CovalReviewsAPIReviewProjectResource(BaseModel):
     batch_allocation_order: Optional[StrictStr] = Field(default=None, description="Which free conversations a new reviewer batch takes: LIST_ORDER (from the top of the project's conversation list, the order of the review queue), LATEST_ADDED_FIRST (most recently added to the project) or RANDOM. A held batch keeps one order while the setting is unchanged. Null means LIST_ORDER.")
     progress_included_assignees: Optional[List[StrictStr]] = Field(default=None, description="Reviewer emails whose work counts toward project progress although their role is manager. Annotators count by default.")
     progress_excluded_assignees: Optional[List[StrictStr]] = Field(default=None, description="Reviewer emails whose work does not count toward project progress. Managers are excluded by default. In collaborative projects a conversation completed by anyone still counts as complete.")
+    follow_up_round: Optional[CovalReviewsAPIReviewFollowUpRoundLink] = Field(default=None, description="Set on a project started as a follow-up round of another project, with a sample of that project's conversations. Null otherwise.")
     create_time: datetime = Field(description="Creation timestamp (ISO 8601)")
     update_time: datetime = Field(description="Last update timestamp (ISO 8601)")
     blind_labeling_shown_metric_ids: Optional[List[StrictStr]] = None
@@ -67,7 +69,7 @@ class CovalReviewsAPIReviewProjectResource(BaseModel):
     review_label_selection_mode: Optional[StrictStr] = None
     uses_review_form: Optional[StrictBool] = Field(default=False, description="Whether reviewers answer the project's review form instead of the legacy review labels. False for a project that predates the review form, and for every project while the review form is off for the organization.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["reviewer_user_ids", "opted_out_assignee_user_ids", "created_at", "created_by", "updated_at", "updated_by", "name", "id", "display_name", "description", "assignees", "linked_simulation_ids", "linked_metric_ids", "project_type", "notifications", "project_rules", "enforced_collaboration", "allow_metric_skipping", "skippable_metric_ids", "batch_assignment_mode", "batch_size", "batch_allocation_order", "progress_included_assignees", "progress_excluded_assignees", "create_time", "update_time", "blind_labeling_shown_metric_ids", "linked_metric_count", "linked_simulation_count", "review_label_enabled", "review_label_input_mode", "review_label_options", "review_label_selection_mode", "uses_review_form"]
+    __properties: ClassVar[List[str]] = ["reviewer_user_ids", "opted_out_assignee_user_ids", "created_at", "created_by", "updated_at", "updated_by", "name", "id", "display_name", "description", "assignees", "linked_simulation_ids", "linked_metric_ids", "project_type", "notifications", "project_rules", "enforced_collaboration", "allow_metric_skipping", "skippable_metric_ids", "batch_assignment_mode", "batch_size", "batch_allocation_order", "progress_included_assignees", "progress_excluded_assignees", "follow_up_round", "create_time", "update_time", "blind_labeling_shown_metric_ids", "linked_metric_count", "linked_simulation_count", "review_label_enabled", "review_label_input_mode", "review_label_options", "review_label_selection_mode", "uses_review_form"]
 
     @field_validator('batch_assignment_mode')
     def batch_assignment_mode_validate_enum(cls, value):
@@ -146,6 +148,7 @@ class CovalReviewsAPIReviewProjectResource(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
@@ -155,6 +158,7 @@ class CovalReviewsAPIReviewProjectResource(BaseModel):
             "updated_by",
             "progress_included_assignees",
             "progress_excluded_assignees",
+            "follow_up_round",
             "uses_review_form",
             "additional_properties",
         ])
@@ -164,6 +168,9 @@ class CovalReviewsAPIReviewProjectResource(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of follow_up_round
+        if self.follow_up_round:
+            _dict['follow_up_round'] = self.follow_up_round.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -218,6 +225,11 @@ class CovalReviewsAPIReviewProjectResource(BaseModel):
         # and model_fields_set contains the field
         if self.batch_allocation_order is None and "batch_allocation_order" in self.model_fields_set:
             _dict['batch_allocation_order'] = None
+
+        # set to None if follow_up_round (nullable) is None
+        # and model_fields_set contains the field
+        if self.follow_up_round is None and "follow_up_round" in self.model_fields_set:
+            _dict['follow_up_round'] = None
 
         # set to None if blind_labeling_shown_metric_ids (nullable) is None
         # and model_fields_set contains the field
@@ -275,6 +287,7 @@ class CovalReviewsAPIReviewProjectResource(BaseModel):
             "batch_allocation_order": obj.get("batch_allocation_order"),
             "progress_included_assignees": obj.get("progress_included_assignees"),
             "progress_excluded_assignees": obj.get("progress_excluded_assignees"),
+            "follow_up_round": CovalReviewsAPIReviewFollowUpRoundLink.from_dict(obj["follow_up_round"]) if obj.get("follow_up_round") is not None else None,
             "create_time": obj.get("create_time"),
             "update_time": obj.get("update_time"),
             "blind_labeling_shown_metric_ids": obj.get("blind_labeling_shown_metric_ids"),

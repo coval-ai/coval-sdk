@@ -136,7 +136,7 @@ export interface CovalPersonasAPIUpdatePersonaRequest {
      */
     voice_volume?: number | null;
     /**
-     * Voice speed multiplier accepted and stored from 0.25 to 2.0. Send null to clear an existing configured speed. The selected voice may enforce a narrower effective range or ignore speed changes.
+     * Voice speed multiplier accepted and stored from 0.25 to 2.0. Send null to clear an existing configured speed. Each voice applies the range it supports, which for most voices is narrower than the stored range (0.7-1.2 at the narrowest). A value outside the voice's range is stored and held to the nearest end of that range at run time, and some voices ignore speed. effective_voice_speed in the response is the speed the selected voice applies.
      * @type {number}
      * @memberof CovalPersonasAPIUpdatePersonaRequest
      */
@@ -173,6 +173,20 @@ export interface CovalPersonasAPIUpdatePersonaRequest {
      * @memberof CovalPersonasAPIUpdatePersonaRequest
      */
     interruption_instructions_enabled?: boolean | null;
+    /**
+     * Level the persona's voice to one loudness (about -20 LUFS) before voice_volume applies, and
+     * play built-in background sounds at a matched level (about -40 LUFS at the sound's default
+     * volume), so the same volume settings mean the same loudness for every voice and built-in
+     * sound. Some voices are also synthesized with less variation between utterances, which steadies
+     * their loudness and pace and makes their delivery less expressive. Custom background sounds and
+     * pre-recorded persona audio are not changed. When false, voice and sound-file levels are used as
+     * they are.
+     * null is ignored; send false to disable.
+     * 
+     * @type {boolean}
+     * @memberof CovalPersonasAPIUpdatePersonaRequest
+     */
+    loudness_normalization?: boolean | null;
     /**
      * Enable multilingual speech-to-text so callers speaking languages other than the primary language_code are still transcribed accurately. Send null to clear an existing override.
      * @type {boolean}
@@ -295,6 +309,7 @@ export function CovalPersonasAPIUpdatePersonaRequestFromJSONTyped(json: any, ign
         'conversation_initiation': json['conversation_initiation'] == null ? undefined : json['conversation_initiation'],
         'interruption_rate': json['interruption_rate'] == null ? undefined : json['interruption_rate'],
         'interruption_instructions_enabled': json['interruption_instructions_enabled'] == null ? undefined : json['interruption_instructions_enabled'],
+        'loudness_normalization': json['loudness_normalization'] == null ? undefined : json['loudness_normalization'],
         'multi_language_stt': json['multi_language_stt'] == null ? undefined : json['multi_language_stt'],
         'hold_music_timeout_seconds': json['hold_music_timeout_seconds'] == null ? undefined : json['hold_music_timeout_seconds'],
         'situate_speaker': json['situate_speaker'] == null ? undefined : json['situate_speaker'],
@@ -335,6 +350,7 @@ export function CovalPersonasAPIUpdatePersonaRequestToJSONTyped(value?: CovalPer
         'conversation_initiation': value['conversation_initiation'],
         'interruption_rate': value['interruption_rate'],
         'interruption_instructions_enabled': value['interruption_instructions_enabled'],
+        'loudness_normalization': value['loudness_normalization'],
         'multi_language_stt': value['multi_language_stt'],
         'hold_music_timeout_seconds': value['hold_music_timeout_seconds'],
         'situate_speaker': value['situate_speaker'],
