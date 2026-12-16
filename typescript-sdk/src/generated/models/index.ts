@@ -331,6 +331,8 @@ export * from './CovalOrganizationAPIUpdateCallerIdRequest.js';
 export * from './CovalOrganizationAPIUpdateConversationMetricsRequest.js';
 export * from './CovalPersonasAPIAudioDegradationConfig.js';
 export * from './CovalPersonasAPIBackgroundSoundResource.js';
+export * from './CovalPersonasAPIBackgroundVoiceConfig.js';
+export * from './CovalPersonasAPIBackgroundVoiceLineConfig.js';
 export * from './CovalPersonasAPICompleteBackgroundSoundResponse.js';
 export * from './CovalPersonasAPICreateBackgroundSoundRequest.js';
 export * from './CovalPersonasAPICreateBackgroundSoundResponse.js';

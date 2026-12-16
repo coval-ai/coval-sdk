@@ -23,6 +23,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, Stri
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from coval_sdk.models.coval_personas_api_audio_degradation_config import CovalPersonasAPIAudioDegradationConfig
+from coval_sdk.models.coval_personas_api_background_voice_config import CovalPersonasAPIBackgroundVoiceConfig
 from coval_sdk.models.coval_personas_api_multi_phone_config import CovalPersonasAPIMultiPhoneConfig
 from typing import Optional, Set
 from typing_extensions import Self
@@ -65,11 +66,12 @@ class CovalPersonasAPIPersonaResource(BaseModel):
     hold_music_timeout_seconds: Optional[Union[Annotated[float, Field(le=300, strict=True, ge=5)], Annotated[int, Field(le=300, strict=True, ge=5)]]] = Field(default=None, description="Disconnect after this many seconds of no speech (5-300). Used for hold music scenarios.")
     situate_speaker: Optional[StrictStr] = Field(default=None, description="Persona placement preset. - speakerphone-easy: User speaking from a distance from the microphone - speakerphone-hard: User speaking from a distance from the microphone in an acoustically challenging environment. ")
     audio_degradation: Optional[CovalPersonasAPIAudioDegradationConfig] = Field(default=None, description="Channel degradation preset applied to this persona, if any.")
+    background_voice: Optional[CovalPersonasAPIBackgroundVoiceConfig] = Field(default=None, description="Scripted background speakers on this persona, if any.")
     tags: Optional[List[StrictStr]] = Field(default=None, description="Tags associated with this persona")
     create_time: datetime = Field(description="Persona creation timestamp (ISO 8601)")
     update_time: Optional[datetime] = Field(default=None, description="Last update timestamp (ISO 8601)")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["created_at", "created_by", "updated_at", "updated_by", "silent_mode", "multi_phone_config", "initialization_parameters", "custom_persona_data", "voice", "custom_voice_id", "idle_checkin_seconds", "idle_checkin_texts", "idle_max_checkins_before_hangup", "resource_name", "id", "name", "persona_prompt", "voice_name", "language_code", "background_sound", "background_sound_volume", "voice_volume", "voice_speed", "effective_voice_speed", "wait_seconds", "conversation_initiation", "interruption_rate", "interruption_instructions_enabled", "loudness_normalization", "multi_language_stt", "hold_music_timeout_seconds", "situate_speaker", "audio_degradation", "tags", "create_time", "update_time"]
+    __properties: ClassVar[List[str]] = ["created_at", "created_by", "updated_at", "updated_by", "silent_mode", "multi_phone_config", "initialization_parameters", "custom_persona_data", "voice", "custom_voice_id", "idle_checkin_seconds", "idle_checkin_texts", "idle_max_checkins_before_hangup", "resource_name", "id", "name", "persona_prompt", "voice_name", "language_code", "background_sound", "background_sound_volume", "voice_volume", "voice_speed", "effective_voice_speed", "wait_seconds", "conversation_initiation", "interruption_rate", "interruption_instructions_enabled", "loudness_normalization", "multi_language_stt", "hold_music_timeout_seconds", "situate_speaker", "audio_degradation", "background_voice", "tags", "create_time", "update_time"]
 
     @field_validator('voice')
     def voice_validate_enum(cls, value):
@@ -181,6 +183,9 @@ class CovalPersonasAPIPersonaResource(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of audio_degradation
         if self.audio_degradation:
             _dict['audio_degradation'] = self.audio_degradation.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of background_voice
+        if self.background_voice:
+            _dict['background_voice'] = self.background_voice.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -321,6 +326,11 @@ class CovalPersonasAPIPersonaResource(BaseModel):
         if self.audio_degradation is None and "audio_degradation" in self.model_fields_set:
             _dict['audio_degradation'] = None
 
+        # set to None if background_voice (nullable) is None
+        # and model_fields_set contains the field
+        if self.background_voice is None and "background_voice" in self.model_fields_set:
+            _dict['background_voice'] = None
+
         # set to None if update_time (nullable) is None
         # and model_fields_set contains the field
         if self.update_time is None and "update_time" in self.model_fields_set:
@@ -371,6 +381,7 @@ class CovalPersonasAPIPersonaResource(BaseModel):
             "hold_music_timeout_seconds": obj.get("hold_music_timeout_seconds"),
             "situate_speaker": obj.get("situate_speaker"),
             "audio_degradation": CovalPersonasAPIAudioDegradationConfig.from_dict(obj["audio_degradation"]) if obj.get("audio_degradation") is not None else None,
+            "background_voice": CovalPersonasAPIBackgroundVoiceConfig.from_dict(obj["background_voice"]) if obj.get("background_voice") is not None else None,
             "tags": obj.get("tags"),
             "create_time": obj.get("create_time"),
             "update_time": obj.get("update_time")

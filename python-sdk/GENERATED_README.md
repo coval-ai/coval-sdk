@@ -685,6 +685,8 @@ Class | Method | HTTP request | Description
  - [CovalOrganizationAPIUpdateConversationMetricsRequest](docs/CovalOrganizationAPIUpdateConversationMetricsRequest.md)
  - [CovalPersonasAPIAudioDegradationConfig](docs/CovalPersonasAPIAudioDegradationConfig.md)
  - [CovalPersonasAPIBackgroundSoundResource](docs/CovalPersonasAPIBackgroundSoundResource.md)
+ - [CovalPersonasAPIBackgroundVoiceConfig](docs/CovalPersonasAPIBackgroundVoiceConfig.md)
+ - [CovalPersonasAPIBackgroundVoiceLineConfig](docs/CovalPersonasAPIBackgroundVoiceLineConfig.md)
  - [CovalPersonasAPICompleteBackgroundSoundResponse](docs/CovalPersonasAPICompleteBackgroundSoundResponse.md)
  - [CovalPersonasAPICreateBackgroundSoundRequest](docs/CovalPersonasAPICreateBackgroundSoundRequest.md)
  - [CovalPersonasAPICreateBackgroundSoundResponse](docs/CovalPersonasAPICreateBackgroundSoundResponse.md)

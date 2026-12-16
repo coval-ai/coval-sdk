@@ -20,6 +20,13 @@ import {
     CovalPersonasAPIMultiPhoneConfigToJSON,
     CovalPersonasAPIMultiPhoneConfigToJSONTyped,
 } from './CovalPersonasAPIMultiPhoneConfig.js';
+import type { CovalPersonasAPIBackgroundVoiceConfig } from './CovalPersonasAPIBackgroundVoiceConfig.js';
+import {
+    CovalPersonasAPIBackgroundVoiceConfigFromJSON,
+    CovalPersonasAPIBackgroundVoiceConfigFromJSONTyped,
+    CovalPersonasAPIBackgroundVoiceConfigToJSON,
+    CovalPersonasAPIBackgroundVoiceConfigToJSONTyped,
+} from './CovalPersonasAPIBackgroundVoiceConfig.js';
 import type { CovalPersonasAPIAudioDegradationConfig } from './CovalPersonasAPIAudioDegradationConfig.js';
 import {
     CovalPersonasAPIAudioDegradationConfigFromJSON,
@@ -216,6 +223,12 @@ export interface CovalPersonasAPICreatePersonaRequest {
      */
     audio_degradation?: CovalPersonasAPIAudioDegradationConfig | null;
     /**
+     * Scripted speech from one or two people near the caller, mixed under the persona's voice. Not played when silent_mode is true, like other persona audio settings.
+     * @type {CovalPersonasAPIBackgroundVoiceConfig}
+     * @memberof CovalPersonasAPICreatePersonaRequest
+     */
+    background_voice?: CovalPersonasAPIBackgroundVoiceConfig | null;
+    /**
      * Tags to associate with this persona. Null or omitted creates the persona with no tags. Pass [] for an empty tag list.
      * @type {Array<string>}
      * @memberof CovalPersonasAPICreatePersonaRequest
@@ -316,6 +329,7 @@ export function CovalPersonasAPICreatePersonaRequestFromJSONTyped(json: any, ign
         'hold_music_timeout_seconds': json['hold_music_timeout_seconds'] == null ? undefined : json['hold_music_timeout_seconds'],
         'situate_speaker': json['situate_speaker'] == null ? undefined : json['situate_speaker'],
         'audio_degradation': json['audio_degradation'] == null ? undefined : CovalPersonasAPIAudioDegradationConfigFromJSON(json['audio_degradation']),
+        'background_voice': json['background_voice'] == null ? undefined : CovalPersonasAPIBackgroundVoiceConfigFromJSON(json['background_voice']),
         'tags': json['tags'] == null ? undefined : json['tags'],
     };
 }
@@ -357,6 +371,7 @@ export function CovalPersonasAPICreatePersonaRequestToJSONTyped(value?: CovalPer
         'hold_music_timeout_seconds': value['hold_music_timeout_seconds'],
         'situate_speaker': value['situate_speaker'],
         'audio_degradation': CovalPersonasAPIAudioDegradationConfigToJSON(value['audio_degradation']),
+        'background_voice': CovalPersonasAPIBackgroundVoiceConfigToJSON(value['background_voice']),
         'tags': value['tags'],
     };
 }

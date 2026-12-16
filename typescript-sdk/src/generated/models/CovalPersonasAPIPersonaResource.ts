@@ -20,6 +20,13 @@ import {
     CovalPersonasAPIMultiPhoneConfigToJSON,
     CovalPersonasAPIMultiPhoneConfigToJSONTyped,
 } from './CovalPersonasAPIMultiPhoneConfig.js';
+import type { CovalPersonasAPIBackgroundVoiceConfig } from './CovalPersonasAPIBackgroundVoiceConfig.js';
+import {
+    CovalPersonasAPIBackgroundVoiceConfigFromJSON,
+    CovalPersonasAPIBackgroundVoiceConfigFromJSONTyped,
+    CovalPersonasAPIBackgroundVoiceConfigToJSON,
+    CovalPersonasAPIBackgroundVoiceConfigToJSONTyped,
+} from './CovalPersonasAPIBackgroundVoiceConfig.js';
 import type { CovalPersonasAPIAudioDegradationConfig } from './CovalPersonasAPIAudioDegradationConfig.js';
 import {
     CovalPersonasAPIAudioDegradationConfigFromJSON,
@@ -261,6 +268,12 @@ export interface CovalPersonasAPIPersonaResource {
      */
     audio_degradation?: CovalPersonasAPIAudioDegradationConfig | null;
     /**
+     * Scripted background speakers on this persona, if any.
+     * @type {CovalPersonasAPIBackgroundVoiceConfig}
+     * @memberof CovalPersonasAPIPersonaResource
+     */
+    background_voice?: CovalPersonasAPIBackgroundVoiceConfig | null;
+    /**
      * Tags associated with this persona
      * @type {Array<string>}
      * @memberof CovalPersonasAPIPersonaResource
@@ -385,6 +398,7 @@ export function CovalPersonasAPIPersonaResourceFromJSONTyped(json: any, ignoreDi
         'hold_music_timeout_seconds': json['hold_music_timeout_seconds'] == null ? undefined : json['hold_music_timeout_seconds'],
         'situate_speaker': json['situate_speaker'] == null ? undefined : json['situate_speaker'],
         'audio_degradation': json['audio_degradation'] == null ? undefined : CovalPersonasAPIAudioDegradationConfigFromJSON(json['audio_degradation']),
+        'background_voice': json['background_voice'] == null ? undefined : CovalPersonasAPIBackgroundVoiceConfigFromJSON(json['background_voice']),
         'tags': json['tags'] == null ? undefined : json['tags'],
         'create_time': (new Date(json['create_time'])),
         'update_time': json['update_time'] == null ? undefined : (new Date(json['update_time'])),
@@ -430,6 +444,7 @@ export function CovalPersonasAPIPersonaResourceToJSONTyped(value?: Omit<CovalPer
         'hold_music_timeout_seconds': value['hold_music_timeout_seconds'],
         'situate_speaker': value['situate_speaker'],
         'audio_degradation': CovalPersonasAPIAudioDegradationConfigToJSON(value['audio_degradation']),
+        'background_voice': CovalPersonasAPIBackgroundVoiceConfigToJSON(value['background_voice']),
         'tags': value['tags'],
         'create_time': value['create_time'].toISOString(),
         'update_time': value['update_time'] == null ? value['update_time'] : value['update_time'].toISOString(),
