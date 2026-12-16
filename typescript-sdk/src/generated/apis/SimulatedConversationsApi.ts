@@ -68,6 +68,11 @@ import {
     ListSimulatedConversations200ResponseFromJSON,
     ListSimulatedConversations200ResponseToJSON,
 } from '../models/ListSimulatedConversations200Response.js';
+import {
+    type ResimulateSimulatedConversation402Response,
+    ResimulateSimulatedConversation402ResponseFromJSON,
+    ResimulateSimulatedConversation402ResponseToJSON,
+} from '../models/ResimulateSimulatedConversation402Response.js';
 
 export interface DeleteSimulatedConversationRequest {
     simulationId: string;
@@ -322,7 +327,7 @@ export interface SimulatedConversationsApiInterface {
     resimulateSimulatedConversationRequestOpts(requestParameters: ResimulateSimulatedConversationRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Rerun one simulated conversation in place after the conversation and its parent run have finished. The new result replaces the previous result under the same simulation ID. Changes to the agent, persona, or test case can affect the rerun. 
+     * Rerun one simulated conversation in place after the conversation and its parent run have finished. The new result replaces the previous result under the same simulation ID. Changes to the agent, persona, or test case can affect the rerun. Reruns require the same usage admission as new simulations. A quota refusal returns 402 without queueing work; temporarily unavailable paid-spending evidence returns 503. 
      * @summary Rerun a simulation
      * @param {string} simulationId The simulation ID to rerun
      * @param {object} [body] 
@@ -333,7 +338,7 @@ export interface SimulatedConversationsApiInterface {
     resimulateSimulatedConversationRaw(requestParameters: ResimulateSimulatedConversationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalSimulatedConversationsAPIResimulateSimulatedConversationResponse>>;
 
     /**
-     * Rerun one simulated conversation in place after the conversation and its parent run have finished. The new result replaces the previous result under the same simulation ID. Changes to the agent, persona, or test case can affect the rerun. 
+     * Rerun one simulated conversation in place after the conversation and its parent run have finished. The new result replaces the previous result under the same simulation ID. Changes to the agent, persona, or test case can affect the rerun. Reruns require the same usage admission as new simulations. A quota refusal returns 402 without queueing work; temporarily unavailable paid-spending evidence returns 503. 
      * Rerun a simulation
      */
     resimulateSimulatedConversation(requestParameters: ResimulateSimulatedConversationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalSimulatedConversationsAPIResimulateSimulatedConversationResponse>;
@@ -805,7 +810,7 @@ export class SimulatedConversationsApi extends runtime.BaseAPI implements Simula
     }
 
     /**
-     * Rerun one simulated conversation in place after the conversation and its parent run have finished. The new result replaces the previous result under the same simulation ID. Changes to the agent, persona, or test case can affect the rerun. 
+     * Rerun one simulated conversation in place after the conversation and its parent run have finished. The new result replaces the previous result under the same simulation ID. Changes to the agent, persona, or test case can affect the rerun. Reruns require the same usage admission as new simulations. A quota refusal returns 402 without queueing work; temporarily unavailable paid-spending evidence returns 503. 
      * Rerun a simulation
      */
     async resimulateSimulatedConversationRaw(requestParameters: ResimulateSimulatedConversationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalSimulatedConversationsAPIResimulateSimulatedConversationResponse>> {
@@ -816,7 +821,7 @@ export class SimulatedConversationsApi extends runtime.BaseAPI implements Simula
     }
 
     /**
-     * Rerun one simulated conversation in place after the conversation and its parent run have finished. The new result replaces the previous result under the same simulation ID. Changes to the agent, persona, or test case can affect the rerun. 
+     * Rerun one simulated conversation in place after the conversation and its parent run have finished. The new result replaces the previous result under the same simulation ID. Changes to the agent, persona, or test case can affect the rerun. Reruns require the same usage admission as new simulations. A quota refusal returns 402 without queueing work; temporarily unavailable paid-spending evidence returns 503. 
      * Rerun a simulation
      */
     async resimulateSimulatedConversation(requestParameters: ResimulateSimulatedConversationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalSimulatedConversationsAPIResimulateSimulatedConversationResponse> {

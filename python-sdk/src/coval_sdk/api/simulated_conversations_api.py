@@ -2202,7 +2202,7 @@ class SimulatedConversationsApi:
     ) -> CovalSimulatedConversationsAPIResimulateSimulatedConversationResponse:
         """Rerun a simulation
 
-        Rerun one simulated conversation in place after the conversation and its parent run have finished. The new result replaces the previous result under the same simulation ID. Changes to the agent, persona, or test case can affect the rerun. 
+        Rerun one simulated conversation in place after the conversation and its parent run have finished. The new result replaces the previous result under the same simulation ID. Changes to the agent, persona, or test case can affect the rerun. Reruns require the same usage admission as new simulations. A quota refusal returns 402 without queueing work; temporarily unavailable paid-spending evidence returns 503. 
 
         :param simulation_id: The simulation ID to rerun (required)
         :type simulation_id: str
@@ -2242,6 +2242,7 @@ class SimulatedConversationsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CovalSimulatedConversationsAPIResimulateSimulatedConversationResponse",
             '401': "CovalSimulatedConversationsAPIErrorResponse",
+            '402': "ResimulateSimulatedConversation402Response",
             '404': "CovalSimulatedConversationsAPIErrorResponse",
             '412': "CovalSimulatedConversationsAPIErrorResponse",
             '500': "CovalSimulatedConversationsAPIErrorResponse",
@@ -2278,7 +2279,7 @@ class SimulatedConversationsApi:
     ) -> ApiResponse[CovalSimulatedConversationsAPIResimulateSimulatedConversationResponse]:
         """Rerun a simulation
 
-        Rerun one simulated conversation in place after the conversation and its parent run have finished. The new result replaces the previous result under the same simulation ID. Changes to the agent, persona, or test case can affect the rerun. 
+        Rerun one simulated conversation in place after the conversation and its parent run have finished. The new result replaces the previous result under the same simulation ID. Changes to the agent, persona, or test case can affect the rerun. Reruns require the same usage admission as new simulations. A quota refusal returns 402 without queueing work; temporarily unavailable paid-spending evidence returns 503. 
 
         :param simulation_id: The simulation ID to rerun (required)
         :type simulation_id: str
@@ -2318,6 +2319,7 @@ class SimulatedConversationsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CovalSimulatedConversationsAPIResimulateSimulatedConversationResponse",
             '401': "CovalSimulatedConversationsAPIErrorResponse",
+            '402': "ResimulateSimulatedConversation402Response",
             '404': "CovalSimulatedConversationsAPIErrorResponse",
             '412': "CovalSimulatedConversationsAPIErrorResponse",
             '500': "CovalSimulatedConversationsAPIErrorResponse",
@@ -2354,7 +2356,7 @@ class SimulatedConversationsApi:
     ) -> RESTResponseType:
         """Rerun a simulation
 
-        Rerun one simulated conversation in place after the conversation and its parent run have finished. The new result replaces the previous result under the same simulation ID. Changes to the agent, persona, or test case can affect the rerun. 
+        Rerun one simulated conversation in place after the conversation and its parent run have finished. The new result replaces the previous result under the same simulation ID. Changes to the agent, persona, or test case can affect the rerun. Reruns require the same usage admission as new simulations. A quota refusal returns 402 without queueing work; temporarily unavailable paid-spending evidence returns 503. 
 
         :param simulation_id: The simulation ID to rerun (required)
         :type simulation_id: str
@@ -2394,6 +2396,7 @@ class SimulatedConversationsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CovalSimulatedConversationsAPIResimulateSimulatedConversationResponse",
             '401': "CovalSimulatedConversationsAPIErrorResponse",
+            '402': "ResimulateSimulatedConversation402Response",
             '404': "CovalSimulatedConversationsAPIErrorResponse",
             '412': "CovalSimulatedConversationsAPIErrorResponse",
             '500': "CovalSimulatedConversationsAPIErrorResponse",
