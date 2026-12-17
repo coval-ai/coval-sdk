@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
@@ -29,9 +29,10 @@ class CovalPersonasAPIBackgroundVoiceLineConfig(BaseModel):
     """
     One scripted background line.
     """ # noqa: E501
-    speaker: Optional[Annotated[int, Field(le=1, strict=True, ge=0)]] = Field(default=0, description="Index into voice_ids. 0 for the first voice, 1 for the second.")
+    speaker: Optional[Annotated[int, Field(le=3, strict=True, ge=0)]] = Field(default=0, description="Index into voice_ids. 0 for the first voice, 1 for the second, and so on.")
     text: Annotated[str, Field(min_length=1, strict=True, max_length=300)] = Field(description="What the background speaker says; must contain non-whitespace text. Bracketed tags such as [excited] set the delivery.")
-    __properties: ClassVar[List[str]] = ["speaker", "text"]
+    pause_before: Optional[StrictBool] = Field(default=None, description="Start a new exchange, so a silence comes before this line instead of it following the previous one.")
+    __properties: ClassVar[List[str]] = ["speaker", "text", "pause_before"]
 
     @field_validator('text')
     def text_validate_regular_expression(cls, value):
@@ -82,6 +83,11 @@ class CovalPersonasAPIBackgroundVoiceLineConfig(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if pause_before (nullable) is None
+        # and model_fields_set contains the field
+        if self.pause_before is None and "pause_before" in self.model_fields_set:
+            _dict['pause_before'] = None
+
         return _dict
 
     @classmethod
@@ -95,7 +101,8 @@ class CovalPersonasAPIBackgroundVoiceLineConfig(BaseModel):
 
         _obj = cls.model_validate({
             "speaker": obj.get("speaker") if obj.get("speaker") is not None else 0,
-            "text": obj.get("text")
+            "text": obj.get("text"),
+            "pause_before": obj.get("pause_before")
         })
         return _obj
 

@@ -177,6 +177,15 @@ export interface CovalPersonasAPICreatePersonaRequest {
      * @type {boolean}
      * @memberof CovalPersonasAPICreatePersonaRequest
      */
+    smart_interruptions_enabled?: boolean | null;
+    /**
+     * Deprecated name for smart_interruptions_enabled. Accepted on requests and never
+     * returned. A request that sends both fields with different values is rejected.
+     * 
+     * @type {boolean}
+     * @memberof CovalPersonasAPICreatePersonaRequest
+     * @deprecated
+     */
     interruption_instructions_enabled?: boolean | null;
     /**
      * Level the persona's voice to one loudness (about -20 LUFS) before voice_volume applies, and
@@ -223,7 +232,7 @@ export interface CovalPersonasAPICreatePersonaRequest {
      */
     audio_degradation?: CovalPersonasAPIAudioDegradationConfig | null;
     /**
-     * Scripted speech from one or two people near the caller, mixed under the persona's voice. Not played when silent_mode is true, like other persona audio settings.
+     * Scripted speech from one to four people near the caller, mixed under the persona's voice. Not played when silent_mode is true, like other persona audio settings.
      * @type {CovalPersonasAPIBackgroundVoiceConfig}
      * @memberof CovalPersonasAPICreatePersonaRequest
      */
@@ -323,6 +332,7 @@ export function CovalPersonasAPICreatePersonaRequestFromJSONTyped(json: any, ign
         'wait_seconds': json['wait_seconds'] == null ? undefined : json['wait_seconds'],
         'conversation_initiation': json['conversation_initiation'] == null ? undefined : json['conversation_initiation'],
         'interruption_rate': json['interruption_rate'] == null ? undefined : json['interruption_rate'],
+        'smart_interruptions_enabled': json['smart_interruptions_enabled'] == null ? undefined : json['smart_interruptions_enabled'],
         'interruption_instructions_enabled': json['interruption_instructions_enabled'] == null ? undefined : json['interruption_instructions_enabled'],
         'loudness_normalization': json['loudness_normalization'] == null ? undefined : json['loudness_normalization'],
         'multi_language_stt': json['multi_language_stt'] == null ? undefined : json['multi_language_stt'],
@@ -365,6 +375,7 @@ export function CovalPersonasAPICreatePersonaRequestToJSONTyped(value?: CovalPer
         'wait_seconds': value['wait_seconds'],
         'conversation_initiation': value['conversation_initiation'],
         'interruption_rate': value['interruption_rate'],
+        'smart_interruptions_enabled': value['smart_interruptions_enabled'],
         'interruption_instructions_enabled': value['interruption_instructions_enabled'],
         'loudness_normalization': value['loudness_normalization'],
         'multi_language_stt': value['multi_language_stt'],

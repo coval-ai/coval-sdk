@@ -22,9 +22,10 @@ import {
 } from './CovalPersonasAPIBackgroundVoiceLineConfig.js';
 
 /**
- * Scripted speech from one or two people near the caller (a passenger, kids in the back seat,
+ * Scripted speech from one to four people near the caller (a passenger, kids in the back seat,
  * a TV), mixed under the persona's voice and repeated through the call. Tests whether the
- * agent ignores speech that is not meant for it. Requires the background voice feature for
+ * agent ignores speech that is not meant for it. With activity set, the script's exchanges are
+ * spread over a scene of about five minutes so the speakers talk for that activity's share of it. Requires the background voice feature for
  * your organization; a run fails if the feature is off or the script cannot be rendered.
  * 
  * @export
@@ -32,7 +33,7 @@ import {
  */
 export interface CovalPersonasAPIBackgroundVoiceConfig {
     /**
-     * One or two Gradium voices, as a Coval voice name backed by Gradium (for example harper) or a Gradium voice id.
+     * One to four Gradium voices, as a Coval voice name backed by Gradium (for example harper) or a Gradium voice id.
      * @type {Array<string>}
      * @memberof CovalPersonasAPIBackgroundVoiceConfig
      */
@@ -62,11 +63,29 @@ export interface CovalPersonasAPIBackgroundVoiceConfig {
      */
     delay_seconds?: number | null;
     /**
-     * Silence after the last line before the script repeats. Defaults to 15.
+     * Silence after each exchange when activity is not set. Defaults to 15.
      * @type {number}
      * @memberof CovalPersonasAPIBackgroundVoiceConfig
      */
     gap_seconds?: number | null;
+    /**
+     * How much the background speakers talk over a five-minute scene. quiet is now and then, medium is regular chatter, busy is nearly constant. Leave unset to use gap_seconds instead.
+     * @type {CovalPersonasAPIBackgroundVoiceConfigActivityEnum}
+     * @memberof CovalPersonasAPIBackgroundVoiceConfig
+     */
+    activity?: CovalPersonasAPIBackgroundVoiceConfigActivityEnum | null;
+    /**
+     * Display name for each voice, shown with its lines in the transcript. Defaults to the voice name.
+     * @type {Array<string>}
+     * @memberof CovalPersonasAPIBackgroundVoiceConfig
+     */
+    speaker_names?: Array<string> | null;
+    /**
+     * The scene in your own words. Stored for reference; the script is what plays.
+     * @type {string}
+     * @memberof CovalPersonasAPIBackgroundVoiceConfig
+     */
+    description?: string | null;
 }
 
 
@@ -78,6 +97,16 @@ export const CovalPersonasAPIBackgroundVoiceConfigSourceEnum = {
     Tv: 'tv'
 } as const;
 export type CovalPersonasAPIBackgroundVoiceConfigSourceEnum = typeof CovalPersonasAPIBackgroundVoiceConfigSourceEnum[keyof typeof CovalPersonasAPIBackgroundVoiceConfigSourceEnum];
+
+/**
+ * @export
+ */
+export const CovalPersonasAPIBackgroundVoiceConfigActivityEnum = {
+    Quiet: 'quiet',
+    Medium: 'medium',
+    Busy: 'busy'
+} as const;
+export type CovalPersonasAPIBackgroundVoiceConfigActivityEnum = typeof CovalPersonasAPIBackgroundVoiceConfigActivityEnum[keyof typeof CovalPersonasAPIBackgroundVoiceConfigActivityEnum];
 
 
 /**
@@ -105,6 +134,9 @@ export function CovalPersonasAPIBackgroundVoiceConfigFromJSONTyped(json: any, ig
         'source': json['source'] == null ? undefined : json['source'],
         'delay_seconds': json['delay_seconds'] == null ? undefined : json['delay_seconds'],
         'gap_seconds': json['gap_seconds'] == null ? undefined : json['gap_seconds'],
+        'activity': json['activity'] == null ? undefined : json['activity'],
+        'speaker_names': json['speaker_names'] == null ? undefined : json['speaker_names'],
+        'description': json['description'] == null ? undefined : json['description'],
     };
 }
 
@@ -125,6 +157,9 @@ export function CovalPersonasAPIBackgroundVoiceConfigToJSONTyped(value?: CovalPe
         'source': value['source'],
         'delay_seconds': value['delay_seconds'],
         'gap_seconds': value['gap_seconds'],
+        'activity': value['activity'],
+        'speaker_names': value['speaker_names'],
+        'description': value['description'],
     };
 }
 

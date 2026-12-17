@@ -60,7 +60,7 @@ class CovalPersonasAPIPersonaResource(BaseModel):
     wait_seconds: Optional[Union[Annotated[float, Field(le=2, strict=True, ge=0.1)], Annotated[int, Field(le=2, strict=True, ge=1)]]] = Field(default=None, description="Response delay in seconds")
     conversation_initiation: Optional[StrictStr] = Field(default=None, description="Who initiates the conversation")
     interruption_rate: Optional[StrictStr] = Field(default='NONE', description="How often the persona interrupts the agent. While the agent is speaking, the persona forces a new turn once about 90 seconds (LOW), 45 seconds (MEDIUM), or 30 seconds (HIGH) have passed since the call started or since its last interruption. NONE never interrupts. This is a timer, not a semantic barge-in. ")
-    interruption_instructions_enabled: Optional[StrictBool] = Field(default=False, description="Enable Smart Interruptions for this persona in scenario-based voice tests. Describe when the persona should interrupt in the test-case prompt. ")
+    smart_interruptions_enabled: Optional[StrictBool] = Field(default=False, description="Enable Smart Interruptions for this persona in scenario-based voice tests. Describe when the persona should interrupt in the test-case prompt. ")
     loudness_normalization: Optional[StrictBool] = Field(default=False, description="Level the persona's voice to one loudness (about -20 LUFS) before voice_volume applies, and play built-in background sounds at a matched level (about -40 LUFS at the sound's default volume), so the same volume settings mean the same loudness for every voice and built-in sound. Some voices are also synthesized with less variation between utterances, which steadies their loudness and pace and makes their delivery less expressive. Custom background sounds and pre-recorded persona audio are not changed. When false, voice and sound-file levels are used as they are. ")
     multi_language_stt: Optional[StrictBool] = Field(default=None, description="Enable multilingual speech-to-text so callers speaking languages other than the primary language_code are still transcribed accurately. Useful for personas simulating callers in bilingual regions or contact centers that serve diverse populations. ")
     hold_music_timeout_seconds: Optional[Union[Annotated[float, Field(le=300, strict=True, ge=5)], Annotated[int, Field(le=300, strict=True, ge=5)]]] = Field(default=None, description="Disconnect after this many seconds of no speech (5-300). Used for hold music scenarios.")
@@ -71,7 +71,7 @@ class CovalPersonasAPIPersonaResource(BaseModel):
     create_time: datetime = Field(description="Persona creation timestamp (ISO 8601)")
     update_time: Optional[datetime] = Field(default=None, description="Last update timestamp (ISO 8601)")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["created_at", "created_by", "updated_at", "updated_by", "silent_mode", "multi_phone_config", "initialization_parameters", "custom_persona_data", "voice", "custom_voice_id", "idle_checkin_seconds", "idle_checkin_texts", "idle_max_checkins_before_hangup", "resource_name", "id", "name", "persona_prompt", "voice_name", "language_code", "background_sound", "background_sound_volume", "voice_volume", "voice_speed", "effective_voice_speed", "wait_seconds", "conversation_initiation", "interruption_rate", "interruption_instructions_enabled", "loudness_normalization", "multi_language_stt", "hold_music_timeout_seconds", "situate_speaker", "audio_degradation", "background_voice", "tags", "create_time", "update_time"]
+    __properties: ClassVar[List[str]] = ["created_at", "created_by", "updated_at", "updated_by", "silent_mode", "multi_phone_config", "initialization_parameters", "custom_persona_data", "voice", "custom_voice_id", "idle_checkin_seconds", "idle_checkin_texts", "idle_max_checkins_before_hangup", "resource_name", "id", "name", "persona_prompt", "voice_name", "language_code", "background_sound", "background_sound_volume", "voice_volume", "voice_speed", "effective_voice_speed", "wait_seconds", "conversation_initiation", "interruption_rate", "smart_interruptions_enabled", "loudness_normalization", "multi_language_stt", "hold_music_timeout_seconds", "situate_speaker", "audio_degradation", "background_voice", "tags", "create_time", "update_time"]
 
     @field_validator('voice')
     def voice_validate_enum(cls, value):
@@ -375,7 +375,7 @@ class CovalPersonasAPIPersonaResource(BaseModel):
             "wait_seconds": obj.get("wait_seconds"),
             "conversation_initiation": obj.get("conversation_initiation"),
             "interruption_rate": obj.get("interruption_rate") if obj.get("interruption_rate") is not None else 'NONE',
-            "interruption_instructions_enabled": obj.get("interruption_instructions_enabled") if obj.get("interruption_instructions_enabled") is not None else False,
+            "smart_interruptions_enabled": obj.get("smart_interruptions_enabled") if obj.get("smart_interruptions_enabled") is not None else False,
             "loudness_normalization": obj.get("loudness_normalization") if obj.get("loudness_normalization") is not None else False,
             "multi_language_stt": obj.get("multi_language_stt"),
             "hold_music_timeout_seconds": obj.get("hold_music_timeout_seconds"),

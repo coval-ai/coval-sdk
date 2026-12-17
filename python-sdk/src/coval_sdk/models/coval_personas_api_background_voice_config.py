@@ -28,15 +28,18 @@ from pydantic_core import to_jsonable_python
 
 class CovalPersonasAPIBackgroundVoiceConfig(BaseModel):
     """
-    Scripted speech from one or two people near the caller (a passenger, kids in the back seat, a TV), mixed under the persona's voice and repeated through the call. Tests whether the agent ignores speech that is not meant for it. Requires the background voice feature for your organization; a run fails if the feature is off or the script cannot be rendered. 
+    Scripted speech from one to four people near the caller (a passenger, kids in the back seat, a TV), mixed under the persona's voice and repeated through the call. Tests whether the agent ignores speech that is not meant for it. With activity set, the script's exchanges are spread over a scene of about five minutes so the speakers talk for that activity's share of it. Requires the background voice feature for your organization; a run fails if the feature is off or the script cannot be rendered. 
     """ # noqa: E501
-    voice_ids: Annotated[List[Annotated[str, Field(min_length=1, strict=True, max_length=64)]], Field(min_length=1, max_length=2)] = Field(description="One or two Gradium voices, as a Coval voice name backed by Gradium (for example harper) or a Gradium voice id.")
-    lines: Annotated[List[CovalPersonasAPIBackgroundVoiceLineConfig], Field(min_length=1, max_length=20)] = Field(description="The script, spoken in order.")
+    voice_ids: Annotated[List[Annotated[str, Field(min_length=1, strict=True, max_length=64)]], Field(min_length=1, max_length=4)] = Field(description="One to four Gradium voices, as a Coval voice name backed by Gradium (for example harper) or a Gradium voice id.")
+    lines: Annotated[List[CovalPersonasAPIBackgroundVoiceLineConfig], Field(min_length=1, max_length=120)] = Field(description="The script, spoken in order.")
     level_db: Optional[Union[Annotated[float, Field(le=0, strict=True, ge=-40)], Annotated[int, Field(le=0, strict=True, ge=-40)]]] = Field(default=None, description="Loudness relative to the persona's voice, in dB. Defaults to -15.")
     source: Optional[StrictStr] = Field(default=None, description="room for a person nearby (default), tv for speech from a TV or radio speaker.")
     delay_seconds: Optional[Union[Annotated[float, Field(le=120, strict=True, ge=0)], Annotated[int, Field(le=120, strict=True, ge=0)]]] = Field(default=None, description="Silence before the first line of each loop. Defaults to 5.")
-    gap_seconds: Optional[Union[Annotated[float, Field(le=120, strict=True, ge=0)], Annotated[int, Field(le=120, strict=True, ge=0)]]] = Field(default=None, description="Silence after the last line before the script repeats. Defaults to 15.")
-    __properties: ClassVar[List[str]] = ["voice_ids", "lines", "level_db", "source", "delay_seconds", "gap_seconds"]
+    gap_seconds: Optional[Union[Annotated[float, Field(le=120, strict=True, ge=0)], Annotated[int, Field(le=120, strict=True, ge=0)]]] = Field(default=None, description="Silence after each exchange when activity is not set. Defaults to 15.")
+    activity: Optional[StrictStr] = Field(default=None, description="How much the background speakers talk over a five-minute scene. quiet is now and then, medium is regular chatter, busy is nearly constant. Leave unset to use gap_seconds instead.")
+    speaker_names: Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=40)]], Field(max_length=4)]] = Field(default=None, description="Display name for each voice, shown with its lines in the transcript. Defaults to the voice name.")
+    description: Optional[Annotated[str, Field(strict=True, max_length=1000)]] = Field(default=None, description="The scene in your own words. Stored for reference; the script is what plays.")
+    __properties: ClassVar[List[str]] = ["voice_ids", "lines", "level_db", "source", "delay_seconds", "gap_seconds", "activity", "speaker_names", "description"]
 
     @field_validator('source')
     def source_validate_enum(cls, value):
@@ -46,6 +49,16 @@ class CovalPersonasAPIBackgroundVoiceConfig(BaseModel):
 
         if value not in set(['room', 'tv']):
             raise ValueError("must be one of enum values ('room', 'tv')")
+        return value
+
+    @field_validator('activity')
+    def activity_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['quiet', 'medium', 'busy']):
+            raise ValueError("must be one of enum values ('quiet', 'medium', 'busy')")
         return value
 
     model_config = ConfigDict(
@@ -114,6 +127,21 @@ class CovalPersonasAPIBackgroundVoiceConfig(BaseModel):
         if self.gap_seconds is None and "gap_seconds" in self.model_fields_set:
             _dict['gap_seconds'] = None
 
+        # set to None if activity (nullable) is None
+        # and model_fields_set contains the field
+        if self.activity is None and "activity" in self.model_fields_set:
+            _dict['activity'] = None
+
+        # set to None if speaker_names (nullable) is None
+        # and model_fields_set contains the field
+        if self.speaker_names is None and "speaker_names" in self.model_fields_set:
+            _dict['speaker_names'] = None
+
+        # set to None if description (nullable) is None
+        # and model_fields_set contains the field
+        if self.description is None and "description" in self.model_fields_set:
+            _dict['description'] = None
+
         return _dict
 
     @classmethod
@@ -131,7 +159,10 @@ class CovalPersonasAPIBackgroundVoiceConfig(BaseModel):
             "level_db": obj.get("level_db"),
             "source": obj.get("source"),
             "delay_seconds": obj.get("delay_seconds"),
-            "gap_seconds": obj.get("gap_seconds")
+            "gap_seconds": obj.get("gap_seconds"),
+            "activity": obj.get("activity"),
+            "speaker_names": obj.get("speaker_names"),
+            "description": obj.get("description")
         })
         return _obj
 

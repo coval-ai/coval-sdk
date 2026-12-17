@@ -20,7 +20,7 @@ import { mapValues } from '../runtime.js';
  */
 export interface CovalPersonasAPIBackgroundVoiceLineConfig {
     /**
-     * Index into voice_ids. 0 for the first voice, 1 for the second.
+     * Index into voice_ids. 0 for the first voice, 1 for the second, and so on.
      * @type {number}
      * @memberof CovalPersonasAPIBackgroundVoiceLineConfig
      */
@@ -31,6 +31,12 @@ export interface CovalPersonasAPIBackgroundVoiceLineConfig {
      * @memberof CovalPersonasAPIBackgroundVoiceLineConfig
      */
     text: string;
+    /**
+     * Start a new exchange, so a silence comes before this line instead of it following the previous one.
+     * @type {boolean}
+     * @memberof CovalPersonasAPIBackgroundVoiceLineConfig
+     */
+    pause_before?: boolean | null;
 }
 
 /**
@@ -53,6 +59,7 @@ export function CovalPersonasAPIBackgroundVoiceLineConfigFromJSONTyped(json: any
         
         'speaker': json['speaker'] == null ? undefined : json['speaker'],
         'text': json['text'],
+        'pause_before': json['pause_before'] == null ? undefined : json['pause_before'],
     };
 }
 
@@ -69,6 +76,7 @@ export function CovalPersonasAPIBackgroundVoiceLineConfigToJSONTyped(value?: Cov
         
         'speaker': value['speaker'],
         'text': value['text'],
+        'pause_before': value['pause_before'],
     };
 }
 
