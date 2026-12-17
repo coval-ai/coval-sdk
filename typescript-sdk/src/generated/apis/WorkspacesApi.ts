@@ -195,7 +195,7 @@ export interface WorkspacesApiInterface {
     updateWorkspaceRequestOpts(requestParameters: UpdateWorkspaceRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Update the display name of a workspace. Default workspaces cannot be updated.
+     * Rename a workspace, including the default workspace. The ID, slug, type, and data access stay the same.
      * @summary Update workspace
      * @param {string} workspaceId Workspace resource ID
      * @param {CovalWorkspacesAPIUpdateWorkspaceRequest} covalWorkspacesAPIUpdateWorkspaceRequest 
@@ -206,7 +206,7 @@ export interface WorkspacesApiInterface {
     updateWorkspaceRaw(requestParameters: UpdateWorkspaceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalWorkspacesAPIWorkspaceResponse>>;
 
     /**
-     * Update the display name of a workspace. Default workspaces cannot be updated.
+     * Rename a workspace, including the default workspace. The ID, slug, type, and data access stay the same.
      * Update workspace
      */
     updateWorkspace(requestParameters: UpdateWorkspaceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalWorkspacesAPIWorkspaceResponse>;
@@ -509,7 +509,7 @@ export class WorkspacesApi extends runtime.BaseAPI implements WorkspacesApiInter
     }
 
     /**
-     * Update the display name of a workspace. Default workspaces cannot be updated.
+     * Rename a workspace, including the default workspace. The ID, slug, type, and data access stay the same.
      * Update workspace
      */
     async updateWorkspaceRaw(requestParameters: UpdateWorkspaceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalWorkspacesAPIWorkspaceResponse>> {
@@ -520,7 +520,7 @@ export class WorkspacesApi extends runtime.BaseAPI implements WorkspacesApiInter
     }
 
     /**
-     * Update the display name of a workspace. Default workspaces cannot be updated.
+     * Rename a workspace, including the default workspace. The ID, slug, type, and data access stay the same.
      * Update workspace
      */
     async updateWorkspace(requestParameters: UpdateWorkspaceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalWorkspacesAPIWorkspaceResponse> {

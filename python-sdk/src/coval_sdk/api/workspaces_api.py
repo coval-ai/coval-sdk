@@ -1445,7 +1445,7 @@ class WorkspacesApi:
     ) -> CovalWorkspacesAPIWorkspaceResponse:
         """Update workspace
 
-        Update the display name of a workspace. Default workspaces cannot be updated.
+        Rename a workspace, including the default workspace. The ID, slug, type, and data access stay the same.
 
         :param workspace_id: Workspace resource ID (required)
         :type workspace_id: str
@@ -1523,7 +1523,7 @@ class WorkspacesApi:
     ) -> ApiResponse[CovalWorkspacesAPIWorkspaceResponse]:
         """Update workspace
 
-        Update the display name of a workspace. Default workspaces cannot be updated.
+        Rename a workspace, including the default workspace. The ID, slug, type, and data access stay the same.
 
         :param workspace_id: Workspace resource ID (required)
         :type workspace_id: str
@@ -1601,7 +1601,7 @@ class WorkspacesApi:
     ) -> RESTResponseType:
         """Update workspace
 
-        Update the display name of a workspace. Default workspaces cannot be updated.
+        Rename a workspace, including the default workspace. The ID, slug, type, and data access stay the same.
 
         :param workspace_id: Workspace resource ID (required)
         :type workspace_id: str
