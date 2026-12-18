@@ -79,7 +79,7 @@ export interface APIKeysApiInterface {
     createApiKeyRequestOpts(requestParameters: CreateApiKeyRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Create a key with a fixed workspace role. An ADMIN key can create either role and assign active custom workspaces to a MEMBER key. A MEMBER key can create only MEMBER keys with DEFAULT access. Existing unscoped keys can also create only MEMBER keys with DEFAULT access. While workspace issuance is disabled, omitting role and workspace_ids preserves legacy unscoped access instead, except that an enforced MEMBER key cannot create keys until scoped issuance is enabled. Key type and permission scopes apply independently of the workspace role. The full key value is only returned once in this response. 
+     * Create a key bound to one active workspace in your organization. Supply `scope: WORKSPACE` and that workspace\'s `workspace_id`. Authenticate with an organization key that has `api-keys:write`. Use Settings as an organization admin to create organization keys. The returned key can use its bound workspace without a workspace header. A different workspace is denied, including Default when a custom workspace is bound. A workspace key can call API v1 operations that enforce its workspace boundary and that its endpoint permissions allow. Operations outside that boundary return HTTP 403. Use an organization key with the relevant permissions for organization-level operations such as workspace creation, key management, provider inventories, and Slack integration. The full key value appears only in this response. Existing customer keys can omit scope, role, and assignments. This issues a legacy key while scoped issuance is disabled and a Default workspace key once scoped issuance is enabled. Their existing endpoint permissions still apply. 
      * @summary Create API key
      * @param {CovalAPIKeysAPICreateApiKeyRequest} covalAPIKeysAPICreateApiKeyRequest 
      * @param {*} [options] Override http request option.
@@ -89,7 +89,7 @@ export interface APIKeysApiInterface {
     createApiKeyRaw(requestParameters: CreateApiKeyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalAPIKeysAPICreateApiKeyResponse>>;
 
     /**
-     * Create a key with a fixed workspace role. An ADMIN key can create either role and assign active custom workspaces to a MEMBER key. A MEMBER key can create only MEMBER keys with DEFAULT access. Existing unscoped keys can also create only MEMBER keys with DEFAULT access. While workspace issuance is disabled, omitting role and workspace_ids preserves legacy unscoped access instead, except that an enforced MEMBER key cannot create keys until scoped issuance is enabled. Key type and permission scopes apply independently of the workspace role. The full key value is only returned once in this response. 
+     * Create a key bound to one active workspace in your organization. Supply `scope: WORKSPACE` and that workspace\'s `workspace_id`. Authenticate with an organization key that has `api-keys:write`. Use Settings as an organization admin to create organization keys. The returned key can use its bound workspace without a workspace header. A different workspace is denied, including Default when a custom workspace is bound. A workspace key can call API v1 operations that enforce its workspace boundary and that its endpoint permissions allow. Operations outside that boundary return HTTP 403. Use an organization key with the relevant permissions for organization-level operations such as workspace creation, key management, provider inventories, and Slack integration. The full key value appears only in this response. Existing customer keys can omit scope, role, and assignments. This issues a legacy key while scoped issuance is disabled and a Default workspace key once scoped issuance is enabled. Their existing endpoint permissions still apply. 
      * Create API key
      */
     createApiKey(requestParameters: CreateApiKeyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalAPIKeysAPICreateApiKeyResponse>;
@@ -103,7 +103,7 @@ export interface APIKeysApiInterface {
     deleteApiKeyRequestOpts(requestParameters: DeleteApiKeyRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Permanently delete an API key. This action cannot be undone.
+     * Permanently delete a workspace key using an organization key with `api-keys:delete`. Legacy customer keys with this permission can delete legacy keys. 
      * @summary Delete API key
      * @param {string} apiKeyId API key resource ID (ULID, 26 characters)
      * @param {*} [options] Override http request option.
@@ -113,7 +113,7 @@ export interface APIKeysApiInterface {
     deleteApiKeyRaw(requestParameters: DeleteApiKeyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
 
     /**
-     * Permanently delete an API key. This action cannot be undone.
+     * Permanently delete a workspace key using an organization key with `api-keys:delete`. Legacy customer keys with this permission can delete legacy keys. 
      * Delete API key
      */
     deleteApiKey(requestParameters: DeleteApiKeyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
@@ -129,7 +129,7 @@ export interface APIKeysApiInterface {
     listApiKeysRequestOpts(requestParameters: ListApiKeysRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * List API keys for your organization. Returns ACTIVE keys by default.
+     * List workspace keys in your organization using an organization key with `api-keys:read`. Legacy customer keys with this permission can list legacy keys. Returns ACTIVE keys by default. 
      * @summary List API keys
      * @param {string} [status] Comma-separated list of statuses to filter by.  **Supported values:** &#x60;ACTIVE&#x60;, &#x60;REVOKED&#x60;, &#x60;SUSPENDED&#x60;, &#x60;EXPIRED&#x60;  If not provided, defaults to showing only &#x60;ACTIVE&#x60; keys. 
      * @param {number} [pageSize] Maximum number of results per page
@@ -141,7 +141,7 @@ export interface APIKeysApiInterface {
     listApiKeysRaw(requestParameters: ListApiKeysRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalAPIKeysAPIListApiKeysResponse>>;
 
     /**
-     * List API keys for your organization. Returns ACTIVE keys by default.
+     * List workspace keys in your organization using an organization key with `api-keys:read`. Legacy customer keys with this permission can list legacy keys. Returns ACTIVE keys by default. 
      * List API keys
      */
     listApiKeys(requestParameters: ListApiKeysRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalAPIKeysAPIListApiKeysResponse>;
@@ -156,7 +156,7 @@ export interface APIKeysApiInterface {
     updateApiKeyStatusRequestOpts(requestParameters: UpdateApiKeyStatusRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Update the status of an API key. REVOKED is a terminal state.
+     * Update a workspace key using an organization key with `api-keys:write`. Legacy customer keys with this permission can update legacy keys. REVOKED is a terminal state. 
      * @summary Update API key status
      * @param {string} apiKeyId API key resource ID (ULID, 26 characters)
      * @param {CovalAPIKeysAPIUpdateApiKeyRequest} covalAPIKeysAPIUpdateApiKeyRequest 
@@ -167,7 +167,7 @@ export interface APIKeysApiInterface {
     updateApiKeyStatusRaw(requestParameters: UpdateApiKeyStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalAPIKeysAPIUpdateApiKeyResponse>>;
 
     /**
-     * Update the status of an API key. REVOKED is a terminal state.
+     * Update a workspace key using an organization key with `api-keys:write`. Legacy customer keys with this permission can update legacy keys. REVOKED is a terminal state. 
      * Update API key status
      */
     updateApiKeyStatus(requestParameters: UpdateApiKeyStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalAPIKeysAPIUpdateApiKeyResponse>;
@@ -213,7 +213,7 @@ export class APIKeysApi extends runtime.BaseAPI implements APIKeysApiInterface {
     }
 
     /**
-     * Create a key with a fixed workspace role. An ADMIN key can create either role and assign active custom workspaces to a MEMBER key. A MEMBER key can create only MEMBER keys with DEFAULT access. Existing unscoped keys can also create only MEMBER keys with DEFAULT access. While workspace issuance is disabled, omitting role and workspace_ids preserves legacy unscoped access instead, except that an enforced MEMBER key cannot create keys until scoped issuance is enabled. Key type and permission scopes apply independently of the workspace role. The full key value is only returned once in this response. 
+     * Create a key bound to one active workspace in your organization. Supply `scope: WORKSPACE` and that workspace\'s `workspace_id`. Authenticate with an organization key that has `api-keys:write`. Use Settings as an organization admin to create organization keys. The returned key can use its bound workspace without a workspace header. A different workspace is denied, including Default when a custom workspace is bound. A workspace key can call API v1 operations that enforce its workspace boundary and that its endpoint permissions allow. Operations outside that boundary return HTTP 403. Use an organization key with the relevant permissions for organization-level operations such as workspace creation, key management, provider inventories, and Slack integration. The full key value appears only in this response. Existing customer keys can omit scope, role, and assignments. This issues a legacy key while scoped issuance is disabled and a Default workspace key once scoped issuance is enabled. Their existing endpoint permissions still apply. 
      * Create API key
      */
     async createApiKeyRaw(requestParameters: CreateApiKeyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalAPIKeysAPICreateApiKeyResponse>> {
@@ -224,7 +224,7 @@ export class APIKeysApi extends runtime.BaseAPI implements APIKeysApiInterface {
     }
 
     /**
-     * Create a key with a fixed workspace role. An ADMIN key can create either role and assign active custom workspaces to a MEMBER key. A MEMBER key can create only MEMBER keys with DEFAULT access. Existing unscoped keys can also create only MEMBER keys with DEFAULT access. While workspace issuance is disabled, omitting role and workspace_ids preserves legacy unscoped access instead, except that an enforced MEMBER key cannot create keys until scoped issuance is enabled. Key type and permission scopes apply independently of the workspace role. The full key value is only returned once in this response. 
+     * Create a key bound to one active workspace in your organization. Supply `scope: WORKSPACE` and that workspace\'s `workspace_id`. Authenticate with an organization key that has `api-keys:write`. Use Settings as an organization admin to create organization keys. The returned key can use its bound workspace without a workspace header. A different workspace is denied, including Default when a custom workspace is bound. A workspace key can call API v1 operations that enforce its workspace boundary and that its endpoint permissions allow. Operations outside that boundary return HTTP 403. Use an organization key with the relevant permissions for organization-level operations such as workspace creation, key management, provider inventories, and Slack integration. The full key value appears only in this response. Existing customer keys can omit scope, role, and assignments. This issues a legacy key while scoped issuance is disabled and a Default workspace key once scoped issuance is enabled. Their existing endpoint permissions still apply. 
      * Create API key
      */
     async createApiKey(requestParameters: CreateApiKeyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalAPIKeysAPICreateApiKeyResponse> {
@@ -264,7 +264,7 @@ export class APIKeysApi extends runtime.BaseAPI implements APIKeysApiInterface {
     }
 
     /**
-     * Permanently delete an API key. This action cannot be undone.
+     * Permanently delete a workspace key using an organization key with `api-keys:delete`. Legacy customer keys with this permission can delete legacy keys. 
      * Delete API key
      */
     async deleteApiKeyRaw(requestParameters: DeleteApiKeyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
@@ -275,7 +275,7 @@ export class APIKeysApi extends runtime.BaseAPI implements APIKeysApiInterface {
     }
 
     /**
-     * Permanently delete an API key. This action cannot be undone.
+     * Permanently delete a workspace key using an organization key with `api-keys:delete`. Legacy customer keys with this permission can delete legacy keys. 
      * Delete API key
      */
     async deleteApiKey(requestParameters: DeleteApiKeyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
@@ -318,7 +318,7 @@ export class APIKeysApi extends runtime.BaseAPI implements APIKeysApiInterface {
     }
 
     /**
-     * List API keys for your organization. Returns ACTIVE keys by default.
+     * List workspace keys in your organization using an organization key with `api-keys:read`. Legacy customer keys with this permission can list legacy keys. Returns ACTIVE keys by default. 
      * List API keys
      */
     async listApiKeysRaw(requestParameters: ListApiKeysRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalAPIKeysAPIListApiKeysResponse>> {
@@ -329,7 +329,7 @@ export class APIKeysApi extends runtime.BaseAPI implements APIKeysApiInterface {
     }
 
     /**
-     * List API keys for your organization. Returns ACTIVE keys by default.
+     * List workspace keys in your organization using an organization key with `api-keys:read`. Legacy customer keys with this permission can list legacy keys. Returns ACTIVE keys by default. 
      * List API keys
      */
     async listApiKeys(requestParameters: ListApiKeysRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalAPIKeysAPIListApiKeysResponse> {
@@ -379,7 +379,7 @@ export class APIKeysApi extends runtime.BaseAPI implements APIKeysApiInterface {
     }
 
     /**
-     * Update the status of an API key. REVOKED is a terminal state.
+     * Update a workspace key using an organization key with `api-keys:write`. Legacy customer keys with this permission can update legacy keys. REVOKED is a terminal state. 
      * Update API key status
      */
     async updateApiKeyStatusRaw(requestParameters: UpdateApiKeyStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalAPIKeysAPIUpdateApiKeyResponse>> {
@@ -390,7 +390,7 @@ export class APIKeysApi extends runtime.BaseAPI implements APIKeysApiInterface {
     }
 
     /**
-     * Update the status of an API key. REVOKED is a terminal state.
+     * Update a workspace key using an organization key with `api-keys:write`. Legacy customer keys with this permission can update legacy keys. REVOKED is a terminal state. 
      * Update API key status
      */
     async updateApiKeyStatus(requestParameters: UpdateApiKeyStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalAPIKeysAPIUpdateApiKeyResponse> {

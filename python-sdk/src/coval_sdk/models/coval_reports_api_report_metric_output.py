@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from coval_sdk.models.coval_reports_api_report_metric_output_value import CovalReportsAPIReportMetricOutputValue
 from typing import Optional, Set
@@ -31,11 +31,13 @@ class CovalReportsAPIReportMetricOutput(BaseModel):
     """ # noqa: E501
     metric_id: Optional[StrictStr] = None
     metric_output_id: Optional[StrictStr] = Field(default=None, description="Metric output id (26-char ULID).")
+    metric_version_ulid: Optional[StrictStr] = Field(default=None, description="Scoring version ULID, null when unknown.")
+    metric_version_number: Optional[StrictInt] = Field(default=None, description="Scoring version number, null when unknown.")
     output_type: Optional[StrictStr] = None
     value: Optional[CovalReportsAPIReportMetricOutputValue] = None
     status: Optional[StrictStr] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["metric_id", "metric_output_id", "output_type", "value", "status"]
+    __properties: ClassVar[List[str]] = ["metric_id", "metric_output_id", "metric_version_ulid", "metric_version_number", "output_type", "value", "status"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -96,6 +98,16 @@ class CovalReportsAPIReportMetricOutput(BaseModel):
         if self.metric_output_id is None and "metric_output_id" in self.model_fields_set:
             _dict['metric_output_id'] = None
 
+        # set to None if metric_version_ulid (nullable) is None
+        # and model_fields_set contains the field
+        if self.metric_version_ulid is None and "metric_version_ulid" in self.model_fields_set:
+            _dict['metric_version_ulid'] = None
+
+        # set to None if metric_version_number (nullable) is None
+        # and model_fields_set contains the field
+        if self.metric_version_number is None and "metric_version_number" in self.model_fields_set:
+            _dict['metric_version_number'] = None
+
         # set to None if output_type (nullable) is None
         # and model_fields_set contains the field
         if self.output_type is None and "output_type" in self.model_fields_set:
@@ -120,6 +132,8 @@ class CovalReportsAPIReportMetricOutput(BaseModel):
         _obj = cls.model_validate({
             "metric_id": obj.get("metric_id"),
             "metric_output_id": obj.get("metric_output_id"),
+            "metric_version_ulid": obj.get("metric_version_ulid"),
+            "metric_version_number": obj.get("metric_version_number"),
             "output_type": obj.get("output_type"),
             "value": CovalReportsAPIReportMetricOutputValue.from_dict(obj["value"]) if obj.get("value") is not None else None,
             "status": obj.get("status")

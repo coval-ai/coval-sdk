@@ -31,15 +31,27 @@ class CovalAPIKeysAPICreateApiKeyRequest(BaseModel):
     """
     CovalAPIKeysAPICreateApiKeyRequest
     """ # noqa: E501
-    role: Optional[StrictStr] = Field(default=None, description="Workspace role. Omit to use MEMBER when workspace issuance is enabled, or to preserve legacy unscoped access while it is disabled. Only admins can issue ADMIN keys.")
-    workspace_ids: Optional[Annotated[List[Annotated[str, Field(min_length=26, strict=True, max_length=26)]], Field(max_length=100)]] = Field(default=None, description="Active custom workspace IDs for a MEMBER key. Only admins may assign these. DEFAULT is implicit.")
+    scope: Optional[StrictStr] = Field(default=None, description="Organization or single-workspace scope. Null identifies an older credential.")
+    workspace_id: Optional[Annotated[str, Field(min_length=26, strict=True, max_length=26)]] = Field(default=None, description="The sole workspace for a workspace key. Null for organization and older keys.")
+    role: Optional[StrictStr] = Field(default=None, description="Legacy dashboard role. Use scope for new requests.")
+    workspace_ids: Optional[Annotated[List[Annotated[str, Field(min_length=26, strict=True, max_length=26)]], Field(max_length=100)]] = Field(default=None, description="Legacy assignment field. New requests must leave it empty and use workspace_id.")
     name: Optional[Annotated[str, Field(strict=True, max_length=200)]] = Field(default=None, description="Human-readable name for the API key")
     description: Optional[Annotated[str, Field(strict=True, max_length=2000)]] = Field(default=None, description="Detailed description of the API key purpose")
     key_type: Optional[CovalAPIKeysAPIKeyType] = None
     permissions: Optional[List[CovalAPIKeysAPIPermissionScope]] = Field(default=None, description="Permission scopes to grant. Empty array (default) grants full access.")
     environment: Optional[StrictStr] = Field(default='PRODUCTION', description="Target environment")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["role", "workspace_ids", "name", "description", "key_type", "permissions", "environment"]
+    __properties: ClassVar[List[str]] = ["scope", "workspace_id", "role", "workspace_ids", "name", "description", "key_type", "permissions", "environment"]
+
+    @field_validator('scope')
+    def scope_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['ORGANIZATION', 'WORKSPACE']):
+            raise ValueError("must be one of enum values ('ORGANIZATION', 'WORKSPACE')")
+        return value
 
     @field_validator('role')
     def role_validate_enum(cls, value):
@@ -107,6 +119,16 @@ class CovalAPIKeysAPICreateApiKeyRequest(BaseModel):
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
 
+        # set to None if scope (nullable) is None
+        # and model_fields_set contains the field
+        if self.scope is None and "scope" in self.model_fields_set:
+            _dict['scope'] = None
+
+        # set to None if workspace_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.workspace_id is None and "workspace_id" in self.model_fields_set:
+            _dict['workspace_id'] = None
+
         # set to None if role (nullable) is None
         # and model_fields_set contains the field
         if self.role is None and "role" in self.model_fields_set:
@@ -134,6 +156,8 @@ class CovalAPIKeysAPICreateApiKeyRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "scope": obj.get("scope"),
+            "workspace_id": obj.get("workspace_id"),
             **({"role": obj["role"]} if "role" in obj else {}),
             "workspace_ids": obj.get("workspace_ids"),
             "name": obj.get("name"),

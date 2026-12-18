@@ -40,6 +40,18 @@ export interface CovalReportsAPIReportMetricOutput {
      */
     metric_output_id?: string | null;
     /**
+     * Scoring version ULID, null when unknown.
+     * @type {string}
+     * @memberof CovalReportsAPIReportMetricOutput
+     */
+    metric_version_ulid?: string | null;
+    /**
+     * Scoring version number, null when unknown.
+     * @type {number}
+     * @memberof CovalReportsAPIReportMetricOutput
+     */
+    metric_version_number?: number | null;
+    /**
      * 
      * @type {string}
      * @memberof CovalReportsAPIReportMetricOutput
@@ -78,6 +90,8 @@ export function CovalReportsAPIReportMetricOutputFromJSONTyped(json: any, ignore
         
         'metric_id': json['metric_id'] == null ? undefined : json['metric_id'],
         'metric_output_id': json['metric_output_id'] == null ? undefined : json['metric_output_id'],
+        'metric_version_ulid': json['metric_version_ulid'] == null ? undefined : json['metric_version_ulid'],
+        'metric_version_number': json['metric_version_number'] == null ? undefined : json['metric_version_number'],
         'output_type': json['output_type'] == null ? undefined : json['output_type'],
         'value': json['value'] == null ? undefined : CovalReportsAPIReportMetricOutputValueFromJSON(json['value']),
         'status': json['status'] == null ? undefined : json['status'],
@@ -97,6 +111,8 @@ export function CovalReportsAPIReportMetricOutputToJSONTyped(value?: CovalReport
         
         'metric_id': value['metric_id'],
         'metric_output_id': value['metric_output_id'],
+        'metric_version_ulid': value['metric_version_ulid'],
+        'metric_version_number': value['metric_version_number'],
         'output_type': value['output_type'],
         'value': CovalReportsAPIReportMetricOutputValueToJSON(value['value']),
         'status': value['status'],

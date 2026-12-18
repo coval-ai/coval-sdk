@@ -33,6 +33,8 @@ class CovalAPIKeysAPIApiKeyResourceUnmasked(BaseModel):
     """
     API key resource with full key value. Only returned during creation.
     """ # noqa: E501
+    scope: Optional[StrictStr] = Field(default=None, description="Organization or single-workspace scope. Null identifies an older credential.")
+    workspace_id: Optional[Annotated[str, Field(min_length=26, strict=True, max_length=26)]] = Field(default=None, description="The sole workspace for a workspace key. Null for organization and older keys.")
     id: Annotated[str, Field(strict=True)] = Field(description="API key resource ID (ULID, 26 characters)")
     organization_id: StrictStr = Field(description="Organization ID that owns this API key")
     api_key: StrictStr = Field(description="The full API key value. Store it securely -- it cannot be retrieved again.")
@@ -49,7 +51,17 @@ class CovalAPIKeysAPIApiKeyResourceUnmasked(BaseModel):
     created_by_id: Optional[StrictStr] = Field(default=None, description="User ULID of whoever created the key")
     environment: Optional[StrictStr] = Field(default='PRODUCTION', description="API key environment")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "organization_id", "api_key", "key_type", "status", "name", "description", "permissions", "role", "workspace_ids", "create_time", "update_time", "last_used_at", "created_by_id", "environment"]
+    __properties: ClassVar[List[str]] = ["scope", "workspace_id", "id", "organization_id", "api_key", "key_type", "status", "name", "description", "permissions", "role", "workspace_ids", "create_time", "update_time", "last_used_at", "created_by_id", "environment"]
+
+    @field_validator('scope')
+    def scope_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['ORGANIZATION', 'WORKSPACE']):
+            raise ValueError("must be one of enum values ('ORGANIZATION', 'WORKSPACE')")
+        return value
 
     @field_validator('id')
     def id_validate_regular_expression(cls, value):
@@ -127,6 +139,16 @@ class CovalAPIKeysAPIApiKeyResourceUnmasked(BaseModel):
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
 
+        # set to None if scope (nullable) is None
+        # and model_fields_set contains the field
+        if self.scope is None and "scope" in self.model_fields_set:
+            _dict['scope'] = None
+
+        # set to None if workspace_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.workspace_id is None and "workspace_id" in self.model_fields_set:
+            _dict['workspace_id'] = None
+
         # set to None if role (nullable) is None
         # and model_fields_set contains the field
         if self.role is None and "role" in self.model_fields_set:
@@ -159,6 +181,8 @@ class CovalAPIKeysAPIApiKeyResourceUnmasked(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "scope": obj.get("scope"),
+            "workspace_id": obj.get("workspace_id"),
             "id": obj.get("id"),
             "organization_id": obj.get("organization_id"),
             "api_key": obj.get("api_key"),

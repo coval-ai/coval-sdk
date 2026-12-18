@@ -62,7 +62,7 @@ class APIKeysApi:
     ) -> CovalAPIKeysAPICreateApiKeyResponse:
         """Create API key
 
-        Create a key with a fixed workspace role. An ADMIN key can create either role and assign active custom workspaces to a MEMBER key. A MEMBER key can create only MEMBER keys with DEFAULT access. Existing unscoped keys can also create only MEMBER keys with DEFAULT access. While workspace issuance is disabled, omitting role and workspace_ids preserves legacy unscoped access instead, except that an enforced MEMBER key cannot create keys until scoped issuance is enabled. Key type and permission scopes apply independently of the workspace role. The full key value is only returned once in this response. 
+        Create a key bound to one active workspace in your organization. Supply `scope: WORKSPACE` and that workspace's `workspace_id`. Authenticate with an organization key that has `api-keys:write`. Use Settings as an organization admin to create organization keys. The returned key can use its bound workspace without a workspace header. A different workspace is denied, including Default when a custom workspace is bound. A workspace key can call API v1 operations that enforce its workspace boundary and that its endpoint permissions allow. Operations outside that boundary return HTTP 403. Use an organization key with the relevant permissions for organization-level operations such as workspace creation, key management, provider inventories, and Slack integration. The full key value appears only in this response. Existing customer keys can omit scope, role, and assignments. This issues a legacy key while scoped issuance is disabled and a Default workspace key once scoped issuance is enabled. Their existing endpoint permissions still apply. 
 
         :param coval_api_keys_api_create_api_key_request: (required)
         :type coval_api_keys_api_create_api_key_request: CovalAPIKeysAPICreateApiKeyRequest
@@ -134,7 +134,7 @@ class APIKeysApi:
     ) -> ApiResponse[CovalAPIKeysAPICreateApiKeyResponse]:
         """Create API key
 
-        Create a key with a fixed workspace role. An ADMIN key can create either role and assign active custom workspaces to a MEMBER key. A MEMBER key can create only MEMBER keys with DEFAULT access. Existing unscoped keys can also create only MEMBER keys with DEFAULT access. While workspace issuance is disabled, omitting role and workspace_ids preserves legacy unscoped access instead, except that an enforced MEMBER key cannot create keys until scoped issuance is enabled. Key type and permission scopes apply independently of the workspace role. The full key value is only returned once in this response. 
+        Create a key bound to one active workspace in your organization. Supply `scope: WORKSPACE` and that workspace's `workspace_id`. Authenticate with an organization key that has `api-keys:write`. Use Settings as an organization admin to create organization keys. The returned key can use its bound workspace without a workspace header. A different workspace is denied, including Default when a custom workspace is bound. A workspace key can call API v1 operations that enforce its workspace boundary and that its endpoint permissions allow. Operations outside that boundary return HTTP 403. Use an organization key with the relevant permissions for organization-level operations such as workspace creation, key management, provider inventories, and Slack integration. The full key value appears only in this response. Existing customer keys can omit scope, role, and assignments. This issues a legacy key while scoped issuance is disabled and a Default workspace key once scoped issuance is enabled. Their existing endpoint permissions still apply. 
 
         :param coval_api_keys_api_create_api_key_request: (required)
         :type coval_api_keys_api_create_api_key_request: CovalAPIKeysAPICreateApiKeyRequest
@@ -206,7 +206,7 @@ class APIKeysApi:
     ) -> RESTResponseType:
         """Create API key
 
-        Create a key with a fixed workspace role. An ADMIN key can create either role and assign active custom workspaces to a MEMBER key. A MEMBER key can create only MEMBER keys with DEFAULT access. Existing unscoped keys can also create only MEMBER keys with DEFAULT access. While workspace issuance is disabled, omitting role and workspace_ids preserves legacy unscoped access instead, except that an enforced MEMBER key cannot create keys until scoped issuance is enabled. Key type and permission scopes apply independently of the workspace role. The full key value is only returned once in this response. 
+        Create a key bound to one active workspace in your organization. Supply `scope: WORKSPACE` and that workspace's `workspace_id`. Authenticate with an organization key that has `api-keys:write`. Use Settings as an organization admin to create organization keys. The returned key can use its bound workspace without a workspace header. A different workspace is denied, including Default when a custom workspace is bound. A workspace key can call API v1 operations that enforce its workspace boundary and that its endpoint permissions allow. Operations outside that boundary return HTTP 403. Use an organization key with the relevant permissions for organization-level operations such as workspace creation, key management, provider inventories, and Slack integration. The full key value appears only in this response. Existing customer keys can omit scope, role, and assignments. This issues a legacy key while scoped issuance is disabled and a Default workspace key once scoped issuance is enabled. Their existing endpoint permissions still apply. 
 
         :param coval_api_keys_api_create_api_key_request: (required)
         :type coval_api_keys_api_create_api_key_request: CovalAPIKeysAPICreateApiKeyRequest
@@ -351,7 +351,7 @@ class APIKeysApi:
     ) -> None:
         """Delete API key
 
-        Permanently delete an API key. This action cannot be undone.
+        Permanently delete a workspace key using an organization key with `api-keys:delete`. Legacy customer keys with this permission can delete legacy keys. 
 
         :param api_key_id: API key resource ID (ULID, 26 characters) (required)
         :type api_key_id: str
@@ -422,7 +422,7 @@ class APIKeysApi:
     ) -> ApiResponse[None]:
         """Delete API key
 
-        Permanently delete an API key. This action cannot be undone.
+        Permanently delete a workspace key using an organization key with `api-keys:delete`. Legacy customer keys with this permission can delete legacy keys. 
 
         :param api_key_id: API key resource ID (ULID, 26 characters) (required)
         :type api_key_id: str
@@ -493,7 +493,7 @@ class APIKeysApi:
     ) -> RESTResponseType:
         """Delete API key
 
-        Permanently delete an API key. This action cannot be undone.
+        Permanently delete a workspace key using an organization key with `api-keys:delete`. Legacy customer keys with this permission can delete legacy keys. 
 
         :param api_key_id: API key resource ID (ULID, 26 characters) (required)
         :type api_key_id: str
@@ -626,7 +626,7 @@ class APIKeysApi:
     ) -> CovalAPIKeysAPIListApiKeysResponse:
         """List API keys
 
-        List API keys for your organization. Returns ACTIVE keys by default.
+        List workspace keys in your organization using an organization key with `api-keys:read`. Legacy customer keys with this permission can list legacy keys. Returns ACTIVE keys by default. 
 
         :param status: Comma-separated list of statuses to filter by.  **Supported values:** `ACTIVE`, `REVOKED`, `SUSPENDED`, `EXPIRED`  If not provided, defaults to showing only `ACTIVE` keys. 
         :type status: str
@@ -704,7 +704,7 @@ class APIKeysApi:
     ) -> ApiResponse[CovalAPIKeysAPIListApiKeysResponse]:
         """List API keys
 
-        List API keys for your organization. Returns ACTIVE keys by default.
+        List workspace keys in your organization using an organization key with `api-keys:read`. Legacy customer keys with this permission can list legacy keys. Returns ACTIVE keys by default. 
 
         :param status: Comma-separated list of statuses to filter by.  **Supported values:** `ACTIVE`, `REVOKED`, `SUSPENDED`, `EXPIRED`  If not provided, defaults to showing only `ACTIVE` keys. 
         :type status: str
@@ -782,7 +782,7 @@ class APIKeysApi:
     ) -> RESTResponseType:
         """List API keys
 
-        List API keys for your organization. Returns ACTIVE keys by default.
+        List workspace keys in your organization using an organization key with `api-keys:read`. Legacy customer keys with this permission can list legacy keys. Returns ACTIVE keys by default. 
 
         :param status: Comma-separated list of statuses to filter by.  **Supported values:** `ACTIVE`, `REVOKED`, `SUSPENDED`, `EXPIRED`  If not provided, defaults to showing only `ACTIVE` keys. 
         :type status: str
@@ -931,7 +931,7 @@ class APIKeysApi:
     ) -> CovalAPIKeysAPIUpdateApiKeyResponse:
         """Update API key status
 
-        Update the status of an API key. REVOKED is a terminal state.
+        Update a workspace key using an organization key with `api-keys:write`. Legacy customer keys with this permission can update legacy keys. REVOKED is a terminal state. 
 
         :param api_key_id: API key resource ID (ULID, 26 characters) (required)
         :type api_key_id: str
@@ -1007,7 +1007,7 @@ class APIKeysApi:
     ) -> ApiResponse[CovalAPIKeysAPIUpdateApiKeyResponse]:
         """Update API key status
 
-        Update the status of an API key. REVOKED is a terminal state.
+        Update a workspace key using an organization key with `api-keys:write`. Legacy customer keys with this permission can update legacy keys. REVOKED is a terminal state. 
 
         :param api_key_id: API key resource ID (ULID, 26 characters) (required)
         :type api_key_id: str
@@ -1083,7 +1083,7 @@ class APIKeysApi:
     ) -> RESTResponseType:
         """Update API key status
 
-        Update the status of an API key. REVOKED is a terminal state.
+        Update a workspace key using an organization key with `api-keys:write`. Legacy customer keys with this permission can update legacy keys. REVOKED is a terminal state. 
 
         :param api_key_id: API key resource ID (ULID, 26 characters) (required)
         :type api_key_id: str

@@ -42,6 +42,18 @@ import {
  */
 export interface CovalAPIKeysAPIApiKeyResourceUnmasked {
     /**
+     * Organization or single-workspace scope. Null identifies an older credential.
+     * @type {CovalAPIKeysAPIApiKeyResourceUnmaskedScopeEnum}
+     * @memberof CovalAPIKeysAPIApiKeyResourceUnmasked
+     */
+    scope?: CovalAPIKeysAPIApiKeyResourceUnmaskedScopeEnum | null;
+    /**
+     * The sole workspace for a workspace key. Null for organization and older keys.
+     * @type {string}
+     * @memberof CovalAPIKeysAPIApiKeyResourceUnmasked
+     */
+    workspace_id?: string | null;
+    /**
      * API key resource ID (ULID, 26 characters)
      * @type {string}
      * @memberof CovalAPIKeysAPIApiKeyResourceUnmasked
@@ -139,6 +151,15 @@ export interface CovalAPIKeysAPIApiKeyResourceUnmasked {
 /**
  * @export
  */
+export const CovalAPIKeysAPIApiKeyResourceUnmaskedScopeEnum = {
+    Organization: 'ORGANIZATION',
+    Workspace: 'WORKSPACE'
+} as const;
+export type CovalAPIKeysAPIApiKeyResourceUnmaskedScopeEnum = typeof CovalAPIKeysAPIApiKeyResourceUnmaskedScopeEnum[keyof typeof CovalAPIKeysAPIApiKeyResourceUnmaskedScopeEnum];
+
+/**
+ * @export
+ */
 export const CovalAPIKeysAPIApiKeyResourceUnmaskedRoleEnum = {
     Admin: 'ADMIN',
     Member: 'MEMBER'
@@ -177,6 +198,8 @@ export function CovalAPIKeysAPIApiKeyResourceUnmaskedFromJSONTyped(json: any, ig
     }
     return {
         
+        'scope': json['scope'] == null ? undefined : json['scope'],
+        'workspace_id': json['workspace_id'] == null ? undefined : json['workspace_id'],
         'id': json['id'],
         'organization_id': json['organization_id'],
         'api_key': json['api_key'],
@@ -206,6 +229,8 @@ export function CovalAPIKeysAPIApiKeyResourceUnmaskedToJSONTyped(value?: CovalAP
 
     return {
         
+        'scope': value['scope'],
+        'workspace_id': value['workspace_id'],
         'id': value['id'],
         'organization_id': value['organization_id'],
         'api_key': value['api_key'],

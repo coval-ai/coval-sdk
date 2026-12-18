@@ -895,7 +895,7 @@ class RunsApi:
     ) -> CovalRunsAPIListRunTagsResponse:
         """List run tag values
 
-        Distinct, active tag values used on this organization's runs, so callers can discover the valid values for the `tag=` filter on `GET /v1/runs`. `color` is not exposed via the public API (always null). 
+        Distinct, active tag values used on this organization's runs, so callers can discover the valid values for the `tag=` filter on `GET /v1/runs`. A workspace key discovers tags in its workspace. The public API always returns null for `color`. 
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -962,7 +962,7 @@ class RunsApi:
     ) -> ApiResponse[CovalRunsAPIListRunTagsResponse]:
         """List run tag values
 
-        Distinct, active tag values used on this organization's runs, so callers can discover the valid values for the `tag=` filter on `GET /v1/runs`. `color` is not exposed via the public API (always null). 
+        Distinct, active tag values used on this organization's runs, so callers can discover the valid values for the `tag=` filter on `GET /v1/runs`. A workspace key discovers tags in its workspace. The public API always returns null for `color`. 
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1029,7 +1029,7 @@ class RunsApi:
     ) -> RESTResponseType:
         """List run tag values
 
-        Distinct, active tag values used on this organization's runs, so callers can discover the valid values for the `tag=` filter on `GET /v1/runs`. `color` is not exposed via the public API (always null). 
+        Distinct, active tag values used on this organization's runs, so callers can discover the valid values for the `tag=` filter on `GET /v1/runs`. A workspace key discovers tags in its workspace. The public API always returns null for `color`. 
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

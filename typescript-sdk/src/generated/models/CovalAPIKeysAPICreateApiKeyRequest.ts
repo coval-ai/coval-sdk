@@ -35,13 +35,25 @@ import {
  */
 export interface CovalAPIKeysAPICreateApiKeyRequest {
     /**
-     * Workspace role. Omit to use MEMBER when workspace issuance is enabled, or to preserve legacy unscoped access while it is disabled. Only admins can issue ADMIN keys.
+     * Organization or single-workspace scope. Null identifies an older credential.
+     * @type {CovalAPIKeysAPICreateApiKeyRequestScopeEnum}
+     * @memberof CovalAPIKeysAPICreateApiKeyRequest
+     */
+    scope?: CovalAPIKeysAPICreateApiKeyRequestScopeEnum | null;
+    /**
+     * The sole workspace for a workspace key. Null for organization and older keys.
+     * @type {string}
+     * @memberof CovalAPIKeysAPICreateApiKeyRequest
+     */
+    workspace_id?: string | null;
+    /**
+     * Legacy dashboard role. Use scope for new requests.
      * @type {CovalAPIKeysAPICreateApiKeyRequestRoleEnum}
      * @memberof CovalAPIKeysAPICreateApiKeyRequest
      */
     role?: CovalAPIKeysAPICreateApiKeyRequestRoleEnum | null;
     /**
-     * Active custom workspace IDs for a MEMBER key. Only admins may assign these. DEFAULT is implicit.
+     * Legacy assignment field. New requests must leave it empty and use workspace_id.
      * @type {Array<string>}
      * @memberof CovalAPIKeysAPICreateApiKeyRequest
      */
@@ -82,6 +94,15 @@ export interface CovalAPIKeysAPICreateApiKeyRequest {
 /**
  * @export
  */
+export const CovalAPIKeysAPICreateApiKeyRequestScopeEnum = {
+    Organization: 'ORGANIZATION',
+    Workspace: 'WORKSPACE'
+} as const;
+export type CovalAPIKeysAPICreateApiKeyRequestScopeEnum = typeof CovalAPIKeysAPICreateApiKeyRequestScopeEnum[keyof typeof CovalAPIKeysAPICreateApiKeyRequestScopeEnum];
+
+/**
+ * @export
+ */
 export const CovalAPIKeysAPICreateApiKeyRequestRoleEnum = {
     Admin: 'ADMIN',
     Member: 'MEMBER'
@@ -116,6 +137,8 @@ export function CovalAPIKeysAPICreateApiKeyRequestFromJSONTyped(json: any, ignor
     }
     return {
         
+        'scope': json['scope'] == null ? undefined : json['scope'],
+        'workspace_id': json['workspace_id'] == null ? undefined : json['workspace_id'],
         'role': json['role'] == null ? undefined : json['role'],
         'workspace_ids': json['workspace_ids'] == null ? undefined : json['workspace_ids'],
         'name': json['name'] == null ? undefined : json['name'],
@@ -137,6 +160,8 @@ export function CovalAPIKeysAPICreateApiKeyRequestToJSONTyped(value?: CovalAPIKe
 
     return {
         
+        'scope': value['scope'],
+        'workspace_id': value['workspace_id'],
         'role': value['role'],
         'workspace_ids': value['workspace_ids'],
         'name': value['name'],

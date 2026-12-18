@@ -166,7 +166,7 @@ export interface RunsApiInterface {
     listRunTagsRequestOpts(): Promise<runtime.RequestOpts>;
 
     /**
-     * Distinct, active tag values used on this organization\'s runs, so callers can discover the valid values for the `tag=` filter on `GET /v1/runs`. `color` is not exposed via the public API (always null). 
+     * Distinct, active tag values used on this organization\'s runs, so callers can discover the valid values for the `tag=` filter on `GET /v1/runs`. A workspace key discovers tags in its workspace. The public API always returns null for `color`. 
      * @summary List run tag values
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -175,7 +175,7 @@ export interface RunsApiInterface {
     listRunTagsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalRunsAPIListRunTagsResponse>>;
 
     /**
-     * Distinct, active tag values used on this organization\'s runs, so callers can discover the valid values for the `tag=` filter on `GET /v1/runs`. `color` is not exposed via the public API (always null). 
+     * Distinct, active tag values used on this organization\'s runs, so callers can discover the valid values for the `tag=` filter on `GET /v1/runs`. A workspace key discovers tags in its workspace. The public API always returns null for `color`. 
      * List run tag values
      */
     listRunTags(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalRunsAPIListRunTagsResponse>;
@@ -424,7 +424,7 @@ export class RunsApi extends runtime.BaseAPI implements RunsApiInterface {
     }
 
     /**
-     * Distinct, active tag values used on this organization\'s runs, so callers can discover the valid values for the `tag=` filter on `GET /v1/runs`. `color` is not exposed via the public API (always null). 
+     * Distinct, active tag values used on this organization\'s runs, so callers can discover the valid values for the `tag=` filter on `GET /v1/runs`. A workspace key discovers tags in its workspace. The public API always returns null for `color`. 
      * List run tag values
      */
     async listRunTagsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalRunsAPIListRunTagsResponse>> {
@@ -435,7 +435,7 @@ export class RunsApi extends runtime.BaseAPI implements RunsApiInterface {
     }
 
     /**
-     * Distinct, active tag values used on this organization\'s runs, so callers can discover the valid values for the `tag=` filter on `GET /v1/runs`. `color` is not exposed via the public API (always null). 
+     * Distinct, active tag values used on this organization\'s runs, so callers can discover the valid values for the `tag=` filter on `GET /v1/runs`. A workspace key discovers tags in its workspace. The public API always returns null for `color`. 
      * List run tag values
      */
     async listRunTags(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalRunsAPIListRunTagsResponse> {
