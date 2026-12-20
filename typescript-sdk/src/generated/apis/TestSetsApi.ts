@@ -163,7 +163,7 @@ export interface TestSetsApiInterface {
     createTestSetRequestOpts(requestParameters: CreateTestSetRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Create a new test set, optionally with up to 50 initial cases in one atomic write. Initial cases require both test-sets:write and test-cases:write permissions. A failure creates neither the set nor its cases. Existing name/slug conflict rules apply to retries.  Supply `resource_key` to create or update a test set and its ordered case list in the authenticated workspace. Keyed requests require both write scopes and at least one case. Omitted optional fields use their defaults. Repeating an equivalent request returns the same set and execution version. 
+     * Create a new test set, optionally with up to 50 initial cases in one atomic write. Initial cases require both test-sets:write and test-cases:write permissions. A failure creates neither the set nor its cases. Display names may repeat. Library test sets created without `resource_key` reserve the exact names `Transcript Stream` and `Manual`.  Supply `resource_key` to create or update a test set and its ordered case list in the authenticated workspace. Keyed requests require both write scopes and at least one case. Keyed requests reserve only `Transcript Stream` and accept `Manual`. Omitted optional fields use their defaults. Repeating an equivalent request returns the same set and execution version. 
      * @summary Create test set
      * @param {CreateTestSetBody} testSetsAPICreateTestSetRequest 
      * @param {string} [xCovalWorkspaceId] Workspace that scopes this operation. When omitted, the organization\&#39;s active default workspace is used when one can be resolved.
@@ -174,7 +174,7 @@ export interface TestSetsApiInterface {
     createTestSetRaw(requestParameters: CreateTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateTestSet200Response>>;
 
     /**
-     * Create a new test set, optionally with up to 50 initial cases in one atomic write. Initial cases require both test-sets:write and test-cases:write permissions. A failure creates neither the set nor its cases. Existing name/slug conflict rules apply to retries.  Supply `resource_key` to create or update a test set and its ordered case list in the authenticated workspace. Keyed requests require both write scopes and at least one case. Omitted optional fields use their defaults. Repeating an equivalent request returns the same set and execution version. 
+     * Create a new test set, optionally with up to 50 initial cases in one atomic write. Initial cases require both test-sets:write and test-cases:write permissions. A failure creates neither the set nor its cases. Display names may repeat. Library test sets created without `resource_key` reserve the exact names `Transcript Stream` and `Manual`.  Supply `resource_key` to create or update a test set and its ordered case list in the authenticated workspace. Keyed requests require both write scopes and at least one case. Keyed requests reserve only `Transcript Stream` and accept `Manual`. Omitted optional fields use their defaults. Repeating an equivalent request returns the same set and execution version. 
      * Create test set
      */
     createTestSet(requestParameters: CreateTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateTestSet200Response>;
@@ -547,7 +547,7 @@ export class TestSetsApi extends runtime.BaseAPI implements TestSetsApiInterface
     }
 
     /**
-     * Create a new test set, optionally with up to 50 initial cases in one atomic write. Initial cases require both test-sets:write and test-cases:write permissions. A failure creates neither the set nor its cases. Existing name/slug conflict rules apply to retries.  Supply `resource_key` to create or update a test set and its ordered case list in the authenticated workspace. Keyed requests require both write scopes and at least one case. Omitted optional fields use their defaults. Repeating an equivalent request returns the same set and execution version. 
+     * Create a new test set, optionally with up to 50 initial cases in one atomic write. Initial cases require both test-sets:write and test-cases:write permissions. A failure creates neither the set nor its cases. Display names may repeat. Library test sets created without `resource_key` reserve the exact names `Transcript Stream` and `Manual`.  Supply `resource_key` to create or update a test set and its ordered case list in the authenticated workspace. Keyed requests require both write scopes and at least one case. Keyed requests reserve only `Transcript Stream` and accept `Manual`. Omitted optional fields use their defaults. Repeating an equivalent request returns the same set and execution version. 
      * Create test set
      */
     async createTestSetRaw(requestParameters: CreateTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateTestSet200Response>> {
@@ -558,7 +558,7 @@ export class TestSetsApi extends runtime.BaseAPI implements TestSetsApiInterface
     }
 
     /**
-     * Create a new test set, optionally with up to 50 initial cases in one atomic write. Initial cases require both test-sets:write and test-cases:write permissions. A failure creates neither the set nor its cases. Existing name/slug conflict rules apply to retries.  Supply `resource_key` to create or update a test set and its ordered case list in the authenticated workspace. Keyed requests require both write scopes and at least one case. Omitted optional fields use their defaults. Repeating an equivalent request returns the same set and execution version. 
+     * Create a new test set, optionally with up to 50 initial cases in one atomic write. Initial cases require both test-sets:write and test-cases:write permissions. A failure creates neither the set nor its cases. Display names may repeat. Library test sets created without `resource_key` reserve the exact names `Transcript Stream` and `Manual`.  Supply `resource_key` to create or update a test set and its ordered case list in the authenticated workspace. Keyed requests require both write scopes and at least one case. Keyed requests reserve only `Transcript Stream` and accept `Manual`. Omitted optional fields use their defaults. Repeating an equivalent request returns the same set and execution version. 
      * Create test set
      */
     async createTestSet(requestParameters: CreateTestSetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateTestSet200Response> {

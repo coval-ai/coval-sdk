@@ -56,7 +56,7 @@ export interface CovalAgentMutationsAPIMutationResource {
      */
     agent_id: string;
     /**
-     * Human-readable mutation name (unique per agent among active mutations)
+     * Human-readable mutation name
      * @type {string}
      * @memberof CovalAgentMutationsAPIMutationResource
      */

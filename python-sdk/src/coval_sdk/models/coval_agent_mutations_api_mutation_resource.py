@@ -36,7 +36,7 @@ class CovalAgentMutationsAPIMutationResource(BaseModel):
     updated_by: Optional[StrictStr] = Field(description="Canonical author user ID; null when unknown.")
     id: Annotated[str, Field(strict=True)] = Field(description="Mutation ID (26-character ULID)")
     agent_id: Annotated[str, Field(strict=True)] = Field(description="Parent agent ID (22-character ShortUUID)")
-    display_name: Annotated[str, Field(min_length=1, strict=True, max_length=200)] = Field(description="Human-readable mutation name (unique per agent among active mutations)")
+    display_name: Annotated[str, Field(min_length=1, strict=True, max_length=200)] = Field(description="Human-readable mutation name")
     description: Optional[Annotated[str, Field(strict=True, max_length=2000)]] = Field(default='', description="Optional description of the mutation's purpose")
     config_overrides: Optional[Dict[str, Any]] = Field(default=None, description="Configuration delta to deep-merge with parent agent. Keys must exist on the parent agent's configuration. ")
     parameter_values: Optional[Dict[str, StrictStr]] = Field(default=None, description="Flattened key-value pairs for display purposes. Auto-derived from config_overrides if not provided at creation. ")

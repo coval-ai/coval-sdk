@@ -110,7 +110,6 @@ class MutationsApi:
             '400': "CovalAgentMutationsAPIErrorResponse",
             '401': "CovalAgentMutationsAPIErrorResponse",
             '404': "CovalAgentMutationsAPIErrorResponse",
-            '409': "CovalAgentMutationsAPIErrorResponse",
             '500': "CovalAgentMutationsAPIErrorResponse",
         }
         response_data = self.api_client.call_api(
@@ -190,7 +189,6 @@ class MutationsApi:
             '400': "CovalAgentMutationsAPIErrorResponse",
             '401': "CovalAgentMutationsAPIErrorResponse",
             '404': "CovalAgentMutationsAPIErrorResponse",
-            '409': "CovalAgentMutationsAPIErrorResponse",
             '500': "CovalAgentMutationsAPIErrorResponse",
         }
         response_data = self.api_client.call_api(
@@ -270,7 +268,6 @@ class MutationsApi:
             '400': "CovalAgentMutationsAPIErrorResponse",
             '401': "CovalAgentMutationsAPIErrorResponse",
             '404': "CovalAgentMutationsAPIErrorResponse",
-            '409': "CovalAgentMutationsAPIErrorResponse",
             '500': "CovalAgentMutationsAPIErrorResponse",
         }
         response_data = self.api_client.call_api(
@@ -1355,7 +1352,6 @@ class MutationsApi:
             '400': "CovalAgentMutationsAPIErrorResponse",
             '401': "CovalAgentMutationsAPIErrorResponse",
             '404': "CovalAgentMutationsAPIErrorResponse",
-            '409': "CovalAgentMutationsAPIErrorResponse",
             '500': "CovalAgentMutationsAPIErrorResponse",
         }
         response_data = self.api_client.call_api(
@@ -1439,7 +1435,6 @@ class MutationsApi:
             '400': "CovalAgentMutationsAPIErrorResponse",
             '401': "CovalAgentMutationsAPIErrorResponse",
             '404': "CovalAgentMutationsAPIErrorResponse",
-            '409': "CovalAgentMutationsAPIErrorResponse",
             '500': "CovalAgentMutationsAPIErrorResponse",
         }
         response_data = self.api_client.call_api(
@@ -1523,7 +1518,6 @@ class MutationsApi:
             '400': "CovalAgentMutationsAPIErrorResponse",
             '401': "CovalAgentMutationsAPIErrorResponse",
             '404': "CovalAgentMutationsAPIErrorResponse",
-            '409': "CovalAgentMutationsAPIErrorResponse",
             '500': "CovalAgentMutationsAPIErrorResponse",
         }
         response_data = self.api_client.call_api(

@@ -29,7 +29,7 @@ class CovalAgentMutationsAPICreateMutationRequest(BaseModel):
     """
     CovalAgentMutationsAPICreateMutationRequest
     """ # noqa: E501
-    display_name: Annotated[str, Field(min_length=1, strict=True, max_length=200)] = Field(description="Human-readable mutation name (must be unique per agent among active mutations)")
+    display_name: Annotated[str, Field(min_length=1, strict=True, max_length=200)] = Field(description="Human-readable mutation name")
     description: Optional[Annotated[str, Field(strict=True, max_length=2000)]] = Field(default='', description="Optional description of the mutation's purpose")
     config_overrides: Optional[Dict[str, Any]] = Field(default=None, description="Configuration delta to merge with parent agent at runtime. Keys must exist on parent agent config. Max 10KB.")
     parameter_values: Optional[Dict[str, StrictStr]] = Field(default=None, description="Flattened key-value pairs for display purposes. If not provided, auto-derived from config_overrides. ")

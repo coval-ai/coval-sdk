@@ -20,7 +20,7 @@ import { mapValues } from '../runtime.js';
  */
 export interface CovalAgentMutationsAPICreateMutationRequest {
     /**
-     * Human-readable mutation name (must be unique per agent among active mutations)
+     * Human-readable mutation name
      * @type {string}
      * @memberof CovalAgentMutationsAPICreateMutationRequest
      */

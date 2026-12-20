@@ -106,7 +106,6 @@ class AlertsApi:
             '400': "CovalAlertsAPIErrorResponse",
             '401': "CovalAlertsAPIErrorResponse",
             '403': "CovalAlertsAPIErrorResponse",
-            '409': "CovalAlertsAPIErrorResponse",
             '500': "CovalAlertsAPIErrorResponse",
         }
         response_data = self.api_client.call_api(
@@ -182,7 +181,6 @@ class AlertsApi:
             '400': "CovalAlertsAPIErrorResponse",
             '401': "CovalAlertsAPIErrorResponse",
             '403': "CovalAlertsAPIErrorResponse",
-            '409': "CovalAlertsAPIErrorResponse",
             '500': "CovalAlertsAPIErrorResponse",
         }
         response_data = self.api_client.call_api(
@@ -258,7 +256,6 @@ class AlertsApi:
             '400': "CovalAlertsAPIErrorResponse",
             '401': "CovalAlertsAPIErrorResponse",
             '403': "CovalAlertsAPIErrorResponse",
-            '409': "CovalAlertsAPIErrorResponse",
             '500': "CovalAlertsAPIErrorResponse",
         }
         response_data = self.api_client.call_api(
