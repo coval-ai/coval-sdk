@@ -368,7 +368,7 @@ class TestSetsApi:
     ) -> CreateTestSet200Response:
         """Create test set
 
-        Create a new test set, optionally with up to 50 initial cases in one atomic write. Initial cases require both test-sets:write and test-cases:write permissions. A failure creates neither the set nor its cases. Display names may repeat. Library test sets created without `resource_key` reserve the exact names `Transcript Stream` and `Manual`.  Supply `resource_key` to create or update a test set and its ordered case list in the authenticated workspace. Keyed requests require both write scopes and at least one case. Keyed requests reserve only `Transcript Stream` and accept `Manual`. Omitted optional fields use their defaults. Repeating an equivalent request returns the same set and execution version. 
+        Create a new test set, optionally with up to 50 initial cases in one atomic write. Initial cases require both test-sets:write and test-cases:write permissions. A failure creates neither the set nor its cases. Display names may repeat.  Supply `resource_key` to create or update a test set and its ordered case list in the authenticated workspace. Keyed requests require both write scopes and at least one case. Omitted optional fields use their defaults. Repeating an equivalent request returns the same set and execution version. 
 
         :param test_sets_api_create_test_set_request: (required)
         :type test_sets_api_create_test_set_request: Union[TestSetsAPICreateTestSetRequest, TestSetsAPIKeyedTestSetRequest]
@@ -446,7 +446,7 @@ class TestSetsApi:
     ) -> ApiResponse[CreateTestSet200Response]:
         """Create test set
 
-        Create a new test set, optionally with up to 50 initial cases in one atomic write. Initial cases require both test-sets:write and test-cases:write permissions. A failure creates neither the set nor its cases. Display names may repeat. Library test sets created without `resource_key` reserve the exact names `Transcript Stream` and `Manual`.  Supply `resource_key` to create or update a test set and its ordered case list in the authenticated workspace. Keyed requests require both write scopes and at least one case. Keyed requests reserve only `Transcript Stream` and accept `Manual`. Omitted optional fields use their defaults. Repeating an equivalent request returns the same set and execution version. 
+        Create a new test set, optionally with up to 50 initial cases in one atomic write. Initial cases require both test-sets:write and test-cases:write permissions. A failure creates neither the set nor its cases. Display names may repeat.  Supply `resource_key` to create or update a test set and its ordered case list in the authenticated workspace. Keyed requests require both write scopes and at least one case. Omitted optional fields use their defaults. Repeating an equivalent request returns the same set and execution version. 
 
         :param test_sets_api_create_test_set_request: (required)
         :type test_sets_api_create_test_set_request: Union[TestSetsAPICreateTestSetRequest, TestSetsAPIKeyedTestSetRequest]
@@ -524,7 +524,7 @@ class TestSetsApi:
     ) -> RESTResponseType:
         """Create test set
 
-        Create a new test set, optionally with up to 50 initial cases in one atomic write. Initial cases require both test-sets:write and test-cases:write permissions. A failure creates neither the set nor its cases. Display names may repeat. Library test sets created without `resource_key` reserve the exact names `Transcript Stream` and `Manual`.  Supply `resource_key` to create or update a test set and its ordered case list in the authenticated workspace. Keyed requests require both write scopes and at least one case. Keyed requests reserve only `Transcript Stream` and accept `Manual`. Omitted optional fields use their defaults. Repeating an equivalent request returns the same set and execution version. 
+        Create a new test set, optionally with up to 50 initial cases in one atomic write. Initial cases require both test-sets:write and test-cases:write permissions. A failure creates neither the set nor its cases. Display names may repeat.  Supply `resource_key` to create or update a test set and its ordered case list in the authenticated workspace. Keyed requests require both write scopes and at least one case. Omitted optional fields use their defaults. Repeating an equivalent request returns the same set and execution version. 
 
         :param test_sets_api_create_test_set_request: (required)
         :type test_sets_api_create_test_set_request: Union[TestSetsAPICreateTestSetRequest, TestSetsAPIKeyedTestSetRequest]

@@ -324,7 +324,7 @@ export interface ReviewProjectsApiInterface {
      * @param {string} projectId The project ID (ULID)
      * @param {Date} startDate Start of the insights window (ISO-8601).
      * @param {Date} endDate End of the insights window (ISO-8601); must be after start_date.
-     * @param {'simulation' | 'label'} [labelTriageTimeBasis] Whether label triage timing is anchored to the simulation or the label.
+     * @param {'simulation' | 'label'} [labelTriageTimeBasis] Whether the window applies to the conversation or to the label. &#x60;simulation&#x60; keeps conversations whose Conversation Time is in the window: the call time stored on an uploaded recording (&#x60;occurred_at&#x60;), or when the conversation was created if it has none. &#x60;label&#x60; keeps labels set in the window.
      * @param {'score' | 'criteria'} [criteriaViewMode] Include Composite Evaluation criterion-pair agreement alongside aggregate-score insights.
      * @throws {RequiredError}
      * @memberof ReviewProjectsApiInterface
@@ -337,7 +337,7 @@ export interface ReviewProjectsApiInterface {
      * @param {string} projectId The project ID (ULID)
      * @param {Date} startDate Start of the insights window (ISO-8601).
      * @param {Date} endDate End of the insights window (ISO-8601); must be after start_date.
-     * @param {'simulation' | 'label'} [labelTriageTimeBasis] Whether label triage timing is anchored to the simulation or the label.
+     * @param {'simulation' | 'label'} [labelTriageTimeBasis] Whether the window applies to the conversation or to the label. &#x60;simulation&#x60; keeps conversations whose Conversation Time is in the window: the call time stored on an uploaded recording (&#x60;occurred_at&#x60;), or when the conversation was created if it has none. &#x60;label&#x60; keeps labels set in the window.
      * @param {'score' | 'criteria'} [criteriaViewMode] Include Composite Evaluation criterion-pair agreement alongside aggregate-score insights.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}

@@ -19,7 +19,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
-from typing import Any, ClassVar, Dict, List, Optional
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from coval_sdk.models.test_cases_api_test_case_resource_script_turns_inner import TestCasesAPITestCaseResourceScriptTurnsInner
 from typing import Optional, Set
@@ -37,12 +37,13 @@ class TestCasesAPIUpdateTestCaseRequest(BaseModel):
     expected_output_json: Optional[Dict[str, Any]] = Field(default=None, description="Expected output as JSON object")
     description: Optional[StrictStr] = Field(default=None, description="Human-readable description")
     input_type: Optional[StrictStr] = Field(default=None, description="Type of input for the test case. SCRIPT requires non-empty script_turns. Changing input_type from SCRIPT to another value clears script_turns. IVR_CRAWL is crawler-managed and cannot be selected through this API. ")
+    agent_response_wait_timeout_seconds: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="Seconds to wait for an agent response. Zero waits indefinitely within the simulation duration limit. Null uses the global default of 20 seconds. Omit to keep the current value.")
     script_turns: Optional[List[TestCasesAPITestCaseResourceScriptTurnsInner]] = Field(default=None, description="Ordered persona turns. For new integrations, provide a non-empty top-level array when input_type is SCRIPT and omit it otherwise. Changing input_type away from SCRIPT clears this field. Each entry is either a bare string (spoken text), {\"type\": \"text\", \"text\": ...} (spoken text, explicit form), {\"type\": \"dtmf\", \"digits\": ...} (keypad presses; digits 0-9, *, #, and phone punctuation), or {\"type\": \"skip\"} (the persona stays silent for one turn).")
     simulation_metadata_input: Optional[Dict[str, Any]] = Field(default=None, description="Legacy simulation metadata. For SCRIPT cases, use the top-level script_turns field. A nested script_turns input remains accepted for backward compatibility but is deprecated. API-wrapper headers accept strings to set or replace credentials and opaque saved objects to retain them. Removing a header deletes its credential. Encrypted credentials require replacement values when the HTTPS origin changes. While encrypted writes are disabled, entirely legacy configurations retain their existing storage and execution behavior. ")
     metric_input: Optional[Dict[str, Any]] = Field(default=None, description="Input for metrics")
     user_notes: Optional[StrictStr] = Field(default=None, description="User notes")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["input_str", "test_set_id", "expected_behaviors", "expected_output_str", "expected_output_json", "description", "input_type", "script_turns", "simulation_metadata_input", "metric_input", "user_notes"]
+    __properties: ClassVar[List[str]] = ["input_str", "test_set_id", "expected_behaviors", "expected_output_str", "expected_output_json", "description", "input_type", "agent_response_wait_timeout_seconds", "script_turns", "simulation_metadata_input", "metric_input", "user_notes"]
 
     @field_validator('input_type')
     def input_type_validate_enum(cls, value):
@@ -127,6 +128,11 @@ class TestCasesAPIUpdateTestCaseRequest(BaseModel):
         if self.input_type is None and "input_type" in self.model_fields_set:
             _dict['input_type'] = None
 
+        # set to None if agent_response_wait_timeout_seconds (nullable) is None
+        # and model_fields_set contains the field
+        if self.agent_response_wait_timeout_seconds is None and "agent_response_wait_timeout_seconds" in self.model_fields_set:
+            _dict['agent_response_wait_timeout_seconds'] = None
+
         # set to None if script_turns (nullable) is None
         # and model_fields_set contains the field
         if self.script_turns is None and "script_turns" in self.model_fields_set:
@@ -156,6 +162,7 @@ class TestCasesAPIUpdateTestCaseRequest(BaseModel):
             "expected_output_json": obj.get("expected_output_json"),
             "description": obj.get("description"),
             "input_type": obj.get("input_type"),
+            "agent_response_wait_timeout_seconds": obj.get("agent_response_wait_timeout_seconds"),
             "script_turns": [TestCasesAPITestCaseResourceScriptTurnsInner.from_dict(_item) for _item in obj["script_turns"]] if obj.get("script_turns") is not None else None,
             "simulation_metadata_input": obj.get("simulation_metadata_input"),
             "metric_input": obj.get("metric_input"),

@@ -837,6 +837,7 @@ Class | Method | HTTP request | Description
  - [CovalRunsAPIRunProgress](docs/CovalRunsAPIRunProgress.md)
  - [CovalRunsAPIRunResource](docs/CovalRunsAPIRunResource.md)
  - [CovalRunsAPIRunResults](docs/CovalRunsAPIRunResults.md)
+ - [CovalRunsAPIRunStrategy](docs/CovalRunsAPIRunStrategy.md)
  - [CovalRunsAPIRunTagResource](docs/CovalRunsAPIRunTagResource.md)
  - [CovalRunsAPISimulationStatus](docs/CovalRunsAPISimulationStatus.md)
  - [CovalRunsAPIUpdateRunRequest](docs/CovalRunsAPIUpdateRunRequest.md)

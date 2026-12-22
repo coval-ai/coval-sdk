@@ -34,7 +34,7 @@ export interface TestSetsAPIKeyedTestSetRequest {
      */
     resource_key: string;
     /**
-     * The name Transcript Stream is reserved for uploaded conversations.
+     * User-visible name. Multiple test sets can share it.
      * @type {string}
      * @memberof TestSetsAPIKeyedTestSetRequest
      */

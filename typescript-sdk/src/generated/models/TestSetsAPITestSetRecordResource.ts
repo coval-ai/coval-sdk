@@ -62,6 +62,12 @@ export interface TestSetsAPITestSetRecordResource {
      */
     input_type?: string | null;
     /**
+     * Seconds to wait for an agent response. Zero waits indefinitely within the simulation duration limit. Null uses the global default of 20 seconds.
+     * @type {number}
+     * @memberof TestSetsAPITestSetRecordResource
+     */
+    agent_response_wait_timeout_seconds?: number | null;
+    /**
      * 
      * @type {Array<string>}
      * @memberof TestSetsAPITestSetRecordResource
@@ -135,6 +141,7 @@ export function TestSetsAPITestSetRecordResourceFromJSONTyped(json: any, ignoreD
         'id': json['id'],
         'input': json['input'],
         'input_type': json['input_type'] == null ? undefined : json['input_type'],
+        'agent_response_wait_timeout_seconds': json['agent_response_wait_timeout_seconds'] == null ? undefined : json['agent_response_wait_timeout_seconds'],
         'expected_behaviors': json['expected_behaviors'] == null ? undefined : json['expected_behaviors'],
         'expected_output': json['expected_output'] == null ? undefined : json['expected_output'],
         'description': json['description'] == null ? undefined : json['description'],
@@ -159,6 +166,7 @@ export function TestSetsAPITestSetRecordResourceToJSONTyped(value?: Omit<TestSet
         'id': value['id'],
         'input': value['input'],
         'input_type': value['input_type'],
+        'agent_response_wait_timeout_seconds': value['agent_response_wait_timeout_seconds'],
         'expected_behaviors': value['expected_behaviors'],
         'expected_output': value['expected_output'],
         'description': value['description'],

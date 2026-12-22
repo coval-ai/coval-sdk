@@ -483,6 +483,7 @@ export * from './CovalRunsAPIRunDetailResource.js';
 export * from './CovalRunsAPIRunProgress.js';
 export * from './CovalRunsAPIRunResource.js';
 export * from './CovalRunsAPIRunResults.js';
+export * from './CovalRunsAPIRunStrategy.js';
 export * from './CovalRunsAPIRunTagResource.js';
 export * from './CovalRunsAPISimulationStatus.js';
 export * from './CovalRunsAPIUpdateRunRequest.js';

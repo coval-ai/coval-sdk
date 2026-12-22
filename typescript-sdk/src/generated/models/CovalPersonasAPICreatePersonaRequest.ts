@@ -78,7 +78,7 @@ export interface CovalPersonasAPICreatePersonaRequest {
      */
     custom_voice_id?: string | null;
     /**
-     * Voice simulations only. Seconds without speech from the agent or the persona before the persona checks in with the next idle_checkin_texts line instead of re-prompting its LLM. Unset keeps the simulator's idle timeout (30 seconds on WebSocket agents). Setting any idle check-in field replaces the hold_music_timeout_seconds hang-up. Not used by silent, scripted or uploaded-audio simulations.
+     * Voice simulations only. Seconds without speech from the agent or the persona before the persona checks in with the next idle_checkin_texts line instead of re-prompting its LLM. An explicit test case response wait takes precedence. Setting any idle check-in field replaces the hold_music_timeout_seconds hang-up. Not used by silent, scripted or uploaded-audio simulations.
      * @type {number}
      * @memberof CovalPersonasAPICreatePersonaRequest
      */

@@ -1555,7 +1555,7 @@ class ReviewProjectsApi:
         project_id: Annotated[StrictStr, Field(description="The project ID (ULID)")],
         start_date: Annotated[datetime, Field(description="Start of the insights window (ISO-8601).")],
         end_date: Annotated[datetime, Field(description="End of the insights window (ISO-8601); must be after start_date.")],
-        label_triage_time_basis: Annotated[Optional[StrictStr], Field(description="Whether label triage timing is anchored to the simulation or the label.")] = None,
+        label_triage_time_basis: Annotated[Optional[StrictStr], Field(description="Whether the window applies to the conversation or to the label. `simulation` keeps conversations whose Conversation Time is in the window: the call time stored on an uploaded recording (`occurred_at`), or when the conversation was created if it has none. `label` keeps labels set in the window.")] = None,
         criteria_view_mode: Annotated[Optional[StrictStr], Field(description="Include Composite Evaluation criterion-pair agreement alongside aggregate-score insights.")] = None,
         _request_timeout: Union[
             None,
@@ -1580,7 +1580,7 @@ class ReviewProjectsApi:
         :type start_date: datetime
         :param end_date: End of the insights window (ISO-8601); must be after start_date. (required)
         :type end_date: datetime
-        :param label_triage_time_basis: Whether label triage timing is anchored to the simulation or the label.
+        :param label_triage_time_basis: Whether the window applies to the conversation or to the label. `simulation` keeps conversations whose Conversation Time is in the window: the call time stored on an uploaded recording (`occurred_at`), or when the conversation was created if it has none. `label` keeps labels set in the window.
         :type label_triage_time_basis: str
         :param criteria_view_mode: Include Composite Evaluation criterion-pair agreement alongside aggregate-score insights.
         :type criteria_view_mode: str
@@ -1645,7 +1645,7 @@ class ReviewProjectsApi:
         project_id: Annotated[StrictStr, Field(description="The project ID (ULID)")],
         start_date: Annotated[datetime, Field(description="Start of the insights window (ISO-8601).")],
         end_date: Annotated[datetime, Field(description="End of the insights window (ISO-8601); must be after start_date.")],
-        label_triage_time_basis: Annotated[Optional[StrictStr], Field(description="Whether label triage timing is anchored to the simulation or the label.")] = None,
+        label_triage_time_basis: Annotated[Optional[StrictStr], Field(description="Whether the window applies to the conversation or to the label. `simulation` keeps conversations whose Conversation Time is in the window: the call time stored on an uploaded recording (`occurred_at`), or when the conversation was created if it has none. `label` keeps labels set in the window.")] = None,
         criteria_view_mode: Annotated[Optional[StrictStr], Field(description="Include Composite Evaluation criterion-pair agreement alongside aggregate-score insights.")] = None,
         _request_timeout: Union[
             None,
@@ -1670,7 +1670,7 @@ class ReviewProjectsApi:
         :type start_date: datetime
         :param end_date: End of the insights window (ISO-8601); must be after start_date. (required)
         :type end_date: datetime
-        :param label_triage_time_basis: Whether label triage timing is anchored to the simulation or the label.
+        :param label_triage_time_basis: Whether the window applies to the conversation or to the label. `simulation` keeps conversations whose Conversation Time is in the window: the call time stored on an uploaded recording (`occurred_at`), or when the conversation was created if it has none. `label` keeps labels set in the window.
         :type label_triage_time_basis: str
         :param criteria_view_mode: Include Composite Evaluation criterion-pair agreement alongside aggregate-score insights.
         :type criteria_view_mode: str
@@ -1735,7 +1735,7 @@ class ReviewProjectsApi:
         project_id: Annotated[StrictStr, Field(description="The project ID (ULID)")],
         start_date: Annotated[datetime, Field(description="Start of the insights window (ISO-8601).")],
         end_date: Annotated[datetime, Field(description="End of the insights window (ISO-8601); must be after start_date.")],
-        label_triage_time_basis: Annotated[Optional[StrictStr], Field(description="Whether label triage timing is anchored to the simulation or the label.")] = None,
+        label_triage_time_basis: Annotated[Optional[StrictStr], Field(description="Whether the window applies to the conversation or to the label. `simulation` keeps conversations whose Conversation Time is in the window: the call time stored on an uploaded recording (`occurred_at`), or when the conversation was created if it has none. `label` keeps labels set in the window.")] = None,
         criteria_view_mode: Annotated[Optional[StrictStr], Field(description="Include Composite Evaluation criterion-pair agreement alongside aggregate-score insights.")] = None,
         _request_timeout: Union[
             None,
@@ -1760,7 +1760,7 @@ class ReviewProjectsApi:
         :type start_date: datetime
         :param end_date: End of the insights window (ISO-8601); must be after start_date. (required)
         :type end_date: datetime
-        :param label_triage_time_basis: Whether label triage timing is anchored to the simulation or the label.
+        :param label_triage_time_basis: Whether the window applies to the conversation or to the label. `simulation` keeps conversations whose Conversation Time is in the window: the call time stored on an uploaded recording (`occurred_at`), or when the conversation was created if it has none. `label` keeps labels set in the window.
         :type label_triage_time_basis: str
         :param criteria_view_mode: Include Composite Evaluation criterion-pair agreement alongside aggregate-score insights.
         :type criteria_view_mode: str

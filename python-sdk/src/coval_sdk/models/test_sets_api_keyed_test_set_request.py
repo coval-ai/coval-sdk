@@ -31,7 +31,7 @@ class TestSetsAPIKeyedTestSetRequest(BaseModel):
     TestSetsAPIKeyedTestSetRequest
     """ # noqa: E501
     resource_key: Annotated[str, Field(min_length=1, strict=True, max_length=200)] = Field(description="Opaque, case-sensitive key scoped to the organization and workspace.")
-    display_name: Annotated[str, Field(min_length=1, strict=True, max_length=100)] = Field(description="The name Transcript Stream is reserved for uploaded conversations.")
+    display_name: Annotated[str, Field(min_length=1, strict=True, max_length=100)] = Field(description="User-visible name. Multiple test sets can share it.")
     test_cases: Annotated[List[TestSetsAPIInitialTestCaseInput], Field(min_length=1, max_length=50)]
     prompt: Optional[Annotated[str, Field(strict=True, max_length=10000)]] = Field(default=None, description="Shared instructions. Omission or null clears the prompt.")
     __properties: ClassVar[List[str]] = ["resource_key", "display_name", "test_cases", "prompt"]

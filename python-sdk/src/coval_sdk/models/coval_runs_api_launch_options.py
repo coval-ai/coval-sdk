@@ -21,6 +21,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from coval_sdk.models.coval_runs_api_run_strategy import CovalRunsAPIRunStrategy
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,12 +31,13 @@ class CovalRunsAPILaunchOptions(BaseModel):
     Execution options for launching simulations.
     """ # noqa: E501
     iteration_count: Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]] = Field(default=1, description="Number of times to run each test case.")
-    concurrency: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = Field(default=1, description="Number of simulations to run concurrently.")
+    concurrency: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = Field(default=1, description="Maximum number of simulations to run concurrently, subject to organization limits and run size.")
+    run_strategy: Optional[CovalRunsAPIRunStrategy] = None
     sub_sample_size: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="Number of test cases to randomly sample from the test set. Set to 0 (default) to use all test cases. When set to a positive value, a random subset of that size will be selected for the run. ")
     sub_sample_seed: Optional[Annotated[int, Field(le=2147483647, strict=True, ge=0)]] = Field(default=None, description="Random seed for reproducible sub-sampling. Providing the same seed with the same sub_sample_size will select the same test cases. Only used when sub_sample_size > 0. If null, a random seed is used. Valid range: 0 to 2,147,483,647 (2^31 - 1). ")
     test_case_ids: Optional[Annotated[List[StrictStr], Field(min_length=1, max_length=100)]] = Field(default=None, description="Specific test case IDs to run. When provided, only these test cases will be executed. All IDs must belong to the specified test set and be active. Mutually exclusive with `sub_sample_size`. ")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["iteration_count", "concurrency", "sub_sample_size", "sub_sample_seed", "test_case_ids"]
+    __properties: ClassVar[List[str]] = ["iteration_count", "concurrency", "run_strategy", "sub_sample_size", "sub_sample_seed", "test_case_ids"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -78,6 +80,9 @@ class CovalRunsAPILaunchOptions(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of run_strategy
+        if self.run_strategy:
+            _dict['run_strategy'] = self.run_strategy.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -107,6 +112,7 @@ class CovalRunsAPILaunchOptions(BaseModel):
         _obj = cls.model_validate({
             "iteration_count": obj.get("iteration_count") if obj.get("iteration_count") is not None else 1,
             "concurrency": obj.get("concurrency") if obj.get("concurrency") is not None else 1,
+            "run_strategy": CovalRunsAPIRunStrategy.from_dict(obj["run_strategy"]) if obj.get("run_strategy") is not None else None,
             "sub_sample_size": obj.get("sub_sample_size") if obj.get("sub_sample_size") is not None else 0,
             "sub_sample_seed": obj.get("sub_sample_seed"),
             "test_case_ids": obj.get("test_case_ids")

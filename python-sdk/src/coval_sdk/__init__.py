@@ -558,6 +558,7 @@ __all__ = [
     "CovalRunsAPIRunProgress",
     "CovalRunsAPIRunResource",
     "CovalRunsAPIRunResults",
+    "CovalRunsAPIRunStrategy",
     "CovalRunsAPIRunTagResource",
     "CovalRunsAPISimulationStatus",
     "CovalRunsAPIUpdateRunRequest",
@@ -1339,6 +1340,7 @@ from coval_sdk.models.coval_runs_api_run_detail_resource import CovalRunsAPIRunD
 from coval_sdk.models.coval_runs_api_run_progress import CovalRunsAPIRunProgress as CovalRunsAPIRunProgress
 from coval_sdk.models.coval_runs_api_run_resource import CovalRunsAPIRunResource as CovalRunsAPIRunResource
 from coval_sdk.models.coval_runs_api_run_results import CovalRunsAPIRunResults as CovalRunsAPIRunResults
+from coval_sdk.models.coval_runs_api_run_strategy import CovalRunsAPIRunStrategy as CovalRunsAPIRunStrategy
 from coval_sdk.models.coval_runs_api_run_tag_resource import CovalRunsAPIRunTagResource as CovalRunsAPIRunTagResource
 from coval_sdk.models.coval_runs_api_simulation_status import CovalRunsAPISimulationStatus as CovalRunsAPISimulationStatus
 from coval_sdk.models.coval_runs_api_update_run_request import CovalRunsAPIUpdateRunRequest as CovalRunsAPIUpdateRunRequest

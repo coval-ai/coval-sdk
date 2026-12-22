@@ -19,7 +19,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
-from typing import Any, ClassVar, Dict, List, Optional
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from coval_sdk.models.test_sets_api_initial_test_case_input_script_turns_inner import TestSetsAPIInitialTestCaseInputScriptTurnsInner
 from typing import Optional, Set
@@ -31,12 +31,13 @@ class TestSetsAPIInitialTestCaseInput(BaseModel):
     TestSetsAPIInitialTestCaseInput
     """ # noqa: E501
     input_str: Annotated[str, Field(min_length=1, strict=True, max_length=10000)] = Field(description="Complete, non-blank scenario or script instructions.")
+    agent_response_wait_timeout_seconds: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="Seconds to wait for an agent response. Zero waits indefinitely within the simulation duration limit. Null uses the global default of 20 seconds. Omission also uses the default.")
     description: Optional[Annotated[str, Field(strict=True, max_length=2000)]] = Field(default=None, description="Short case description. Null or omitted leaves it unset.")
     expected_behaviors: Optional[Annotated[List[StrictStr], Field(max_length=25)]] = Field(default=None, description="Expected behaviors. Null or omitted leaves them unset.")
     expected_output_json: Optional[Dict[str, Any]] = None
     input_type: Optional[StrictStr] = 'SCENARIO'
     script_turns: Optional[Annotated[List[TestSetsAPIInitialTestCaseInputScriptTurnsInner], Field(min_length=1, max_length=100)]] = Field(default=None, description="Required for SCRIPT, otherwise omitted or null. Ordered spoken text, text objects, DTMF presses or silent skip turns. Bare and typed text turns must not be blank.")
-    __properties: ClassVar[List[str]] = ["input_str", "description", "expected_behaviors", "expected_output_json", "input_type", "script_turns"]
+    __properties: ClassVar[List[str]] = ["input_str", "agent_response_wait_timeout_seconds", "description", "expected_behaviors", "expected_output_json", "input_type", "script_turns"]
 
     @field_validator('input_type')
     def input_type_validate_enum(cls, value):
@@ -94,6 +95,11 @@ class TestSetsAPIInitialTestCaseInput(BaseModel):
                 if _item_script_turns:
                     _items.append(_item_script_turns.to_dict())
             _dict['script_turns'] = _items
+        # set to None if agent_response_wait_timeout_seconds (nullable) is None
+        # and model_fields_set contains the field
+        if self.agent_response_wait_timeout_seconds is None and "agent_response_wait_timeout_seconds" in self.model_fields_set:
+            _dict['agent_response_wait_timeout_seconds'] = None
+
         # set to None if description (nullable) is None
         # and model_fields_set contains the field
         if self.description is None and "description" in self.model_fields_set:
@@ -122,6 +128,7 @@ class TestSetsAPIInitialTestCaseInput(BaseModel):
 
         _obj = cls.model_validate({
             "input_str": obj.get("input_str"),
+            "agent_response_wait_timeout_seconds": obj.get("agent_response_wait_timeout_seconds"),
             "description": obj.get("description"),
             "expected_behaviors": obj.get("expected_behaviors"),
             "expected_output_json": obj.get("expected_output_json"),

@@ -34,6 +34,12 @@ export interface TestSetsAPIInitialTestCaseInput {
      */
     input_str: string;
     /**
+     * Seconds to wait for an agent response. Zero waits indefinitely within the simulation duration limit. Null uses the global default of 20 seconds. Omission also uses the default.
+     * @type {number}
+     * @memberof TestSetsAPIInitialTestCaseInput
+     */
+    agent_response_wait_timeout_seconds?: number | null;
+    /**
      * Short case description. Null or omitted leaves it unset.
      * @type {string}
      * @memberof TestSetsAPIInitialTestCaseInput
@@ -95,6 +101,7 @@ export function TestSetsAPIInitialTestCaseInputFromJSONTyped(json: any, ignoreDi
     return {
         
         'input_str': json['input_str'],
+        'agent_response_wait_timeout_seconds': json['agent_response_wait_timeout_seconds'] == null ? undefined : json['agent_response_wait_timeout_seconds'],
         'description': json['description'] == null ? undefined : json['description'],
         'expected_behaviors': json['expected_behaviors'] == null ? undefined : json['expected_behaviors'],
         'expected_output_json': json['expected_output_json'] == null ? undefined : json['expected_output_json'],
@@ -115,6 +122,7 @@ export function TestSetsAPIInitialTestCaseInputToJSONTyped(value?: TestSetsAPIIn
     return {
         
         'input_str': value['input_str'],
+        'agent_response_wait_timeout_seconds': value['agent_response_wait_timeout_seconds'],
         'description': value['description'],
         'expected_behaviors': value['expected_behaviors'],
         'expected_output_json': value['expected_output_json'],

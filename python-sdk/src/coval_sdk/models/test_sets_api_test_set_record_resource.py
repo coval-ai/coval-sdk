@@ -20,7 +20,8 @@ import json
 
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
+from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -36,6 +37,7 @@ class TestSetsAPITestSetRecordResource(BaseModel):
     id: StrictStr
     input: StrictStr = Field(description="Test case input string.")
     input_type: Optional[StrictStr] = None
+    agent_response_wait_timeout_seconds: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="Seconds to wait for an agent response. Zero waits indefinitely within the simulation duration limit. Null uses the global default of 20 seconds.")
     expected_behaviors: Optional[List[StrictStr]] = None
     expected_output: Optional[Any] = Field(default=None, description="Expected output specification, if set.")
     description: Optional[StrictStr] = None
@@ -44,7 +46,7 @@ class TestSetsAPITestSetRecordResource(BaseModel):
     update_time: Optional[datetime] = None
     test_set_id: Optional[StrictStr] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["created_at", "created_by", "updated_at", "updated_by", "id", "input", "input_type", "expected_behaviors", "expected_output", "description", "user_notes", "create_time", "update_time", "test_set_id"]
+    __properties: ClassVar[List[str]] = ["created_at", "created_by", "updated_at", "updated_by", "id", "input", "input_type", "agent_response_wait_timeout_seconds", "expected_behaviors", "expected_output", "description", "user_notes", "create_time", "update_time", "test_set_id"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -125,6 +127,11 @@ class TestSetsAPITestSetRecordResource(BaseModel):
         if self.input_type is None and "input_type" in self.model_fields_set:
             _dict['input_type'] = None
 
+        # set to None if agent_response_wait_timeout_seconds (nullable) is None
+        # and model_fields_set contains the field
+        if self.agent_response_wait_timeout_seconds is None and "agent_response_wait_timeout_seconds" in self.model_fields_set:
+            _dict['agent_response_wait_timeout_seconds'] = None
+
         # set to None if expected_output (nullable) is None
         # and model_fields_set contains the field
         if self.expected_output is None and "expected_output" in self.model_fields_set:
@@ -174,6 +181,7 @@ class TestSetsAPITestSetRecordResource(BaseModel):
             "id": obj.get("id"),
             "input": obj.get("input"),
             "input_type": obj.get("input_type"),
+            "agent_response_wait_timeout_seconds": obj.get("agent_response_wait_timeout_seconds"),
             "expected_behaviors": obj.get("expected_behaviors"),
             "expected_output": obj.get("expected_output"),
             "description": obj.get("description"),

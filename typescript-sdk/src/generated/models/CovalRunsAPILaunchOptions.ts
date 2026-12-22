@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime.js';
+import type { CovalRunsAPIRunStrategy } from './CovalRunsAPIRunStrategy.js';
+import {
+    CovalRunsAPIRunStrategyFromJSON,
+    CovalRunsAPIRunStrategyFromJSONTyped,
+    CovalRunsAPIRunStrategyToJSON,
+    CovalRunsAPIRunStrategyToJSONTyped,
+} from './CovalRunsAPIRunStrategy.js';
+
 /**
  * Execution options for launching simulations.
  * @export
@@ -26,11 +34,17 @@ export interface CovalRunsAPILaunchOptions {
      */
     iteration_count?: number;
     /**
-     * Number of simulations to run concurrently.
+     * Maximum number of simulations to run concurrently, subject to organization limits and run size.
      * @type {number}
      * @memberof CovalRunsAPILaunchOptions
      */
     concurrency?: number;
+    /**
+     * 
+     * @type {CovalRunsAPIRunStrategy}
+     * @memberof CovalRunsAPILaunchOptions
+     */
+    run_strategy?: CovalRunsAPIRunStrategy;
     /**
      * Number of test cases to randomly sample from the test set.
      * Set to 0 (default) to use all test cases. When set to a positive value,
@@ -80,6 +94,7 @@ export function CovalRunsAPILaunchOptionsFromJSONTyped(json: any, ignoreDiscrimi
         
         'iteration_count': json['iteration_count'] == null ? undefined : json['iteration_count'],
         'concurrency': json['concurrency'] == null ? undefined : json['concurrency'],
+        'run_strategy': json['run_strategy'] == null ? undefined : CovalRunsAPIRunStrategyFromJSON(json['run_strategy']),
         'sub_sample_size': json['sub_sample_size'] == null ? undefined : json['sub_sample_size'],
         'sub_sample_seed': json['sub_sample_seed'] == null ? undefined : json['sub_sample_seed'],
         'test_case_ids': json['test_case_ids'] == null ? undefined : json['test_case_ids'],
@@ -99,6 +114,7 @@ export function CovalRunsAPILaunchOptionsToJSONTyped(value?: CovalRunsAPILaunchO
         
         'iteration_count': value['iteration_count'],
         'concurrency': value['concurrency'],
+        'run_strategy': CovalRunsAPIRunStrategyToJSON(value['run_strategy']),
         'sub_sample_size': value['sub_sample_size'],
         'sub_sample_seed': value['sub_sample_seed'],
         'test_case_ids': value['test_case_ids'],

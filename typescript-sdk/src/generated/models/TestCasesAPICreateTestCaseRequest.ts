@@ -104,6 +104,12 @@ export interface TestCasesAPICreateTestCaseRequest {
      */
     input_type?: TestCasesAPICreateTestCaseRequestInputTypeEnum | null;
     /**
+     * Seconds to wait for an agent response. Zero waits indefinitely within the simulation duration limit. Null uses the global default of 20 seconds. Omission also uses the default.
+     * @type {number}
+     * @memberof TestCasesAPICreateTestCaseRequest
+     */
+    agent_response_wait_timeout_seconds?: number | null;
+    /**
      * Ordered persona turns. For new integrations, provide a non-empty top-level array when input_type is SCRIPT and omit it otherwise. Changing input_type away from SCRIPT clears this field. Each entry is either a bare string (spoken text), {"type": "text", "text": ...} (spoken text, explicit form), {"type": "dtmf", "digits": ...} (keypad presses; digits 0-9, *, #, and phone punctuation), or {"type": "skip"} (the persona stays silent for one turn).
      * @type {Array<TestCasesAPITestCaseResourceScriptTurnsInner>}
      * @memberof TestCasesAPICreateTestCaseRequest
@@ -175,6 +181,7 @@ export function TestCasesAPICreateTestCaseRequestFromJSONTyped(json: any, ignore
         'expected_output_json': json['expected_output_json'] == null ? undefined : json['expected_output_json'],
         'description': json['description'] == null ? undefined : json['description'],
         'input_type': json['input_type'] == null ? undefined : json['input_type'],
+        'agent_response_wait_timeout_seconds': json['agent_response_wait_timeout_seconds'] == null ? undefined : json['agent_response_wait_timeout_seconds'],
         'script_turns': json['script_turns'] == null ? undefined : ((json['script_turns'] as Array<any>).map(TestCasesAPITestCaseResourceScriptTurnsInnerFromJSON)),
         'simulation_metadata_input': json['simulation_metadata_input'] == null ? undefined : json['simulation_metadata_input'],
         'metric_input': json['metric_input'] == null ? undefined : json['metric_input'],
@@ -200,6 +207,7 @@ export function TestCasesAPICreateTestCaseRequestToJSONTyped(value?: TestCasesAP
         'expected_output_json': value['expected_output_json'],
         'description': value['description'],
         'input_type': value['input_type'],
+        'agent_response_wait_timeout_seconds': value['agent_response_wait_timeout_seconds'],
         'script_turns': value['script_turns'] == null ? undefined : ((value['script_turns'] as Array<any>).map(TestCasesAPITestCaseResourceScriptTurnsInnerToJSON)),
         'simulation_metadata_input': value['simulation_metadata_input'],
         'metric_input': value['metric_input'],
