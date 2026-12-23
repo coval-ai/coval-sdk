@@ -35,7 +35,7 @@ class CovalReviewsAPICreateReviewAnnotationRequest(BaseModel):
     assignee: Optional[Annotated[str, Field(min_length=1, strict=True)]] = Field(default=None, description="Legacy reviewer email; accepted without a matching user. New answers receive a User ID when safely resolved.")
     ground_truth_float_value: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Optional ground truth numeric value; completion also depends on applicable project rules")
     ground_truth_string_value: Optional[StrictStr] = Field(default=None, description="Optional ground truth string value; completion also depends on applicable project rules")
-    ground_truth_subvalues_by_timestamp: Optional[List[Dict[str, Any]]] = Field(default=None, description="Optional ground truth subvalues")
+    ground_truth_subvalues_by_timestamp: Optional[List[Dict[str, Any]]] = Field(default=None, description="Optional ground truth subvalues. Each entry must be an object. One with an `output_type` also needs `start_offset` and `end_offset` values that read as numbers and a known `output_type` (and a known `role` if given); one without is saved as given. An entry that breaks these rules returns HTTP 400.")
     reviewer_notes: Optional[StrictStr] = Field(default=None, description="Optional reviewer notes")
     annotations: Optional[Any] = None
     ground_truth_json: Optional[Any] = None

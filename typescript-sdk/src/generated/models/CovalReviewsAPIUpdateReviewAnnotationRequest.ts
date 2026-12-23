@@ -40,7 +40,7 @@ export interface CovalReviewsAPIUpdateReviewAnnotationRequest {
      */
     ground_truth_string_value?: string | null;
     /**
-     * Ground truth subvalues
+     * Ground truth subvalues. Each entry must be an object. One with an `output_type` also needs `start_offset` and `end_offset` values that read as numbers and a known `output_type` (and a known `role` if given); one without is saved as given. An entry that breaks these rules returns HTTP 400.
      * @type {Array<object>}
      * @memberof CovalReviewsAPIUpdateReviewAnnotationRequest
      */

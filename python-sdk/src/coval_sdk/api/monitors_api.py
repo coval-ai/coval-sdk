@@ -102,7 +102,6 @@ class MonitorsApi:
             '400': "CovalMonitorsAPIErrorResponse",
             '401': "CovalMonitorsAPIErrorResponse",
             '403': "CovalMonitorsAPIErrorResponse",
-            '409': "CovalMonitorsAPIErrorResponse",
             '500': "CovalMonitorsAPIErrorResponse",
         }
         response_data = self.api_client.call_api(
@@ -174,7 +173,6 @@ class MonitorsApi:
             '400': "CovalMonitorsAPIErrorResponse",
             '401': "CovalMonitorsAPIErrorResponse",
             '403': "CovalMonitorsAPIErrorResponse",
-            '409': "CovalMonitorsAPIErrorResponse",
             '500': "CovalMonitorsAPIErrorResponse",
         }
         response_data = self.api_client.call_api(
@@ -246,7 +244,6 @@ class MonitorsApi:
             '400': "CovalMonitorsAPIErrorResponse",
             '401': "CovalMonitorsAPIErrorResponse",
             '403': "CovalMonitorsAPIErrorResponse",
-            '409': "CovalMonitorsAPIErrorResponse",
             '500': "CovalMonitorsAPIErrorResponse",
         }
         response_data = self.api_client.call_api(

@@ -31,7 +31,7 @@ class CovalReviewsAPIUpdateReviewAnnotationRequest(BaseModel):
     """ # noqa: E501
     ground_truth_float_value: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Ground truth numeric value; completion also depends on applicable project rules")
     ground_truth_string_value: Optional[StrictStr] = Field(default=None, description="Ground truth string value; completion also depends on applicable project rules")
-    ground_truth_subvalues_by_timestamp: Optional[List[Dict[str, Any]]] = Field(default=None, description="Ground truth subvalues")
+    ground_truth_subvalues_by_timestamp: Optional[List[Dict[str, Any]]] = Field(default=None, description="Ground truth subvalues. Each entry must be an object. One with an `output_type` also needs `start_offset` and `end_offset` values that read as numbers and a known `output_type` (and a known `role` if given); one without is saved as given. An entry that breaks these rules returns HTTP 400.")
     reviewer_notes: Optional[StrictStr] = Field(default=None, description="Reviewer notes")
     priority: Optional[CovalReviewsAPIAnnotationPriority] = None
     assignee: Optional[StrictStr] = Field(default=None, description="Existing reviewer email, retained for compatibility. Omission, null, or the current value leaves the reviewer unchanged. A different non-null value is rejected with HTTP 400 (`INVALID_ARGUMENT`); create an annotation for that reviewer instead. ")
