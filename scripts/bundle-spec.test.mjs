@@ -10,16 +10,21 @@ import { parse } from 'yaml';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const output = join(root, 'dist/coval-openapi.yaml');
 
+function specsDirectory(t) {
+  const directory = mkdtempSync(join(tmpdir(), 'bundle-spec-test-'));
+  const previous = existsSync(output) ? readFileSync(output) : undefined;
+  t.after(() => {
+    rmSync(directory, { recursive: true, force: true });
+    if (previous) writeFileSync(output, previous);
+    else rmSync(output, { force: true });
+  });
+  return directory;
+}
+
 for (const document of ['metrics.yaml', './metrics.yaml', 'metrics-v1.yaml', 'missing.yaml']) {
   test(`bundles published cross-document reference ${document}`, (t) => {
     const catalogOperation = document === 'metrics-v1.yaml' ? 'listMetrics' : 'listCatalog';
-    const directory = mkdtempSync(join(tmpdir(), 'bundle-spec-test-'));
-    const previous = existsSync(output) ? readFileSync(output) : undefined;
-    t.after(() => {
-      rmSync(directory, { recursive: true, force: true });
-      if (previous) writeFileSync(output, previous);
-      else rmSync(output, { force: true });
-    });
+    const directory = specsDirectory(t);
     writeFileSync(join(directory, 'metrics-v1.yaml'), `
 openapi: 3.0.3
 info: { title: Metrics, version: '1' }
@@ -94,3 +99,21 @@ paths:
     }
   });
 }
+
+test('legacy monitors allow repeated names and retain the stale update conflict', (t) => {
+  const directory = specsDirectory(t);
+  writeFileSync(join(directory, 'unrelated-v1.yaml'), `
+openapi: 3.0.3
+info: { title: Unrelated, version: '1' }
+paths: {}
+`);
+  const result = spawnSync(process.execPath, ['scripts/bundle-spec.mjs'], {
+    cwd: root, env: { ...process.env, COVAL_SPECS_DIR: directory }, encoding: 'utf8',
+  });
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  const { paths } = parse(readFileSync(output, 'utf8'));
+  assert.equal(paths['/monitors'].post.responses['409'], undefined);
+  const conflict = paths['/monitors/{monitor_id}'].patch.responses['409'];
+  assert.match(conflict.description, /expected_update_time/);
+  assert.ok(conflict.content['application/json'].schema.$ref);
+});

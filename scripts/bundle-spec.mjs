@@ -163,6 +163,17 @@ const LEGACY_SCHEMA_CORRECTIONS = {
 };
 
 const applyLegacyCorrections = (doc, filename) => {
+  if (filename === 'monitors-v1.yaml') {
+    const create = doc.paths?.['/monitors']?.post?.responses;
+    const update = doc.paths?.['/monitors/{monitor_id}']?.patch?.responses;
+    if (create?.['409']?.description !== 'Monitor name conflict'
+        || create['409'].content?.['application/json']?.example?.error?.code !== 'ALREADY_EXISTS'
+        || update?.['409']?.description !== 'Monitor name conflict') {
+      throw new Error('Legacy monitor conflicts no longer match their frozen source');
+    }
+    delete create['409'];
+    update['409'].description = 'The monitor changed since the supplied expected_update_time. Read it again before retrying.';
+  }
   for (const { schema, properties } of LEGACY_SCHEMA_CORRECTIONS[filename] ?? []) {
     const target = doc.components?.schemas?.[schema]?.properties;
     for (const [name, { frozen, corrected }] of Object.entries(properties)) {
