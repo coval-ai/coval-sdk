@@ -1,6 +1,15 @@
 # CHANGELOG
 
 
+## v0.9.78 (2026-12-23)
+
+### Bug Fixes
+
+- **openapi**: Correct legacy monitor conflict descriptions
+  ([#20](https://github.com/coval-ai/coval-sdk/pull/20),
+  [`792ac62`](https://github.com/coval-ai/coval-sdk/commit/792ac62be8a9f306f0d658d5ad15ca93e7b194e3))
+
+
 ## v0.9.77 (2026-12-22)
 
 ### Bug Fixes
