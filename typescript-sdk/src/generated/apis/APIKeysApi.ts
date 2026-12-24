@@ -147,6 +147,28 @@ export interface APIKeysApiInterface {
     listApiKeys(requestParameters: ListApiKeysRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalAPIKeysAPIListApiKeysResponse>;
 
     /**
+     * Creates request options for revokeCurrentApiKey without sending the request
+     * @throws {RequiredError}
+     * @memberof APIKeysApiInterface
+     */
+    revokeCurrentApiKeyRequestOpts(): Promise<runtime.RequestOpts>;
+
+    /**
+     * Permanently revoke the key sent in `X-API-Key`. Send no request body, query parameters, or key ID. Organization, workspace, and legacy API keys can revoke themselves without key management permissions. Other keys are unaffected.  A revoked key cannot be reactivated. Subsequent requests with it return `401`. Cached authentication for legacy keys can take up to 30 seconds to expire. 
+     * @summary Revoke the current API key
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof APIKeysApiInterface
+     */
+    revokeCurrentApiKeyRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
+
+    /**
+     * Permanently revoke the key sent in `X-API-Key`. Send no request body, query parameters, or key ID. Organization, workspace, and legacy API keys can revoke themselves without key management permissions. Other keys are unaffected.  A revoked key cannot be reactivated. Subsequent requests with it return `401`. Cached authentication for legacy keys can take up to 30 seconds to expire. 
+     * Revoke the current API key
+     */
+    revokeCurrentApiKey(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
+
+    /**
      * Creates request options for updateApiKeyStatus without sending the request
      * @param {string} apiKeyId API key resource ID (ULID, 26 characters)
      * @param {CovalAPIKeysAPIUpdateApiKeyRequest} covalAPIKeysAPIUpdateApiKeyRequest 
@@ -335,6 +357,48 @@ export class APIKeysApi extends runtime.BaseAPI implements APIKeysApiInterface {
     async listApiKeys(requestParameters: ListApiKeysRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalAPIKeysAPIListApiKeysResponse> {
         const response = await this.listApiKeysRaw(requestParameters, initOverrides);
         return await response.value();
+    }
+
+    /**
+     * Creates request options for revokeCurrentApiKey without sending the request
+     */
+    async revokeCurrentApiKeyRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-Key"] = await this.configuration.apiKey("X-API-Key"); // Coval_API_Keys_API_ApiKeyAuth authentication
+        }
+
+
+        let urlPath = `/api-keys/revoke`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Permanently revoke the key sent in `X-API-Key`. Send no request body, query parameters, or key ID. Organization, workspace, and legacy API keys can revoke themselves without key management permissions. Other keys are unaffected.  A revoked key cannot be reactivated. Subsequent requests with it return `401`. Cached authentication for legacy keys can take up to 30 seconds to expire. 
+     * Revoke the current API key
+     */
+    async revokeCurrentApiKeyRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.revokeCurrentApiKeyRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Permanently revoke the key sent in `X-API-Key`. Send no request body, query parameters, or key ID. Organization, workspace, and legacy API keys can revoke themselves without key management permissions. Other keys are unaffected.  A revoked key cannot be reactivated. Subsequent requests with it return `401`. Cached authentication for legacy keys can take up to 30 seconds to expire. 
+     * Revoke the current API key
+     */
+    async revokeCurrentApiKey(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.revokeCurrentApiKeyRaw(initOverrides);
     }
 
     /**

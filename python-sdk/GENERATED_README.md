@@ -100,6 +100,7 @@ Class | Method | HTTP request | Description
 *APIKeysApi* | [**create_api_key**](docs/APIKeysApi.md#create_api_key) | **POST** /api-keys | Create API key
 *APIKeysApi* | [**delete_api_key**](docs/APIKeysApi.md#delete_api_key) | **DELETE** /api-keys/{api_key_id} | Delete API key
 *APIKeysApi* | [**list_api_keys**](docs/APIKeysApi.md#list_api_keys) | **GET** /api-keys | List API keys
+*APIKeysApi* | [**revoke_current_api_key**](docs/APIKeysApi.md#revoke_current_api_key) | **POST** /api-keys/revoke | Revoke the current API key
 *APIKeysApi* | [**update_api_key_status**](docs/APIKeysApi.md#update_api_key_status) | **PATCH** /api-keys/{api_key_id} | Update API key status
 *AgentsApi* | [**create_agent**](docs/AgentsApi.md#create_agent) | **POST** /agents | Connect an agent
 *AgentsApi* | [**create_agent_deployment**](docs/AgentsApi.md#create_agent_deployment) | **POST** /agents/{agent_id}/deployments | Record an agent deployment
