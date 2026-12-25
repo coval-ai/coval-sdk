@@ -20,7 +20,7 @@ import { mapValues } from '../runtime.js';
  */
 export interface CovalMetricsAPIMetricModelResource {
     /**
-     * Canonical colon-separated model identifier
+     * Use this value as `runtime_config.model_version`. Prefer `coval_judge` for compatible standard text judges.
      * @type {string}
      * @memberof CovalMetricsAPIMetricModelResource
      */
@@ -32,11 +32,11 @@ export interface CovalMetricsAPIMetricModelResource {
      */
     display_name: string;
     /**
-     * Model provider
-     * @type {CovalMetricsAPIMetricModelResourceProviderEnum}
+     * Identifier of the model provider. Clients should accept new provider identifiers.
+     * @type {string}
      * @memberof CovalMetricsAPIMetricModelResource
      */
-    provider: CovalMetricsAPIMetricModelResourceProviderEnum;
+    provider: string;
     /**
      * Access tier — standard models are available to all orgs; enterprise models require an Enterprise plan
      * @type {CovalMetricsAPIMetricModelResourceTierEnum}
@@ -49,18 +49,14 @@ export interface CovalMetricsAPIMetricModelResource {
      * @memberof CovalMetricsAPIMetricModelResource
      */
     supports_thinking: boolean;
+    /**
+     * Evaluation modes supported by this model, in alphabetical order. Plan restrictions still apply.
+     * @type {Array<CovalMetricsAPIMetricModelResourceSupportedSurfacesEnum>}
+     * @memberof CovalMetricsAPIMetricModelResource
+     */
+    supported_surfaces: Array<CovalMetricsAPIMetricModelResourceSupportedSurfacesEnum>;
 }
 
-
-/**
- * @export
- */
-export const CovalMetricsAPIMetricModelResourceProviderEnum = {
-    Openai: 'openai',
-    Anthropic: 'anthropic',
-    Google: 'google'
-} as const;
-export type CovalMetricsAPIMetricModelResourceProviderEnum = typeof CovalMetricsAPIMetricModelResourceProviderEnum[keyof typeof CovalMetricsAPIMetricModelResourceProviderEnum];
 
 /**
  * @export
@@ -70,6 +66,18 @@ export const CovalMetricsAPIMetricModelResourceTierEnum = {
     Enterprise: 'enterprise'
 } as const;
 export type CovalMetricsAPIMetricModelResourceTierEnum = typeof CovalMetricsAPIMetricModelResourceTierEnum[keyof typeof CovalMetricsAPIMetricModelResourceTierEnum];
+
+/**
+ * @export
+ */
+export const CovalMetricsAPIMetricModelResourceSupportedSurfacesEnum = {
+    AgentJudge: 'agent_judge',
+    AudioJudge: 'audio_judge',
+    CompositeEvaluation: 'composite_evaluation',
+    RegularTextJudge: 'regular_text_judge',
+    RubricDecisionTree: 'rubric_decision_tree'
+} as const;
+export type CovalMetricsAPIMetricModelResourceSupportedSurfacesEnum = typeof CovalMetricsAPIMetricModelResourceSupportedSurfacesEnum[keyof typeof CovalMetricsAPIMetricModelResourceSupportedSurfacesEnum];
 
 
 /**
@@ -81,6 +89,7 @@ export function instanceOfCovalMetricsAPIMetricModelResource(value: object): val
     if (!('provider' in value) || value['provider'] === undefined) return false;
     if (!('tier' in value) || value['tier'] === undefined) return false;
     if (!('supports_thinking' in value) || value['supports_thinking'] === undefined) return false;
+    if (!('supported_surfaces' in value) || value['supported_surfaces'] === undefined) return false;
     return true;
 }
 
@@ -99,6 +108,7 @@ export function CovalMetricsAPIMetricModelResourceFromJSONTyped(json: any, ignor
         'provider': json['provider'],
         'tier': json['tier'],
         'supports_thinking': json['supports_thinking'],
+        'supported_surfaces': json['supported_surfaces'],
     };
 }
 
@@ -118,6 +128,7 @@ export function CovalMetricsAPIMetricModelResourceToJSONTyped(value?: CovalMetri
         'provider': value['provider'],
         'tier': value['tier'],
         'supports_thinking': value['supports_thinking'],
+        'supported_surfaces': value['supported_surfaces'],
     };
 }
 

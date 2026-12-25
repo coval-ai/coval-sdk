@@ -20,9 +20,10 @@ import { mapValues } from '../runtime.js';
  */
 export interface CovalMetricsAPIMetricRuntimeConfig {
     /**
-     * Model identifier in canonical colon-separated format (e.g.
-     * `"openai:gpt-4.1-mini-2025-04-14"`). Use `GET /v1/models/metric` to list
-     * available models and their identifiers.
+     * Prefer Coval Judge (`coval_judge`) for compatible `STANDARD` text judges when available.
+     * Use the exact `model_id` from `GET /v1/models/metric`. For other modes, choose a
+     * model that supports your evaluation mode and plan. Omit or send `null` to use
+     * the default on creation or keep the current selection on update.
      * 
      * @type {string}
      * @memberof CovalMetricsAPIMetricRuntimeConfig

@@ -28,26 +28,28 @@ class CovalMetricsAPIMetricModelResource(BaseModel):
     """
     A single LLM model available for metric evaluation
     """ # noqa: E501
-    model_id: StrictStr = Field(description="Canonical colon-separated model identifier")
+    model_id: StrictStr = Field(description="Use this value as `runtime_config.model_version`. Prefer `coval_judge` for compatible standard text judges.")
     display_name: StrictStr = Field(description="Human-readable model name")
-    provider: StrictStr = Field(description="Model provider")
+    provider: StrictStr = Field(description="Identifier of the model provider. Clients should accept new provider identifiers.")
     tier: StrictStr = Field(description="Access tier — standard models are available to all orgs; enterprise models require an Enterprise plan")
     supports_thinking: StrictBool = Field(description="Whether extended thinking / reasoning mode is supported on this model")
+    supported_surfaces: List[StrictStr] = Field(description="Evaluation modes supported by this model, in alphabetical order. Plan restrictions still apply.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["model_id", "display_name", "provider", "tier", "supports_thinking"]
-
-    @field_validator('provider')
-    def provider_validate_enum(cls, value):
-        """Validates the enum"""
-        if value not in set(['openai', 'anthropic', 'google']):
-            raise ValueError("must be one of enum values ('openai', 'anthropic', 'google')")
-        return value
+    __properties: ClassVar[List[str]] = ["model_id", "display_name", "provider", "tier", "supports_thinking", "supported_surfaces"]
 
     @field_validator('tier')
     def tier_validate_enum(cls, value):
         """Validates the enum"""
         if value not in set(['standard', 'enterprise']):
             raise ValueError("must be one of enum values ('standard', 'enterprise')")
+        return value
+
+    @field_validator('supported_surfaces')
+    def supported_surfaces_validate_enum(cls, value):
+        """Validates the enum"""
+        for i in value:
+            if i not in set(['agent_judge', 'audio_judge', 'composite_evaluation', 'regular_text_judge', 'rubric_decision_tree']):
+                raise ValueError("each list item must be one of ('agent_judge', 'audio_judge', 'composite_evaluation', 'regular_text_judge', 'rubric_decision_tree')")
         return value
 
     model_config = ConfigDict(
@@ -112,7 +114,8 @@ class CovalMetricsAPIMetricModelResource(BaseModel):
             "display_name": obj.get("display_name"),
             "provider": obj.get("provider"),
             "tier": obj.get("tier"),
-            "supports_thinking": obj.get("supports_thinking")
+            "supports_thinking": obj.get("supports_thinking"),
+            "supported_surfaces": obj.get("supported_surfaces")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

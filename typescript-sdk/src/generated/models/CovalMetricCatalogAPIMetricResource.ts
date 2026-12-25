@@ -399,10 +399,7 @@ export interface CovalMetricCatalogAPIMetricResource {
      */
     audio_filter?: object | null;
     /**
-     * LLM model and thinking configuration for this metric.
-     * Not supported for audio metric types (`METRIC_AUDIO_LLM_BINARY`,
-     * `METRIC_AUDIO_LLM_CATEGORICAL`, `METRIC_AUDIO_LLM_NUMERICAL`),
-     * which always use the platform-default audio model.
+     * Saved model and thinking settings for this metric. `null` means neither setting was specified.
      * 
      * @type {CovalMetricCatalogAPIMetricRuntimeConfig}
      * @memberof CovalMetricCatalogAPIMetricResource

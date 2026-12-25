@@ -90,7 +90,7 @@ class CovalMetricsAPIMetricResource(BaseModel):
     base_prompt_template: Optional[StrictStr] = Field(default=None, description="Custom prompt template used to evaluate each criterion.")
     include_traces: Optional[StrictBool] = Field(default=None, description="Whether OTel trace context is injected into the LLM judge prompt during evaluation. Supported for LLM judge metric types and `METRIC_COMPOSITE_EVALUATION` (`METRIC_LLM_BINARY`, `METRIC_CATEGORICAL`, `METRIC_NUMERICAL_LLM_JUDGE`, `METRIC_AUDIO_LLM_BINARY`, `METRIC_AUDIO_LLM_CATEGORICAL`, `METRIC_AUDIO_LLM_NUMERICAL`, `METRIC_COMPOSITE_EVALUATION`). ")
     audio_filter: Optional[Dict[str, Any]] = Field(default=None, description="The part of the recording an audio metric analyzes, returned as stored. `null` means the metric's default scope. A filter saved in the metric editor is returned as saved even where it predates this schema. ")
-    runtime_config: Optional[CovalMetricsAPIMetricRuntimeConfig] = Field(default=None, description="LLM model and thinking configuration for this metric. Not supported for audio metric types (`METRIC_AUDIO_LLM_BINARY`, `METRIC_AUDIO_LLM_CATEGORICAL`, `METRIC_AUDIO_LLM_NUMERICAL`), which always use the platform-default audio model. ")
+    runtime_config: Optional[CovalMetricsAPIMetricRuntimeConfig] = Field(default=None, description="Saved model and thinking settings for this metric. `null` means neither setting was specified. ")
     target_condition: Optional[CovalMetricsAPITargetCondition] = Field(default=None, description="Target condition for metric evaluation")
     tags: Optional[List[StrictStr]] = Field(default=None, description="Tags associated with this metric")
     create_time: datetime = Field(description="Creation timestamp")

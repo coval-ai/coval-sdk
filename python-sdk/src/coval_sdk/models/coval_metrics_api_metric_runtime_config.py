@@ -28,7 +28,7 @@ class CovalMetricsAPIMetricRuntimeConfig(BaseModel):
     """
     LLM model and thinking configuration for metric execution
     """ # noqa: E501
-    model_version: Optional[StrictStr] = Field(default=None, description="Model identifier in canonical colon-separated format (e.g. `\"openai:gpt-4.1-mini-2025-04-14\"`). Use `GET /v1/models/metric` to list available models and their identifiers. ")
+    model_version: Optional[StrictStr] = Field(default=None, description="Prefer Coval Judge (`coval_judge`) for compatible `STANDARD` text judges when available. Use the exact `model_id` from `GET /v1/models/metric`. For other modes, choose a model that supports your evaluation mode and plan. Omit or send `null` to use the default on creation or keep the current selection on update. ")
     thinking_enabled: Optional[StrictBool] = Field(default=None, description="Enable extended thinking / reasoning mode. Only supported on select enterprise models (`supports_thinking: true` in the model list). Attempting to enable this on an unsupported model returns `400 THINKING_NOT_SUPPORTED`. ")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["model_version", "thinking_enabled"]

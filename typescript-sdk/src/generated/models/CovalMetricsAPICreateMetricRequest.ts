@@ -353,11 +353,9 @@ export interface CovalMetricsAPICreateMetricRequest {
      */
     audio_filter?: CovalMetricsAPIAudioFilterConfig | null;
     /**
-     * Override the LLM model used for metric evaluation. If omitted, the platform default
-     * model is used. Use `GET /v1/models/metric` to list available models.
-     * Not supported for audio metric types (`METRIC_AUDIO_LLM_BINARY`,
-     * `METRIC_AUDIO_LLM_CATEGORICAL`, `METRIC_AUDIO_LLM_NUMERICAL`),
-     * which always use the platform-default audio model.
+     * Prefer `{"model_version": "coval_judge"}` for compatible `STANDARD` text judges
+     * when available. Leave thinking off. For other modes, choose a compatible model
+     * from `GET /v1/models/metric` or omit this field to use the metric defaults.
      * 
      * @type {CovalMetricsAPIMetricRuntimeConfig}
      * @memberof CovalMetricsAPICreateMetricRequest
