@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime.js';
+import type { TestSetsAPIAdditionalParticipant } from './TestSetsAPIAdditionalParticipant.js';
+import {
+    TestSetsAPIAdditionalParticipantFromJSON,
+    TestSetsAPIAdditionalParticipantFromJSONTyped,
+    TestSetsAPIAdditionalParticipantToJSON,
+    TestSetsAPIAdditionalParticipantToJSONTyped,
+} from './TestSetsAPIAdditionalParticipant.js';
 import type { TestSetsAPIInitialTestCaseInputScriptTurnsInner } from './TestSetsAPIInitialTestCaseInputScriptTurnsInner.js';
 import {
     TestSetsAPIInitialTestCaseInputScriptTurnsInnerFromJSON,
@@ -33,6 +40,12 @@ export interface TestSetsAPIInitialTestCaseInput {
      * @memberof TestSetsAPIInitialTestCaseInput
      */
     input_str: string;
+    /**
+     * Ordered, distinct extra personas for one voice SCENARIO. Keep the primary persona on the run. Omit or send [] for no extras. Null and script turns are invalid with participants. Execution with additional participants is not yet supported.
+     * @type {Array<TestSetsAPIAdditionalParticipant>}
+     * @memberof TestSetsAPIInitialTestCaseInput
+     */
+    additional_participants?: Array<TestSetsAPIAdditionalParticipant>;
     /**
      * Seconds to wait for an agent response. Zero waits indefinitely within the simulation duration limit. Null uses the global default of 20 seconds. Omission also uses the default.
      * @type {number}
@@ -101,6 +114,7 @@ export function TestSetsAPIInitialTestCaseInputFromJSONTyped(json: any, ignoreDi
     return {
         
         'input_str': json['input_str'],
+        'additional_participants': json['additional_participants'] == null ? undefined : ((json['additional_participants'] as Array<any>).map(TestSetsAPIAdditionalParticipantFromJSON)),
         'agent_response_wait_timeout_seconds': json['agent_response_wait_timeout_seconds'] == null ? undefined : json['agent_response_wait_timeout_seconds'],
         'description': json['description'] == null ? undefined : json['description'],
         'expected_behaviors': json['expected_behaviors'] == null ? undefined : json['expected_behaviors'],
@@ -122,6 +136,7 @@ export function TestSetsAPIInitialTestCaseInputToJSONTyped(value?: TestSetsAPIIn
     return {
         
         'input_str': value['input_str'],
+        'additional_participants': value['additional_participants'] == null ? undefined : ((value['additional_participants'] as Array<any>).map(TestSetsAPIAdditionalParticipantToJSON)),
         'agent_response_wait_timeout_seconds': value['agent_response_wait_timeout_seconds'],
         'description': value['description'],
         'expected_behaviors': value['expected_behaviors'],

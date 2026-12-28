@@ -166,7 +166,7 @@ export interface RunsApiInterface {
     listRunTagsRequestOpts(): Promise<runtime.RequestOpts>;
 
     /**
-     * Distinct, active tag values used on this organization\'s runs, so callers can discover the valid values for the `tag=` filter on `GET /v1/runs`. A workspace key discovers tags in its workspace. The public API always returns null for `color`. 
+     * List distinct active tag names used on runs. A workspace key discovers tags in its workspace. To find the tags on a specific run, read its `tags` array. The public API always returns null for `color`. 
      * @summary List run tag values
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -175,18 +175,18 @@ export interface RunsApiInterface {
     listRunTagsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalRunsAPIListRunTagsResponse>>;
 
     /**
-     * Distinct, active tag values used on this organization\'s runs, so callers can discover the valid values for the `tag=` filter on `GET /v1/runs`. A workspace key discovers tags in its workspace. The public API always returns null for `color`. 
+     * List distinct active tag names used on runs. A workspace key discovers tags in its workspace. To find the tags on a specific run, read its `tags` array. The public API always returns null for `color`. 
      * List run tag values
      */
     listRunTags(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalRunsAPIListRunTagsResponse>;
 
     /**
      * Creates request options for listRuns without sending the request
-     * @param {string} [filter] Filter expression syntax.  Supported fields: &#x60;status&#x60;, &#x60;agent_id&#x60;, &#x60;persona_id&#x60;, &#x60;test_set_id&#x60;, &#x60;create_time&#x60;, &#x60;update_time&#x60;, &#x60;created_by&#x60;, &#x60;tag&#x60;, &#x60;metric.{metric_id}&#x60;  Operators: &#x60;&#x3D;&#x60;, &#x60;!&#x3D;&#x60;, &#x60;&gt;&#x60;, &#x60;&lt;&#x60;, &#x60;&gt;&#x3D;&#x60;, &#x60;&lt;&#x3D;&#x60;, &#x60;AND&#x60;, &#x60;OR&#x60;  Values may be unquoted or double-quoted. Values containing spaces must be quoted (e.g., &#x60;status&#x3D;\&quot;IN PROGRESS\&quot;&#x60;).  **Metric-value filtering:** a &#x60;metric.{metric_id}&#x60; predicate (e.g. &#x60;metric.29Blkepvvx&lt;\&quot;0.9\&quot;&#x60;; &#x60;&gt;&#x60;/&#x60;&lt;&#x60;/&#x60;&gt;&#x3D;&#x60;/&#x60;&lt;&#x3D;&#x60;/&#x60;&#x3D;&#x60;/&#x60;!&#x3D;&#x60; for number metrics, &#x60;&#x3D;&#x60;/&#x60;!&#x3D;&#x60; for string metrics; type inferred from the literal) returns only runs whose metric matches, with each run\&#39;s per-metric averages embedded inline (&#x60;metric_averages&#x60;). On this path the request is keyset-paginated, ordered newest-first by creation time, and supports only &#x60;AND&#x60; alongside &#x60;create_time&#x60; (inclusive bounds), &#x60;status&#x60;, &#x60;agent_id&#x60;, &#x60;test_set_id&#x60;, and &#x60;persona_id&#x60;; other fields and any non-default &#x60;order_by&#x60; are rejected with 400, and &#x60;page_size&#x60; is capped at 100. 
-     * @param {number} [pageSize] Maximum number of results per page
+     * @param {string} [filter] Enclose each value in double quotes, including IDs, statuses and ISO 8601 timestamps. URL-encode the filter once. For example, use &#x60;curl -G --data-urlencode \&#39;filter&#x3D;status&#x3D;\&quot;IN PROGRESS\&quot;\&#39;&#x60; with the runs URL and your API key.  Common fields include &#x60;status&#x60;, &#x60;agent_id&#x60;, &#x60;persona_id&#x60;, &#x60;test_set_id&#x60;, &#x60;create_time&#x60;, &#x60;update_time&#x60; and &#x60;metric.{metric_id}&#x60;.  Use &#x60;&#x3D;&#x60;, &#x60;!&#x3D;&#x60;, &#x60;&gt;&#x60;, &#x60;&lt;&#x60;, &#x60;&gt;&#x3D;&#x60; or &#x60;&lt;&#x3D;&#x60; for comparisons and &#x60;:&#x60; for a case-insensitive prefix match on text fields. Combine comparisons with &#x60;AND&#x60; or &#x60;OR&#x60;. &#x60;AND&#x60; takes precedence.  **Metric averages.** A &#x60;metric.{metric_id}&#x60; filter or &#x60;include&#x3D;metric_averages&#x60; returns each run\&#39;s metric averages inline, newest runs first. See &#x60;page_size&#x60; for pagination limits. Keep the default &#x60;order_by&#x60;. Combine comparisons only with &#x60;AND&#x60;. In addition to metric comparisons, you can use equality on &#x60;status&#x60;, &#x60;agent_id&#x60;, &#x60;test_set_id&#x60; and &#x60;persona_id&#x60;, and one lower and one upper bound on &#x60;create_time&#x60;. Both bounds are inclusive.  Number metrics support all six comparison operators. String metrics support only &#x60;&#x3D;&#x60; and &#x60;!&#x3D;&#x60;. The metric definition determines the value type. If the definition is unavailable, the API infers the type from the value. 
+     * @param {number} [pageSize] Maximum number of runs to return. When filtering by metric value or using &#x60;include&#x3D;metric_averages&#x60;, request a size of 1 to 100. In this mode the API returns at most 25 runs per page. Use &#x60;next_page_token&#x60; to continue. 
      * @param {string} [pageToken] Opaque pagination token from previous response
      * @param {string} [orderBy] Sort order specification.  Format: &#x60;field&#x60; or &#x60;-field&#x60; (descending)  Supported fields: &#x60;create_time&#x60;, &#x60;update_time&#x60;, &#x60;status&#x60;, &#x60;agent_id&#x60;, &#x60;persona_id&#x60;, &#x60;test_set_id&#x60; 
-     * @param {'metric_averages'} [include] Set to &#x60;metric_averages&#x60; to embed each run\&#39;s average value per metric inline. Served by the keyset engine (newest-first, &#x60;page_size&#x60; capped at 100). 
+     * @param {'metric_averages'} [include] Set to &#x60;metric_averages&#x60; to embed each run\&#39;s average value per metric inline. Results are newest first. See &#x60;page_size&#x60; for pagination limits. 
      * @throws {RequiredError}
      * @memberof RunsApiInterface
      */
@@ -195,11 +195,11 @@ export interface RunsApiInterface {
     /**
      * Retrieve a paginated list of simulation runs with optional filtering and sorting. 
      * @summary List runs
-     * @param {string} [filter] Filter expression syntax.  Supported fields: &#x60;status&#x60;, &#x60;agent_id&#x60;, &#x60;persona_id&#x60;, &#x60;test_set_id&#x60;, &#x60;create_time&#x60;, &#x60;update_time&#x60;, &#x60;created_by&#x60;, &#x60;tag&#x60;, &#x60;metric.{metric_id}&#x60;  Operators: &#x60;&#x3D;&#x60;, &#x60;!&#x3D;&#x60;, &#x60;&gt;&#x60;, &#x60;&lt;&#x60;, &#x60;&gt;&#x3D;&#x60;, &#x60;&lt;&#x3D;&#x60;, &#x60;AND&#x60;, &#x60;OR&#x60;  Values may be unquoted or double-quoted. Values containing spaces must be quoted (e.g., &#x60;status&#x3D;\&quot;IN PROGRESS\&quot;&#x60;).  **Metric-value filtering:** a &#x60;metric.{metric_id}&#x60; predicate (e.g. &#x60;metric.29Blkepvvx&lt;\&quot;0.9\&quot;&#x60;; &#x60;&gt;&#x60;/&#x60;&lt;&#x60;/&#x60;&gt;&#x3D;&#x60;/&#x60;&lt;&#x3D;&#x60;/&#x60;&#x3D;&#x60;/&#x60;!&#x3D;&#x60; for number metrics, &#x60;&#x3D;&#x60;/&#x60;!&#x3D;&#x60; for string metrics; type inferred from the literal) returns only runs whose metric matches, with each run\&#39;s per-metric averages embedded inline (&#x60;metric_averages&#x60;). On this path the request is keyset-paginated, ordered newest-first by creation time, and supports only &#x60;AND&#x60; alongside &#x60;create_time&#x60; (inclusive bounds), &#x60;status&#x60;, &#x60;agent_id&#x60;, &#x60;test_set_id&#x60;, and &#x60;persona_id&#x60;; other fields and any non-default &#x60;order_by&#x60; are rejected with 400, and &#x60;page_size&#x60; is capped at 100. 
-     * @param {number} [pageSize] Maximum number of results per page
+     * @param {string} [filter] Enclose each value in double quotes, including IDs, statuses and ISO 8601 timestamps. URL-encode the filter once. For example, use &#x60;curl -G --data-urlencode \&#39;filter&#x3D;status&#x3D;\&quot;IN PROGRESS\&quot;\&#39;&#x60; with the runs URL and your API key.  Common fields include &#x60;status&#x60;, &#x60;agent_id&#x60;, &#x60;persona_id&#x60;, &#x60;test_set_id&#x60;, &#x60;create_time&#x60;, &#x60;update_time&#x60; and &#x60;metric.{metric_id}&#x60;.  Use &#x60;&#x3D;&#x60;, &#x60;!&#x3D;&#x60;, &#x60;&gt;&#x60;, &#x60;&lt;&#x60;, &#x60;&gt;&#x3D;&#x60; or &#x60;&lt;&#x3D;&#x60; for comparisons and &#x60;:&#x60; for a case-insensitive prefix match on text fields. Combine comparisons with &#x60;AND&#x60; or &#x60;OR&#x60;. &#x60;AND&#x60; takes precedence.  **Metric averages.** A &#x60;metric.{metric_id}&#x60; filter or &#x60;include&#x3D;metric_averages&#x60; returns each run\&#39;s metric averages inline, newest runs first. See &#x60;page_size&#x60; for pagination limits. Keep the default &#x60;order_by&#x60;. Combine comparisons only with &#x60;AND&#x60;. In addition to metric comparisons, you can use equality on &#x60;status&#x60;, &#x60;agent_id&#x60;, &#x60;test_set_id&#x60; and &#x60;persona_id&#x60;, and one lower and one upper bound on &#x60;create_time&#x60;. Both bounds are inclusive.  Number metrics support all six comparison operators. String metrics support only &#x60;&#x3D;&#x60; and &#x60;!&#x3D;&#x60;. The metric definition determines the value type. If the definition is unavailable, the API infers the type from the value. 
+     * @param {number} [pageSize] Maximum number of runs to return. When filtering by metric value or using &#x60;include&#x3D;metric_averages&#x60;, request a size of 1 to 100. In this mode the API returns at most 25 runs per page. Use &#x60;next_page_token&#x60; to continue. 
      * @param {string} [pageToken] Opaque pagination token from previous response
      * @param {string} [orderBy] Sort order specification.  Format: &#x60;field&#x60; or &#x60;-field&#x60; (descending)  Supported fields: &#x60;create_time&#x60;, &#x60;update_time&#x60;, &#x60;status&#x60;, &#x60;agent_id&#x60;, &#x60;persona_id&#x60;, &#x60;test_set_id&#x60; 
-     * @param {'metric_averages'} [include] Set to &#x60;metric_averages&#x60; to embed each run\&#39;s average value per metric inline. Served by the keyset engine (newest-first, &#x60;page_size&#x60; capped at 100). 
+     * @param {'metric_averages'} [include] Set to &#x60;metric_averages&#x60; to embed each run\&#39;s average value per metric inline. Results are newest first. See &#x60;page_size&#x60; for pagination limits. 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof RunsApiInterface
@@ -424,7 +424,7 @@ export class RunsApi extends runtime.BaseAPI implements RunsApiInterface {
     }
 
     /**
-     * Distinct, active tag values used on this organization\'s runs, so callers can discover the valid values for the `tag=` filter on `GET /v1/runs`. A workspace key discovers tags in its workspace. The public API always returns null for `color`. 
+     * List distinct active tag names used on runs. A workspace key discovers tags in its workspace. To find the tags on a specific run, read its `tags` array. The public API always returns null for `color`. 
      * List run tag values
      */
     async listRunTagsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalRunsAPIListRunTagsResponse>> {
@@ -435,7 +435,7 @@ export class RunsApi extends runtime.BaseAPI implements RunsApiInterface {
     }
 
     /**
-     * Distinct, active tag values used on this organization\'s runs, so callers can discover the valid values for the `tag=` filter on `GET /v1/runs`. A workspace key discovers tags in its workspace. The public API always returns null for `color`. 
+     * List distinct active tag names used on runs. A workspace key discovers tags in its workspace. To find the tags on a specific run, read its `tags` array. The public API always returns null for `color`. 
      * List run tag values
      */
     async listRunTags(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalRunsAPIListRunTagsResponse> {

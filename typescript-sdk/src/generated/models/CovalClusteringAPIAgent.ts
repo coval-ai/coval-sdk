@@ -34,6 +34,12 @@ export interface CovalClusteringAPIAgent {
      */
     agent_id: string;
     /**
+     * Exact grouping string or JSON scalar text. Null when no verified metadata value is available.
+     * @type {string}
+     * @memberof CovalClusteringAPIAgent
+     */
+    metadata_group_value?: string | null;
+    /**
      * 
      * @type {Array<CovalClusteringAPILens>}
      * @memberof CovalClusteringAPIAgent
@@ -61,6 +67,7 @@ export function CovalClusteringAPIAgentFromJSONTyped(json: any, ignoreDiscrimina
     return {
         
         'agent_id': json['agent_id'],
+        'metadata_group_value': json['metadata_group_value'] == null ? undefined : json['metadata_group_value'],
         'lenses': ((json['lenses'] as Array<any>).map(CovalClusteringAPILensFromJSON)),
     };
 }
@@ -77,6 +84,7 @@ export function CovalClusteringAPIAgentToJSONTyped(value?: CovalClusteringAPIAge
     return {
         
         'agent_id': value['agent_id'],
+        'metadata_group_value': value['metadata_group_value'],
         'lenses': ((value['lenses'] as Array<any>).map(CovalClusteringAPILensToJSON)),
     };
 }

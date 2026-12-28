@@ -895,7 +895,7 @@ class RunsApi:
     ) -> CovalRunsAPIListRunTagsResponse:
         """List run tag values
 
-        Distinct, active tag values used on this organization's runs, so callers can discover the valid values for the `tag=` filter on `GET /v1/runs`. A workspace key discovers tags in its workspace. The public API always returns null for `color`. 
+        List distinct active tag names used on runs. A workspace key discovers tags in its workspace. To find the tags on a specific run, read its `tags` array. The public API always returns null for `color`. 
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -962,7 +962,7 @@ class RunsApi:
     ) -> ApiResponse[CovalRunsAPIListRunTagsResponse]:
         """List run tag values
 
-        Distinct, active tag values used on this organization's runs, so callers can discover the valid values for the `tag=` filter on `GET /v1/runs`. A workspace key discovers tags in its workspace. The public API always returns null for `color`. 
+        List distinct active tag names used on runs. A workspace key discovers tags in its workspace. To find the tags on a specific run, read its `tags` array. The public API always returns null for `color`. 
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1029,7 +1029,7 @@ class RunsApi:
     ) -> RESTResponseType:
         """List run tag values
 
-        Distinct, active tag values used on this organization's runs, so callers can discover the valid values for the `tag=` filter on `GET /v1/runs`. A workspace key discovers tags in its workspace. The public API always returns null for `color`. 
+        List distinct active tag names used on runs. A workspace key discovers tags in its workspace. To find the tags on a specific run, read its `tags` array. The public API always returns null for `color`. 
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1138,11 +1138,11 @@ class RunsApi:
     @validate_call
     def list_runs(
         self,
-        filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax.  Supported fields: `status`, `agent_id`, `persona_id`, `test_set_id`, `create_time`, `update_time`, `created_by`, `tag`, `metric.{metric_id}`  Operators: `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Values may be unquoted or double-quoted. Values containing spaces must be quoted (e.g., `status=\"IN PROGRESS\"`).  **Metric-value filtering:** a `metric.{metric_id}` predicate (e.g. `metric.29Blkepvvx<\"0.9\"`; `>`/`<`/`>=`/`<=`/`=`/`!=` for number metrics, `=`/`!=` for string metrics; type inferred from the literal) returns only runs whose metric matches, with each run's per-metric averages embedded inline (`metric_averages`). On this path the request is keyset-paginated, ordered newest-first by creation time, and supports only `AND` alongside `create_time` (inclusive bounds), `status`, `agent_id`, `test_set_id`, and `persona_id`; other fields and any non-default `order_by` are rejected with 400, and `page_size` is capped at 100. ")] = None,
-        page_size: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="Maximum number of results per page")] = None,
+        filter: Annotated[Optional[StrictStr], Field(description="Enclose each value in double quotes, including IDs, statuses and ISO 8601 timestamps. URL-encode the filter once. For example, use `curl -G --data-urlencode 'filter=status=\"IN PROGRESS\"'` with the runs URL and your API key.  Common fields include `status`, `agent_id`, `persona_id`, `test_set_id`, `create_time`, `update_time` and `metric.{metric_id}`.  Use `=`, `!=`, `>`, `<`, `>=` or `<=` for comparisons and `:` for a case-insensitive prefix match on text fields. Combine comparisons with `AND` or `OR`. `AND` takes precedence.  **Metric averages.** A `metric.{metric_id}` filter or `include=metric_averages` returns each run's metric averages inline, newest runs first. See `page_size` for pagination limits. Keep the default `order_by`. Combine comparisons only with `AND`. In addition to metric comparisons, you can use equality on `status`, `agent_id`, `test_set_id` and `persona_id`, and one lower and one upper bound on `create_time`. Both bounds are inclusive.  Number metrics support all six comparison operators. String metrics support only `=` and `!=`. The metric definition determines the value type. If the definition is unavailable, the API infers the type from the value. ")] = None,
+        page_size: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="Maximum number of runs to return. When filtering by metric value or using `include=metric_averages`, request a size of 1 to 100. In this mode the API returns at most 25 runs per page. Use `next_page_token` to continue. ")] = None,
         page_token: Annotated[Optional[StrictStr], Field(description="Opaque pagination token from previous response")] = None,
         order_by: Annotated[Optional[StrictStr], Field(description="Sort order specification.  Format: `field` or `-field` (descending)  Supported fields: `create_time`, `update_time`, `status`, `agent_id`, `persona_id`, `test_set_id` ")] = None,
-        include: Annotated[Optional[StrictStr], Field(description="Set to `metric_averages` to embed each run's average value per metric inline. Served by the keyset engine (newest-first, `page_size` capped at 100). ")] = None,
+        include: Annotated[Optional[StrictStr], Field(description="Set to `metric_averages` to embed each run's average value per metric inline. Results are newest first. See `page_size` for pagination limits. ")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1160,15 +1160,15 @@ class RunsApi:
 
         Retrieve a paginated list of simulation runs with optional filtering and sorting. 
 
-        :param filter: Filter expression syntax.  Supported fields: `status`, `agent_id`, `persona_id`, `test_set_id`, `create_time`, `update_time`, `created_by`, `tag`, `metric.{metric_id}`  Operators: `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Values may be unquoted or double-quoted. Values containing spaces must be quoted (e.g., `status=\"IN PROGRESS\"`).  **Metric-value filtering:** a `metric.{metric_id}` predicate (e.g. `metric.29Blkepvvx<\"0.9\"`; `>`/`<`/`>=`/`<=`/`=`/`!=` for number metrics, `=`/`!=` for string metrics; type inferred from the literal) returns only runs whose metric matches, with each run's per-metric averages embedded inline (`metric_averages`). On this path the request is keyset-paginated, ordered newest-first by creation time, and supports only `AND` alongside `create_time` (inclusive bounds), `status`, `agent_id`, `test_set_id`, and `persona_id`; other fields and any non-default `order_by` are rejected with 400, and `page_size` is capped at 100. 
+        :param filter: Enclose each value in double quotes, including IDs, statuses and ISO 8601 timestamps. URL-encode the filter once. For example, use `curl -G --data-urlencode 'filter=status=\"IN PROGRESS\"'` with the runs URL and your API key.  Common fields include `status`, `agent_id`, `persona_id`, `test_set_id`, `create_time`, `update_time` and `metric.{metric_id}`.  Use `=`, `!=`, `>`, `<`, `>=` or `<=` for comparisons and `:` for a case-insensitive prefix match on text fields. Combine comparisons with `AND` or `OR`. `AND` takes precedence.  **Metric averages.** A `metric.{metric_id}` filter or `include=metric_averages` returns each run's metric averages inline, newest runs first. See `page_size` for pagination limits. Keep the default `order_by`. Combine comparisons only with `AND`. In addition to metric comparisons, you can use equality on `status`, `agent_id`, `test_set_id` and `persona_id`, and one lower and one upper bound on `create_time`. Both bounds are inclusive.  Number metrics support all six comparison operators. String metrics support only `=` and `!=`. The metric definition determines the value type. If the definition is unavailable, the API infers the type from the value. 
         :type filter: str
-        :param page_size: Maximum number of results per page
+        :param page_size: Maximum number of runs to return. When filtering by metric value or using `include=metric_averages`, request a size of 1 to 100. In this mode the API returns at most 25 runs per page. Use `next_page_token` to continue. 
         :type page_size: int
         :param page_token: Opaque pagination token from previous response
         :type page_token: str
         :param order_by: Sort order specification.  Format: `field` or `-field` (descending)  Supported fields: `create_time`, `update_time`, `status`, `agent_id`, `persona_id`, `test_set_id` 
         :type order_by: str
-        :param include: Set to `metric_averages` to embed each run's average value per metric inline. Served by the keyset engine (newest-first, `page_size` capped at 100). 
+        :param include: Set to `metric_averages` to embed each run's average value per metric inline. Results are newest first. See `page_size` for pagination limits. 
         :type include: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1225,11 +1225,11 @@ class RunsApi:
     @validate_call
     def list_runs_with_http_info(
         self,
-        filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax.  Supported fields: `status`, `agent_id`, `persona_id`, `test_set_id`, `create_time`, `update_time`, `created_by`, `tag`, `metric.{metric_id}`  Operators: `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Values may be unquoted or double-quoted. Values containing spaces must be quoted (e.g., `status=\"IN PROGRESS\"`).  **Metric-value filtering:** a `metric.{metric_id}` predicate (e.g. `metric.29Blkepvvx<\"0.9\"`; `>`/`<`/`>=`/`<=`/`=`/`!=` for number metrics, `=`/`!=` for string metrics; type inferred from the literal) returns only runs whose metric matches, with each run's per-metric averages embedded inline (`metric_averages`). On this path the request is keyset-paginated, ordered newest-first by creation time, and supports only `AND` alongside `create_time` (inclusive bounds), `status`, `agent_id`, `test_set_id`, and `persona_id`; other fields and any non-default `order_by` are rejected with 400, and `page_size` is capped at 100. ")] = None,
-        page_size: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="Maximum number of results per page")] = None,
+        filter: Annotated[Optional[StrictStr], Field(description="Enclose each value in double quotes, including IDs, statuses and ISO 8601 timestamps. URL-encode the filter once. For example, use `curl -G --data-urlencode 'filter=status=\"IN PROGRESS\"'` with the runs URL and your API key.  Common fields include `status`, `agent_id`, `persona_id`, `test_set_id`, `create_time`, `update_time` and `metric.{metric_id}`.  Use `=`, `!=`, `>`, `<`, `>=` or `<=` for comparisons and `:` for a case-insensitive prefix match on text fields. Combine comparisons with `AND` or `OR`. `AND` takes precedence.  **Metric averages.** A `metric.{metric_id}` filter or `include=metric_averages` returns each run's metric averages inline, newest runs first. See `page_size` for pagination limits. Keep the default `order_by`. Combine comparisons only with `AND`. In addition to metric comparisons, you can use equality on `status`, `agent_id`, `test_set_id` and `persona_id`, and one lower and one upper bound on `create_time`. Both bounds are inclusive.  Number metrics support all six comparison operators. String metrics support only `=` and `!=`. The metric definition determines the value type. If the definition is unavailable, the API infers the type from the value. ")] = None,
+        page_size: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="Maximum number of runs to return. When filtering by metric value or using `include=metric_averages`, request a size of 1 to 100. In this mode the API returns at most 25 runs per page. Use `next_page_token` to continue. ")] = None,
         page_token: Annotated[Optional[StrictStr], Field(description="Opaque pagination token from previous response")] = None,
         order_by: Annotated[Optional[StrictStr], Field(description="Sort order specification.  Format: `field` or `-field` (descending)  Supported fields: `create_time`, `update_time`, `status`, `agent_id`, `persona_id`, `test_set_id` ")] = None,
-        include: Annotated[Optional[StrictStr], Field(description="Set to `metric_averages` to embed each run's average value per metric inline. Served by the keyset engine (newest-first, `page_size` capped at 100). ")] = None,
+        include: Annotated[Optional[StrictStr], Field(description="Set to `metric_averages` to embed each run's average value per metric inline. Results are newest first. See `page_size` for pagination limits. ")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1247,15 +1247,15 @@ class RunsApi:
 
         Retrieve a paginated list of simulation runs with optional filtering and sorting. 
 
-        :param filter: Filter expression syntax.  Supported fields: `status`, `agent_id`, `persona_id`, `test_set_id`, `create_time`, `update_time`, `created_by`, `tag`, `metric.{metric_id}`  Operators: `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Values may be unquoted or double-quoted. Values containing spaces must be quoted (e.g., `status=\"IN PROGRESS\"`).  **Metric-value filtering:** a `metric.{metric_id}` predicate (e.g. `metric.29Blkepvvx<\"0.9\"`; `>`/`<`/`>=`/`<=`/`=`/`!=` for number metrics, `=`/`!=` for string metrics; type inferred from the literal) returns only runs whose metric matches, with each run's per-metric averages embedded inline (`metric_averages`). On this path the request is keyset-paginated, ordered newest-first by creation time, and supports only `AND` alongside `create_time` (inclusive bounds), `status`, `agent_id`, `test_set_id`, and `persona_id`; other fields and any non-default `order_by` are rejected with 400, and `page_size` is capped at 100. 
+        :param filter: Enclose each value in double quotes, including IDs, statuses and ISO 8601 timestamps. URL-encode the filter once. For example, use `curl -G --data-urlencode 'filter=status=\"IN PROGRESS\"'` with the runs URL and your API key.  Common fields include `status`, `agent_id`, `persona_id`, `test_set_id`, `create_time`, `update_time` and `metric.{metric_id}`.  Use `=`, `!=`, `>`, `<`, `>=` or `<=` for comparisons and `:` for a case-insensitive prefix match on text fields. Combine comparisons with `AND` or `OR`. `AND` takes precedence.  **Metric averages.** A `metric.{metric_id}` filter or `include=metric_averages` returns each run's metric averages inline, newest runs first. See `page_size` for pagination limits. Keep the default `order_by`. Combine comparisons only with `AND`. In addition to metric comparisons, you can use equality on `status`, `agent_id`, `test_set_id` and `persona_id`, and one lower and one upper bound on `create_time`. Both bounds are inclusive.  Number metrics support all six comparison operators. String metrics support only `=` and `!=`. The metric definition determines the value type. If the definition is unavailable, the API infers the type from the value. 
         :type filter: str
-        :param page_size: Maximum number of results per page
+        :param page_size: Maximum number of runs to return. When filtering by metric value or using `include=metric_averages`, request a size of 1 to 100. In this mode the API returns at most 25 runs per page. Use `next_page_token` to continue. 
         :type page_size: int
         :param page_token: Opaque pagination token from previous response
         :type page_token: str
         :param order_by: Sort order specification.  Format: `field` or `-field` (descending)  Supported fields: `create_time`, `update_time`, `status`, `agent_id`, `persona_id`, `test_set_id` 
         :type order_by: str
-        :param include: Set to `metric_averages` to embed each run's average value per metric inline. Served by the keyset engine (newest-first, `page_size` capped at 100). 
+        :param include: Set to `metric_averages` to embed each run's average value per metric inline. Results are newest first. See `page_size` for pagination limits. 
         :type include: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1312,11 +1312,11 @@ class RunsApi:
     @validate_call
     def list_runs_without_preload_content(
         self,
-        filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax.  Supported fields: `status`, `agent_id`, `persona_id`, `test_set_id`, `create_time`, `update_time`, `created_by`, `tag`, `metric.{metric_id}`  Operators: `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Values may be unquoted or double-quoted. Values containing spaces must be quoted (e.g., `status=\"IN PROGRESS\"`).  **Metric-value filtering:** a `metric.{metric_id}` predicate (e.g. `metric.29Blkepvvx<\"0.9\"`; `>`/`<`/`>=`/`<=`/`=`/`!=` for number metrics, `=`/`!=` for string metrics; type inferred from the literal) returns only runs whose metric matches, with each run's per-metric averages embedded inline (`metric_averages`). On this path the request is keyset-paginated, ordered newest-first by creation time, and supports only `AND` alongside `create_time` (inclusive bounds), `status`, `agent_id`, `test_set_id`, and `persona_id`; other fields and any non-default `order_by` are rejected with 400, and `page_size` is capped at 100. ")] = None,
-        page_size: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="Maximum number of results per page")] = None,
+        filter: Annotated[Optional[StrictStr], Field(description="Enclose each value in double quotes, including IDs, statuses and ISO 8601 timestamps. URL-encode the filter once. For example, use `curl -G --data-urlencode 'filter=status=\"IN PROGRESS\"'` with the runs URL and your API key.  Common fields include `status`, `agent_id`, `persona_id`, `test_set_id`, `create_time`, `update_time` and `metric.{metric_id}`.  Use `=`, `!=`, `>`, `<`, `>=` or `<=` for comparisons and `:` for a case-insensitive prefix match on text fields. Combine comparisons with `AND` or `OR`. `AND` takes precedence.  **Metric averages.** A `metric.{metric_id}` filter or `include=metric_averages` returns each run's metric averages inline, newest runs first. See `page_size` for pagination limits. Keep the default `order_by`. Combine comparisons only with `AND`. In addition to metric comparisons, you can use equality on `status`, `agent_id`, `test_set_id` and `persona_id`, and one lower and one upper bound on `create_time`. Both bounds are inclusive.  Number metrics support all six comparison operators. String metrics support only `=` and `!=`. The metric definition determines the value type. If the definition is unavailable, the API infers the type from the value. ")] = None,
+        page_size: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="Maximum number of runs to return. When filtering by metric value or using `include=metric_averages`, request a size of 1 to 100. In this mode the API returns at most 25 runs per page. Use `next_page_token` to continue. ")] = None,
         page_token: Annotated[Optional[StrictStr], Field(description="Opaque pagination token from previous response")] = None,
         order_by: Annotated[Optional[StrictStr], Field(description="Sort order specification.  Format: `field` or `-field` (descending)  Supported fields: `create_time`, `update_time`, `status`, `agent_id`, `persona_id`, `test_set_id` ")] = None,
-        include: Annotated[Optional[StrictStr], Field(description="Set to `metric_averages` to embed each run's average value per metric inline. Served by the keyset engine (newest-first, `page_size` capped at 100). ")] = None,
+        include: Annotated[Optional[StrictStr], Field(description="Set to `metric_averages` to embed each run's average value per metric inline. Results are newest first. See `page_size` for pagination limits. ")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1334,15 +1334,15 @@ class RunsApi:
 
         Retrieve a paginated list of simulation runs with optional filtering and sorting. 
 
-        :param filter: Filter expression syntax.  Supported fields: `status`, `agent_id`, `persona_id`, `test_set_id`, `create_time`, `update_time`, `created_by`, `tag`, `metric.{metric_id}`  Operators: `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Values may be unquoted or double-quoted. Values containing spaces must be quoted (e.g., `status=\"IN PROGRESS\"`).  **Metric-value filtering:** a `metric.{metric_id}` predicate (e.g. `metric.29Blkepvvx<\"0.9\"`; `>`/`<`/`>=`/`<=`/`=`/`!=` for number metrics, `=`/`!=` for string metrics; type inferred from the literal) returns only runs whose metric matches, with each run's per-metric averages embedded inline (`metric_averages`). On this path the request is keyset-paginated, ordered newest-first by creation time, and supports only `AND` alongside `create_time` (inclusive bounds), `status`, `agent_id`, `test_set_id`, and `persona_id`; other fields and any non-default `order_by` are rejected with 400, and `page_size` is capped at 100. 
+        :param filter: Enclose each value in double quotes, including IDs, statuses and ISO 8601 timestamps. URL-encode the filter once. For example, use `curl -G --data-urlencode 'filter=status=\"IN PROGRESS\"'` with the runs URL and your API key.  Common fields include `status`, `agent_id`, `persona_id`, `test_set_id`, `create_time`, `update_time` and `metric.{metric_id}`.  Use `=`, `!=`, `>`, `<`, `>=` or `<=` for comparisons and `:` for a case-insensitive prefix match on text fields. Combine comparisons with `AND` or `OR`. `AND` takes precedence.  **Metric averages.** A `metric.{metric_id}` filter or `include=metric_averages` returns each run's metric averages inline, newest runs first. See `page_size` for pagination limits. Keep the default `order_by`. Combine comparisons only with `AND`. In addition to metric comparisons, you can use equality on `status`, `agent_id`, `test_set_id` and `persona_id`, and one lower and one upper bound on `create_time`. Both bounds are inclusive.  Number metrics support all six comparison operators. String metrics support only `=` and `!=`. The metric definition determines the value type. If the definition is unavailable, the API infers the type from the value. 
         :type filter: str
-        :param page_size: Maximum number of results per page
+        :param page_size: Maximum number of runs to return. When filtering by metric value or using `include=metric_averages`, request a size of 1 to 100. In this mode the API returns at most 25 runs per page. Use `next_page_token` to continue. 
         :type page_size: int
         :param page_token: Opaque pagination token from previous response
         :type page_token: str
         :param order_by: Sort order specification.  Format: `field` or `-field` (descending)  Supported fields: `create_time`, `update_time`, `status`, `agent_id`, `persona_id`, `test_set_id` 
         :type order_by: str
-        :param include: Set to `metric_averages` to embed each run's average value per metric inline. Served by the keyset engine (newest-first, `page_size` capped at 100). 
+        :param include: Set to `metric_averages` to embed each run's average value per metric inline. Results are newest first. See `page_size` for pagination limits. 
         :type include: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

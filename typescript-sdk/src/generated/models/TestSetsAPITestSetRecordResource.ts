@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime.js';
+import type { TestSetsAPIAdditionalParticipant } from './TestSetsAPIAdditionalParticipant.js';
+import {
+    TestSetsAPIAdditionalParticipantFromJSON,
+    TestSetsAPIAdditionalParticipantFromJSONTyped,
+    TestSetsAPIAdditionalParticipantToJSON,
+    TestSetsAPIAdditionalParticipantToJSONTyped,
+} from './TestSetsAPIAdditionalParticipant.js';
+
 /**
  * 
  * @export
@@ -61,6 +69,12 @@ export interface TestSetsAPITestSetRecordResource {
      * @memberof TestSetsAPITestSetRecordResource
      */
     input_type?: string | null;
+    /**
+     * Ordered, distinct extra personas for one voice SCENARIO. Keep the primary persona on the run. Omit or send [] for no extras. Null and script turns are invalid with participants. Execution with additional participants is not yet supported.
+     * @type {Array<TestSetsAPIAdditionalParticipant>}
+     * @memberof TestSetsAPITestSetRecordResource
+     */
+    additional_participants?: Array<TestSetsAPIAdditionalParticipant>;
     /**
      * Seconds to wait for an agent response. Zero waits indefinitely within the simulation duration limit. Null uses the global default of 20 seconds.
      * @type {number}
@@ -141,6 +155,7 @@ export function TestSetsAPITestSetRecordResourceFromJSONTyped(json: any, ignoreD
         'id': json['id'],
         'input': json['input'],
         'input_type': json['input_type'] == null ? undefined : json['input_type'],
+        'additional_participants': json['additional_participants'] == null ? undefined : ((json['additional_participants'] as Array<any>).map(TestSetsAPIAdditionalParticipantFromJSON)),
         'agent_response_wait_timeout_seconds': json['agent_response_wait_timeout_seconds'] == null ? undefined : json['agent_response_wait_timeout_seconds'],
         'expected_behaviors': json['expected_behaviors'] == null ? undefined : json['expected_behaviors'],
         'expected_output': json['expected_output'] == null ? undefined : json['expected_output'],
@@ -166,6 +181,7 @@ export function TestSetsAPITestSetRecordResourceToJSONTyped(value?: Omit<TestSet
         'id': value['id'],
         'input': value['input'],
         'input_type': value['input_type'],
+        'additional_participants': value['additional_participants'] == null ? undefined : ((value['additional_participants'] as Array<any>).map(TestSetsAPIAdditionalParticipantToJSON)),
         'agent_response_wait_timeout_seconds': value['agent_response_wait_timeout_seconds'],
         'expected_behaviors': value['expected_behaviors'],
         'expected_output': value['expected_output'],

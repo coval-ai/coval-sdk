@@ -22,6 +22,7 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from coval_sdk.models.test_sets_api_additional_participant import TestSetsAPIAdditionalParticipant
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -37,6 +38,7 @@ class TestSetsAPITestSetRecordResource(BaseModel):
     id: StrictStr
     input: StrictStr = Field(description="Test case input string.")
     input_type: Optional[StrictStr] = None
+    additional_participants: Optional[Annotated[List[TestSetsAPIAdditionalParticipant], Field(max_length=2)]] = Field(default=None, description="Ordered, distinct extra personas for one voice SCENARIO. Keep the primary persona on the run. Omit or send [] for no extras. Null and script turns are invalid with participants. Execution with additional participants is not yet supported.")
     agent_response_wait_timeout_seconds: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="Seconds to wait for an agent response. Zero waits indefinitely within the simulation duration limit. Null uses the global default of 20 seconds.")
     expected_behaviors: Optional[List[StrictStr]] = None
     expected_output: Optional[Any] = Field(default=None, description="Expected output specification, if set.")
@@ -46,7 +48,7 @@ class TestSetsAPITestSetRecordResource(BaseModel):
     update_time: Optional[datetime] = None
     test_set_id: Optional[StrictStr] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["created_at", "created_by", "updated_at", "updated_by", "id", "input", "input_type", "agent_response_wait_timeout_seconds", "expected_behaviors", "expected_output", "description", "user_notes", "create_time", "update_time", "test_set_id"]
+    __properties: ClassVar[List[str]] = ["created_at", "created_by", "updated_at", "updated_by", "id", "input", "input_type", "additional_participants", "agent_response_wait_timeout_seconds", "expected_behaviors", "expected_output", "description", "user_notes", "create_time", "update_time", "test_set_id"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -97,6 +99,13 @@ class TestSetsAPITestSetRecordResource(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in additional_participants (list)
+        _items = []
+        if self.additional_participants:
+            for _item_additional_participants in self.additional_participants:
+                if _item_additional_participants:
+                    _items.append(_item_additional_participants.to_dict())
+            _dict['additional_participants'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -181,6 +190,7 @@ class TestSetsAPITestSetRecordResource(BaseModel):
             "id": obj.get("id"),
             "input": obj.get("input"),
             "input_type": obj.get("input_type"),
+            "additional_participants": [TestSetsAPIAdditionalParticipant.from_dict(_item) for _item in obj["additional_participants"]] if obj.get("additional_participants") is not None else None,
             "agent_response_wait_timeout_seconds": obj.get("agent_response_wait_timeout_seconds"),
             "expected_behaviors": obj.get("expected_behaviors"),
             "expected_output": obj.get("expected_output"),

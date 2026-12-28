@@ -169,7 +169,7 @@ export interface CovalSimulatedConversationsAPISimulatedConversationResourceFull
      */
     call_sid?: string | null;
     /**
-     * Raw conversation transcript messages (only included in GET, not LIST)
+     * Timestamped messages, or null when unavailable. In multi-speaker scenarios, spoken persona messages include an integer speaker_id (0 for the primary, then 1 and 2 in case order) and a speaker_name display label. Names can repeat. An interrupted line includes only confirmed words and sets is_interrupted.
      * @type {Array<any>}
      * @memberof CovalSimulatedConversationsAPISimulatedConversationResourceFull
      */

@@ -21,6 +21,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from coval_sdk.models.test_sets_api_additional_participant import TestSetsAPIAdditionalParticipant
 from coval_sdk.models.test_sets_api_initial_test_case_input_script_turns_inner import TestSetsAPIInitialTestCaseInputScriptTurnsInner
 from typing import Optional, Set
 from typing_extensions import Self
@@ -31,13 +32,14 @@ class TestSetsAPIInitialTestCaseInput(BaseModel):
     TestSetsAPIInitialTestCaseInput
     """ # noqa: E501
     input_str: Annotated[str, Field(min_length=1, strict=True, max_length=10000)] = Field(description="Complete, non-blank scenario or script instructions.")
+    additional_participants: Optional[Annotated[List[TestSetsAPIAdditionalParticipant], Field(max_length=2)]] = Field(default=None, description="Ordered, distinct extra personas for one voice SCENARIO. Keep the primary persona on the run. Omit or send [] for no extras. Null and script turns are invalid with participants. Execution with additional participants is not yet supported.")
     agent_response_wait_timeout_seconds: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="Seconds to wait for an agent response. Zero waits indefinitely within the simulation duration limit. Null uses the global default of 20 seconds. Omission also uses the default.")
     description: Optional[Annotated[str, Field(strict=True, max_length=2000)]] = Field(default=None, description="Short case description. Null or omitted leaves it unset.")
     expected_behaviors: Optional[Annotated[List[StrictStr], Field(max_length=25)]] = Field(default=None, description="Expected behaviors. Null or omitted leaves them unset.")
     expected_output_json: Optional[Dict[str, Any]] = None
     input_type: Optional[StrictStr] = 'SCENARIO'
     script_turns: Optional[Annotated[List[TestSetsAPIInitialTestCaseInputScriptTurnsInner], Field(min_length=1, max_length=100)]] = Field(default=None, description="Required for SCRIPT, otherwise omitted or null. Ordered spoken text, text objects, DTMF presses or silent skip turns. Bare and typed text turns must not be blank.")
-    __properties: ClassVar[List[str]] = ["input_str", "agent_response_wait_timeout_seconds", "description", "expected_behaviors", "expected_output_json", "input_type", "script_turns"]
+    __properties: ClassVar[List[str]] = ["input_str", "additional_participants", "agent_response_wait_timeout_seconds", "description", "expected_behaviors", "expected_output_json", "input_type", "script_turns"]
 
     @field_validator('input_type')
     def input_type_validate_enum(cls, value):
@@ -88,6 +90,13 @@ class TestSetsAPIInitialTestCaseInput(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in additional_participants (list)
+        _items = []
+        if self.additional_participants:
+            for _item_additional_participants in self.additional_participants:
+                if _item_additional_participants:
+                    _items.append(_item_additional_participants.to_dict())
+            _dict['additional_participants'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in script_turns (list)
         _items = []
         if self.script_turns:
@@ -128,6 +137,7 @@ class TestSetsAPIInitialTestCaseInput(BaseModel):
 
         _obj = cls.model_validate({
             "input_str": obj.get("input_str"),
+            "additional_participants": [TestSetsAPIAdditionalParticipant.from_dict(_item) for _item in obj["additional_participants"]] if obj.get("additional_participants") is not None else None,
             "agent_response_wait_timeout_seconds": obj.get("agent_response_wait_timeout_seconds"),
             "description": obj.get("description"),
             "expected_behaviors": obj.get("expected_behaviors"),

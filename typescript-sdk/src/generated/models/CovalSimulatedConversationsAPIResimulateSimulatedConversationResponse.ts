@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime.js';
+import type { CovalSimulatedConversationsAPIResimulateSimulatedConversationResponseSkippedMetricsInner } from './CovalSimulatedConversationsAPIResimulateSimulatedConversationResponseSkippedMetricsInner.js';
+import {
+    CovalSimulatedConversationsAPIResimulateSimulatedConversationResponseSkippedMetricsInnerFromJSON,
+    CovalSimulatedConversationsAPIResimulateSimulatedConversationResponseSkippedMetricsInnerFromJSONTyped,
+    CovalSimulatedConversationsAPIResimulateSimulatedConversationResponseSkippedMetricsInnerToJSON,
+    CovalSimulatedConversationsAPIResimulateSimulatedConversationResponseSkippedMetricsInnerToJSONTyped,
+} from './CovalSimulatedConversationsAPIResimulateSimulatedConversationResponseSkippedMetricsInner.js';
+
 /**
  * 
  * @export
@@ -43,6 +51,12 @@ export interface CovalSimulatedConversationsAPIResimulateSimulatedConversationRe
      * @memberof CovalSimulatedConversationsAPIResimulateSimulatedConversationResponse
      */
     message: string;
+    /**
+     * Metrics the run used that were deleted or made inactive since it launched. The rerun does not score them, and their previous results are marked skipped. Empty when no metric was skipped.
+     * @type {Array<CovalSimulatedConversationsAPIResimulateSimulatedConversationResponseSkippedMetricsInner>}
+     * @memberof CovalSimulatedConversationsAPIResimulateSimulatedConversationResponse
+     */
+    skipped_metrics?: Array<CovalSimulatedConversationsAPIResimulateSimulatedConversationResponseSkippedMetricsInner>;
 }
 
 /**
@@ -70,6 +84,7 @@ export function CovalSimulatedConversationsAPIResimulateSimulatedConversationRes
         'run_id': json['run_id'],
         'queued': json['queued'],
         'message': json['message'],
+        'skipped_metrics': json['skipped_metrics'] == null ? undefined : ((json['skipped_metrics'] as Array<any>).map(CovalSimulatedConversationsAPIResimulateSimulatedConversationResponseSkippedMetricsInnerFromJSON)),
     };
 }
 
@@ -88,6 +103,7 @@ export function CovalSimulatedConversationsAPIResimulateSimulatedConversationRes
         'run_id': value['run_id'],
         'queued': value['queued'],
         'message': value['message'],
+        'skipped_metrics': value['skipped_metrics'] == null ? undefined : ((value['skipped_metrics'] as Array<any>).map(CovalSimulatedConversationsAPIResimulateSimulatedConversationResponseSkippedMetricsInnerToJSON)),
     };
 }
 

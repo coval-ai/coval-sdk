@@ -18,8 +18,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
 from coval_sdk.models.coval_clustering_api_lens import CovalClusteringAPILens
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,9 +30,10 @@ class CovalClusteringAPIAgent(BaseModel):
     CovalClusteringAPIAgent
     """ # noqa: E501
     agent_id: StrictStr
+    metadata_group_value: Optional[StrictStr] = Field(default=None, description="Exact grouping string or JSON scalar text. Null when no verified metadata value is available.")
     lenses: List[CovalClusteringAPILens]
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["agent_id", "lenses"]
+    __properties: ClassVar[List[str]] = ["agent_id", "metadata_group_value", "lenses"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -87,6 +88,11 @@ class CovalClusteringAPIAgent(BaseModel):
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
 
+        # set to None if metadata_group_value (nullable) is None
+        # and model_fields_set contains the field
+        if self.metadata_group_value is None and "metadata_group_value" in self.model_fields_set:
+            _dict['metadata_group_value'] = None
+
         return _dict
 
     @classmethod
@@ -100,6 +106,7 @@ class CovalClusteringAPIAgent(BaseModel):
 
         _obj = cls.model_validate({
             "agent_id": obj.get("agent_id"),
+            "metadata_group_value": obj.get("metadata_group_value"),
             "lenses": [CovalClusteringAPILens.from_dict(_item) for _item in obj["lenses"]] if obj.get("lenses") is not None else None
         })
         # store additional fields in additional_properties

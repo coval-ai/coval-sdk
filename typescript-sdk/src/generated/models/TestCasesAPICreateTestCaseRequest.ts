@@ -48,6 +48,13 @@ import {
     SCRIPTTestCaseWithLegacyNestedTurnsSimulationMetadataInputToJSON,
     SCRIPTTestCaseWithLegacyNestedTurnsSimulationMetadataInputToJSONTyped,
 } from './SCRIPTTestCaseWithLegacyNestedTurnsSimulationMetadataInput.js';
+import type { TestCasesAPIAdditionalParticipant } from './TestCasesAPIAdditionalParticipant.js';
+import {
+    TestCasesAPIAdditionalParticipantFromJSON,
+    TestCasesAPIAdditionalParticipantFromJSONTyped,
+    TestCasesAPIAdditionalParticipantToJSON,
+    TestCasesAPIAdditionalParticipantToJSONTyped,
+} from './TestCasesAPIAdditionalParticipant.js';
 
 /**
  * Request body for creating a test case
@@ -103,6 +110,12 @@ export interface TestCasesAPICreateTestCaseRequest {
      * @memberof TestCasesAPICreateTestCaseRequest
      */
     input_type?: TestCasesAPICreateTestCaseRequestInputTypeEnum | null;
+    /**
+     * Ordered, distinct extra personas for one voice SCENARIO. Keep the primary persona on the run. Omit on create for no extras. Omit on PATCH to preserve the list, supply a replacement or send [] to clear. Null and script turns are invalid with participants. Execution with additional participants is not yet supported.
+     * @type {Array<TestCasesAPIAdditionalParticipant>}
+     * @memberof TestCasesAPICreateTestCaseRequest
+     */
+    additional_participants?: Array<TestCasesAPIAdditionalParticipant>;
     /**
      * Seconds to wait for an agent response. Zero waits indefinitely within the simulation duration limit. Null uses the global default of 20 seconds. Omission also uses the default.
      * @type {number}
@@ -181,6 +194,7 @@ export function TestCasesAPICreateTestCaseRequestFromJSONTyped(json: any, ignore
         'expected_output_json': json['expected_output_json'] == null ? undefined : json['expected_output_json'],
         'description': json['description'] == null ? undefined : json['description'],
         'input_type': json['input_type'] == null ? undefined : json['input_type'],
+        'additional_participants': json['additional_participants'] == null ? undefined : ((json['additional_participants'] as Array<any>).map(TestCasesAPIAdditionalParticipantFromJSON)),
         'agent_response_wait_timeout_seconds': json['agent_response_wait_timeout_seconds'] == null ? undefined : json['agent_response_wait_timeout_seconds'],
         'script_turns': json['script_turns'] == null ? undefined : ((json['script_turns'] as Array<any>).map(TestCasesAPITestCaseResourceScriptTurnsInnerFromJSON)),
         'simulation_metadata_input': json['simulation_metadata_input'] == null ? undefined : json['simulation_metadata_input'],
@@ -207,6 +221,7 @@ export function TestCasesAPICreateTestCaseRequestToJSONTyped(value?: TestCasesAP
         'expected_output_json': value['expected_output_json'],
         'description': value['description'],
         'input_type': value['input_type'],
+        'additional_participants': value['additional_participants'] == null ? undefined : ((value['additional_participants'] as Array<any>).map(TestCasesAPIAdditionalParticipantToJSON)),
         'agent_response_wait_timeout_seconds': value['agent_response_wait_timeout_seconds'],
         'script_turns': value['script_turns'] == null ? undefined : ((value['script_turns'] as Array<any>).map(TestCasesAPITestCaseResourceScriptTurnsInnerToJSON)),
         'simulation_metadata_input': value['simulation_metadata_input'],

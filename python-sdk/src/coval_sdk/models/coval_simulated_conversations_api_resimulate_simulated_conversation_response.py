@@ -19,7 +19,8 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
+from coval_sdk.models.coval_simulated_conversations_api_resimulate_simulated_conversation_response_skipped_metrics_inner import CovalSimulatedConversationsAPIResimulateSimulatedConversationResponseSkippedMetricsInner
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -32,8 +33,9 @@ class CovalSimulatedConversationsAPIResimulateSimulatedConversationResponse(Base
     run_id: StrictStr = Field(description="The parent run that owns the simulation")
     queued: StrictBool = Field(description="Whether the resimulation job was queued successfully")
     message: StrictStr = Field(description="Human-readable summary of rerun behavior")
+    skipped_metrics: Optional[List[CovalSimulatedConversationsAPIResimulateSimulatedConversationResponseSkippedMetricsInner]] = Field(default=None, description="Metrics the run used that were deleted or made inactive since it launched. The rerun does not score them, and their previous results are marked skipped. Empty when no metric was skipped.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["simulation_id", "run_id", "queued", "message"]
+    __properties: ClassVar[List[str]] = ["simulation_id", "run_id", "queued", "message", "skipped_metrics"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -76,6 +78,13 @@ class CovalSimulatedConversationsAPIResimulateSimulatedConversationResponse(Base
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in skipped_metrics (list)
+        _items = []
+        if self.skipped_metrics:
+            for _item_skipped_metrics in self.skipped_metrics:
+                if _item_skipped_metrics:
+                    _items.append(_item_skipped_metrics.to_dict())
+            _dict['skipped_metrics'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -96,7 +105,8 @@ class CovalSimulatedConversationsAPIResimulateSimulatedConversationResponse(Base
             "simulation_id": obj.get("simulation_id"),
             "run_id": obj.get("run_id"),
             "queued": obj.get("queued"),
-            "message": obj.get("message")
+            "message": obj.get("message"),
+            "skipped_metrics": [CovalSimulatedConversationsAPIResimulateSimulatedConversationResponseSkippedMetricsInner.from_dict(_item) for _item in obj["skipped_metrics"]] if obj.get("skipped_metrics") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():
