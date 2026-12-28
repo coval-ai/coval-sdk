@@ -19,7 +19,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -33,7 +33,7 @@ class CovalMetricsAPIMetricModelResource(BaseModel):
     provider: StrictStr = Field(description="Identifier of the model provider. Clients should accept new provider identifiers.")
     tier: StrictStr = Field(description="Access tier — standard models are available to all orgs; enterprise models require an Enterprise plan")
     supports_thinking: StrictBool = Field(description="Whether extended thinking / reasoning mode is supported on this model")
-    supported_surfaces: List[StrictStr] = Field(description="Evaluation modes supported by this model, in alphabetical order. Plan restrictions still apply.")
+    supported_surfaces: Optional[List[StrictStr]] = Field(default=None, description="Evaluation modes supported by this model, in alphabetical order. Plan restrictions still apply.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["model_id", "display_name", "provider", "tier", "supports_thinking", "supported_surfaces"]
 
@@ -47,6 +47,9 @@ class CovalMetricsAPIMetricModelResource(BaseModel):
     @field_validator('supported_surfaces')
     def supported_surfaces_validate_enum(cls, value):
         """Validates the enum"""
+        if value is None:
+            return value
+
         for i in value:
             if i not in set(['agent_judge', 'audio_judge', 'composite_evaluation', 'regular_text_judge', 'rubric_decision_tree']):
                 raise ValueError("each list item must be one of ('agent_judge', 'audio_judge', 'composite_evaluation', 'regular_text_judge', 'rubric_decision_tree')")

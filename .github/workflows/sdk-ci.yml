@@ -37,6 +37,7 @@ jobs:
         run: |
           npm ci
           npm audit --audit-level=moderate
+          npm run typecheck
           npm run build
           npm test
           npm pack --dry-run

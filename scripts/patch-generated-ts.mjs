@@ -459,6 +459,20 @@ for (const field of [
 writeFileSync(projectUpdateModel, projectUpdateContents);
 
 const compatibilityAliases = patchCompatibilityModelAliases();
+// The provider field accepts new strings, while existing callers still import
+// this enum from the generated SDK and compare its historical constants.
+rewriteGeneratedFile(join(MODELS_DIR, 'CovalMetricsAPIMetricModelResource.ts'), (contents) => {
+  const name = 'CovalMetricsAPIMetricModelResourceProviderEnum';
+  if (contents.includes(`export const ${name} =`)) return contents;
+  return `${contents.trimEnd()}\n\n/** Legacy provider constants. Metric models may report other providers. */
+export const ${name} = {
+    Openai: 'openai',
+    Anthropic: 'anthropic',
+    Google: 'google',
+} as const;
+export type ${name} = typeof ${name}[keyof typeof ${name}];
+`;
+});
 const updateRunOneOfPatches = patchUpdateRunOneOfOrdering();
 patchKeyedCreateBodies();
 

@@ -14,4 +14,6 @@ Do not hide or rename existing generated exports merely to match the Agent SDK's
 
 The [legacy contracts](../legacy-specs/README.md) retain older conversation, simulation, and monitor APIs alongside canonical surfaces. Preserve those paths and method names until their documented major-release retirement conditions are met. Keep Python and TypeScript semantically aligned while using their existing language-specific names and calling conventions.
 
+Metric model objects from `GET /v1/models/metric` can include `supported_surfaces`. An older response can omit the field. The `CovalMetricsAPIMetricModelResourceProviderEnum` TypeScript export still provides the historical provider constants. Treat the returned `provider` as a string that can contain new identifiers.
+
 Changes to operations, models, serialization, exports, or defaults must update affected examples and regression coverage. Label proposed interfaces as proposals until implemented; this page describes supported behavior. [Runtime contracts](runtime.md) describes authentication, retry eligibility, pagination, and errors.

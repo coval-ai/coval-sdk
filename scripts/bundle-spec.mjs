@@ -241,6 +241,14 @@ for (const { key, filename, legacy } of sources) {
   const doc = documents.get(key);
   const slug = slugFromFile(filename);
   if (legacy) applyLegacyCorrections(doc, filename);
+  if (key === 'metrics-v1.yaml') {
+    // SDK consumers also construct models and read responses from older servers.
+    // Those metric model objects predate the supported_surfaces field.
+    const model = doc.components?.schemas?.MetricModelResource;
+    if (Array.isArray(model?.required)) {
+      model.required = model.required.filter((name) => name !== 'supported_surfaces');
+    }
+  }
   dropRequiredOnlyCompositions(doc, key);
 
   const sourceServers = (doc.servers ?? []).map((server) => server?.url).filter(Boolean);
