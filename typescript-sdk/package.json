@@ -43,7 +43,7 @@
   "scripts": {
     "prebuild": "rm -rf dist",
     "build": "tsc",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --project tsconfig.type-tests.json",
     "test": "vitest run",
     "test:watch": "vitest",
     "example:list-agents": "tsx examples/list-agents.ts",
