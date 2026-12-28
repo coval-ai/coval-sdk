@@ -5,6 +5,7 @@ import {
   CovalAlertsAPIAlertEventResourceConditionResultsInnerOperatorEnum,
   CovalApiError,
   CovalClient,
+  CovalMetricsAPIMetricModelResourceProviderEnum,
   CovalMonitorsAPIMonitorEventResourceConditionResultsInnerComputedValueFromJSON,
   CovalMonitorsAPIMonitorEventResourceConditionResultsInnerComputedValueToJSON,
   CovalNetworkError,
@@ -125,6 +126,35 @@ describe('apiKeyAuthMiddleware', () => {
     });
 
     expect(results.call_sids).toEqual({ 'sim-output-1': callSid });
+  });
+});
+
+describe('metric model compatibility', () => {
+  it('keeps the old provider constants and accepts legacy and current model shapes', () => {
+    expect(CovalMetricsAPIMetricModelResourceProviderEnum).toEqual({
+      Openai: 'openai', Anthropic: 'anthropic', Google: 'google',
+    });
+    expect(generatedModels.CovalMetricsAPIMetricModelResourceProviderEnum)
+      .toBe(CovalMetricsAPIMetricModelResourceProviderEnum);
+
+    const legacy: generatedModels.CovalMetricsAPIMetricModelResource = {
+      model_id: 'openai:legacy',
+      display_name: 'Legacy model',
+      provider: CovalMetricsAPIMetricModelResourceProviderEnum.Openai,
+      tier: 'standard',
+      supports_thinking: false,
+    };
+    expect(generatedModels.instanceOfCovalMetricsAPIMetricModelResource(legacy)).toBe(true);
+
+    for (const payload of [
+      legacy,
+      { ...legacy, provider: 'coval', supported_surfaces: ['regular_text_judge'] },
+      { ...legacy, supported_surfaces: [] },
+    ]) {
+      const parsed = generatedModels.CovalMetricsAPIMetricModelResourceFromJSON(payload);
+      const serialized = generatedModels.CovalMetricsAPIMetricModelResourceToJSON(parsed);
+      expect(JSON.parse(JSON.stringify(serialized))).toEqual(payload);
+    }
   });
 });
 

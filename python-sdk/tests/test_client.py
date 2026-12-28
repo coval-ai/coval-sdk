@@ -93,6 +93,26 @@ def test_legacy_alert_and_monitor_computed_values_round_trip(value: Union[int, s
     assert model.from_dict(value).to_dict() == value
 
 
+def test_metric_models_accept_legacy_and_current_responses() -> None:
+  model = coval_sdk.CovalMetricsAPIMetricModelResource
+  legacy = {
+    "model_id": "openai:legacy",
+    "display_name": "Legacy model",
+    "provider": "openai",
+    "tier": "standard",
+    "supports_thinking": False,
+  }
+  assert model(**legacy).to_dict() == legacy
+  assert model.from_dict(legacy).to_dict() == legacy
+
+  current = dict(legacy, provider="coval", supported_surfaces=["regular_text_judge"])
+  parsed = model.from_dict(current)
+  assert parsed.supported_surfaces == ["regular_text_judge"]
+  assert parsed.to_dict() == current
+  empty = dict(current, supported_surfaces=[])
+  assert model.from_dict(empty).to_dict() == empty
+
+
 def test_client_keeps_the_legacy_conversation_simulation_and_monitor_apis() -> None:
   client = CovalClient("test-key")
   try:

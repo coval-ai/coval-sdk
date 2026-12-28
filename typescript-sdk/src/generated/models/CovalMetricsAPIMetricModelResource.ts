@@ -54,7 +54,7 @@ export interface CovalMetricsAPIMetricModelResource {
      * @type {Array<CovalMetricsAPIMetricModelResourceSupportedSurfacesEnum>}
      * @memberof CovalMetricsAPIMetricModelResource
      */
-    supported_surfaces: Array<CovalMetricsAPIMetricModelResourceSupportedSurfacesEnum>;
+    supported_surfaces?: Array<CovalMetricsAPIMetricModelResourceSupportedSurfacesEnum>;
 }
 
 
@@ -89,7 +89,6 @@ export function instanceOfCovalMetricsAPIMetricModelResource(value: object): val
     if (!('provider' in value) || value['provider'] === undefined) return false;
     if (!('tier' in value) || value['tier'] === undefined) return false;
     if (!('supports_thinking' in value) || value['supports_thinking'] === undefined) return false;
-    if (!('supported_surfaces' in value) || value['supported_surfaces'] === undefined) return false;
     return true;
 }
 
@@ -108,7 +107,7 @@ export function CovalMetricsAPIMetricModelResourceFromJSONTyped(json: any, ignor
         'provider': json['provider'],
         'tier': json['tier'],
         'supports_thinking': json['supports_thinking'],
-        'supported_surfaces': json['supported_surfaces'],
+        'supported_surfaces': json['supported_surfaces'] == null ? undefined : json['supported_surfaces'],
     };
 }
 
@@ -132,3 +131,10 @@ export function CovalMetricsAPIMetricModelResourceToJSONTyped(value?: CovalMetri
     };
 }
 
+/** Legacy provider constants. Metric models may report other providers. */
+export const CovalMetricsAPIMetricModelResourceProviderEnum = {
+    Openai: 'openai',
+    Anthropic: 'anthropic',
+    Google: 'google',
+} as const;
+export type CovalMetricsAPIMetricModelResourceProviderEnum = typeof CovalMetricsAPIMetricModelResourceProviderEnum[keyof typeof CovalMetricsAPIMetricModelResourceProviderEnum];
