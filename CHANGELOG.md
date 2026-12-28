@@ -1,6 +1,15 @@
 # CHANGELOG
 
 
+## v0.9.82 (2026-12-28)
+
+### Bug Fixes
+
+- **sdks**: Restore metric model compatibility [COVAL-11091]
+  ([#21](https://github.com/coval-ai/coval-sdk/pull/21),
+  [`527ff3c`](https://github.com/coval-ai/coval-sdk/commit/527ff3c8068bdd87d99b7b4233f5a78ac9e83084))
+
+
 ## v0.9.81 (2026-12-25)
 
 ### Bug Fixes
