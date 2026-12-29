@@ -1050,7 +1050,7 @@ export interface MetricsApiInterface {
      * @param {number} [pageSize] Maximum results per page
      * @param {string} [pageToken] Pagination token from previous response
      * @param {string} [orderBy] Sort order (e.g., &#x60;create_time desc&#x60;, &#x60;metric_name asc&#x60;)
-     * @param {string} [filter] Filter expression syntax. Values may be unquoted or double-quoted. Values containing spaces must be quoted. Example: &#x60;metric_type&#x3D;METRIC_LLM_BINARY&#x60; 
+     * @param {string} [filter] Filter by the exact metric name in double quotes. Replace the example name with one from your workspace.
      * @param {boolean} [includeBuiltin] Include active Coval-owned metric definitions when available. Organization-owned copies of built-in metrics already appear without this parameter. Automatically attached metrics may still be absent from the list. A known metric ID may be retrieved directly when the metric remains accessible. 
      * @param {Array<string>} [tagFilters] Filter metrics by tags. A resource matches when it has ALL the listed tags (AND-semantics).  Repeat the parameter for each tag (e.g., &#x60;?tag_filters&#x3D;production&amp;tag_filters&#x3D;llm&#x60;). 
      * @throws {RequiredError}
@@ -1065,7 +1065,7 @@ export interface MetricsApiInterface {
      * @param {number} [pageSize] Maximum results per page
      * @param {string} [pageToken] Pagination token from previous response
      * @param {string} [orderBy] Sort order (e.g., &#x60;create_time desc&#x60;, &#x60;metric_name asc&#x60;)
-     * @param {string} [filter] Filter expression syntax. Values may be unquoted or double-quoted. Values containing spaces must be quoted. Example: &#x60;metric_type&#x3D;METRIC_LLM_BINARY&#x60; 
+     * @param {string} [filter] Filter by the exact metric name in double quotes. Replace the example name with one from your workspace.
      * @param {boolean} [includeBuiltin] Include active Coval-owned metric definitions when available. Organization-owned copies of built-in metrics already appear without this parameter. Automatically attached metrics may still be absent from the list. A known metric ID may be retrieved directly when the metric remains accessible. 
      * @param {Array<string>} [tagFilters] Filter metrics by tags. A resource matches when it has ALL the listed tags (AND-semantics).  Repeat the parameter for each tag (e.g., &#x60;?tag_filters&#x3D;production&amp;tag_filters&#x3D;llm&#x60;). 
      * @param {*} [options] Override http request option.

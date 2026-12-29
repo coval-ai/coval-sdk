@@ -1858,7 +1858,7 @@ class AgentsApi:
     def list_agents(
         self,
         x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
-        filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax.  **Supported fields:** `model_type`, `display_name`, `create_time`, `update_time`  **Operators:** `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Values may be unquoted or double-quoted. Values containing spaces must be quoted (e.g., `display_name=\"Support Agent\"`).  **Date format:** ISO 8601 (e.g., `2025-10-01T00:00:00Z`) ")] = None,
+        filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax.  **Supported fields:** `model_type`, `display_name`, `create_time`, `update_time`  **Operators:** `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Enclose each value in double quotes, including model types and timestamps.  **Date format:** ISO 8601 (e.g., `2025-10-01T00:00:00Z`) ")] = None,
         page_size: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Maximum number of results per page")] = None,
         page_token: Annotated[Optional[StrictStr], Field(description="Opaque pagination token from previous response.  Do not decode or modify this token. ")] = None,
         order_by: Annotated[Optional[StrictStr], Field(description="Sort order specification.  **Formats:** 1. Dash-prefix: `-create_time` (descending), `display_name` (ascending) 2. Space-separated: `create_time desc`, `display_name asc`  **Sortable fields:** `create_time`, `update_time`, `display_name`, `model_type` ")] = None,
@@ -1882,7 +1882,7 @@ class AgentsApi:
 
         :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
         :type x_coval_workspace_id: str
-        :param filter: Filter expression syntax.  **Supported fields:** `model_type`, `display_name`, `create_time`, `update_time`  **Operators:** `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Values may be unquoted or double-quoted. Values containing spaces must be quoted (e.g., `display_name=\"Support Agent\"`).  **Date format:** ISO 8601 (e.g., `2025-10-01T00:00:00Z`) 
+        :param filter: Filter expression syntax.  **Supported fields:** `model_type`, `display_name`, `create_time`, `update_time`  **Operators:** `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Enclose each value in double quotes, including model types and timestamps.  **Date format:** ISO 8601 (e.g., `2025-10-01T00:00:00Z`) 
         :type filter: str
         :param page_size: Maximum number of results per page
         :type page_size: int
@@ -1948,7 +1948,7 @@ class AgentsApi:
     def list_agents_with_http_info(
         self,
         x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
-        filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax.  **Supported fields:** `model_type`, `display_name`, `create_time`, `update_time`  **Operators:** `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Values may be unquoted or double-quoted. Values containing spaces must be quoted (e.g., `display_name=\"Support Agent\"`).  **Date format:** ISO 8601 (e.g., `2025-10-01T00:00:00Z`) ")] = None,
+        filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax.  **Supported fields:** `model_type`, `display_name`, `create_time`, `update_time`  **Operators:** `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Enclose each value in double quotes, including model types and timestamps.  **Date format:** ISO 8601 (e.g., `2025-10-01T00:00:00Z`) ")] = None,
         page_size: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Maximum number of results per page")] = None,
         page_token: Annotated[Optional[StrictStr], Field(description="Opaque pagination token from previous response.  Do not decode or modify this token. ")] = None,
         order_by: Annotated[Optional[StrictStr], Field(description="Sort order specification.  **Formats:** 1. Dash-prefix: `-create_time` (descending), `display_name` (ascending) 2. Space-separated: `create_time desc`, `display_name asc`  **Sortable fields:** `create_time`, `update_time`, `display_name`, `model_type` ")] = None,
@@ -1972,7 +1972,7 @@ class AgentsApi:
 
         :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
         :type x_coval_workspace_id: str
-        :param filter: Filter expression syntax.  **Supported fields:** `model_type`, `display_name`, `create_time`, `update_time`  **Operators:** `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Values may be unquoted or double-quoted. Values containing spaces must be quoted (e.g., `display_name=\"Support Agent\"`).  **Date format:** ISO 8601 (e.g., `2025-10-01T00:00:00Z`) 
+        :param filter: Filter expression syntax.  **Supported fields:** `model_type`, `display_name`, `create_time`, `update_time`  **Operators:** `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Enclose each value in double quotes, including model types and timestamps.  **Date format:** ISO 8601 (e.g., `2025-10-01T00:00:00Z`) 
         :type filter: str
         :param page_size: Maximum number of results per page
         :type page_size: int
@@ -2038,7 +2038,7 @@ class AgentsApi:
     def list_agents_without_preload_content(
         self,
         x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
-        filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax.  **Supported fields:** `model_type`, `display_name`, `create_time`, `update_time`  **Operators:** `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Values may be unquoted or double-quoted. Values containing spaces must be quoted (e.g., `display_name=\"Support Agent\"`).  **Date format:** ISO 8601 (e.g., `2025-10-01T00:00:00Z`) ")] = None,
+        filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax.  **Supported fields:** `model_type`, `display_name`, `create_time`, `update_time`  **Operators:** `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Enclose each value in double quotes, including model types and timestamps.  **Date format:** ISO 8601 (e.g., `2025-10-01T00:00:00Z`) ")] = None,
         page_size: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Maximum number of results per page")] = None,
         page_token: Annotated[Optional[StrictStr], Field(description="Opaque pagination token from previous response.  Do not decode or modify this token. ")] = None,
         order_by: Annotated[Optional[StrictStr], Field(description="Sort order specification.  **Formats:** 1. Dash-prefix: `-create_time` (descending), `display_name` (ascending) 2. Space-separated: `create_time desc`, `display_name asc`  **Sortable fields:** `create_time`, `update_time`, `display_name`, `model_type` ")] = None,
@@ -2062,7 +2062,7 @@ class AgentsApi:
 
         :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
         :type x_coval_workspace_id: str
-        :param filter: Filter expression syntax.  **Supported fields:** `model_type`, `display_name`, `create_time`, `update_time`  **Operators:** `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Values may be unquoted or double-quoted. Values containing spaces must be quoted (e.g., `display_name=\"Support Agent\"`).  **Date format:** ISO 8601 (e.g., `2025-10-01T00:00:00Z`) 
+        :param filter: Filter expression syntax.  **Supported fields:** `model_type`, `display_name`, `create_time`, `update_time`  **Operators:** `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Enclose each value in double quotes, including model types and timestamps.  **Date format:** ISO 8601 (e.g., `2025-10-01T00:00:00Z`) 
         :type filter: str
         :param page_size: Maximum number of results per page
         :type page_size: int

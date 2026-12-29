@@ -2570,7 +2570,7 @@ class PersonasApi:
         x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
         page_size: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Maximum number of personas to return (1-100)")] = None,
         page_token: Annotated[Optional[StrictStr], Field(description="Token for retrieving the next page of results")] = None,
-        filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax.  Values may be unquoted or double-quoted. Values containing spaces must be quoted.  Supported fields: - `name`: Filter by persona name (e.g., `name=Customer` or `name=\"Customer Support\"`) - `create_time`: Filter by creation time (e.g., `create_time>\"2025-01-01T00:00:00Z\"`) - `update_time`: Filter by update time  Examples: - `name=\"Customer Support\"` (quoted - contains space) - `create_time>\"2025-01-01T00:00:00Z\"` ")] = None,
+        filter: Annotated[Optional[StrictStr], Field(description="Enclose names and timestamps in double quotes.  Supported fields: - `name`: Filter by persona name - `create_time`: Filter by creation time - `update_time`: Filter by update time ")] = None,
         order_by: Annotated[Optional[StrictStr], Field(description="Field to order results by.  Supported fields: `create_time`, `update_time`, `name`  Formats: - Dash prefix: `-create_time` (descending) - Space separated: `create_time desc` (descending) - No prefix: `create_time` (ascending) ")] = None,
         tag_filters: Annotated[Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=200)]], Field(max_length=20)]], Field(description="Filter personas by tags. A resource matches when it has ALL the listed tags (AND-semantics).  Repeat the parameter for each tag (e.g., `?tag_filters=production&tag_filters=voice`). ")] = None,
         _request_timeout: Union[
@@ -2596,7 +2596,7 @@ class PersonasApi:
         :type page_size: int
         :param page_token: Token for retrieving the next page of results
         :type page_token: str
-        :param filter: Filter expression syntax.  Values may be unquoted or double-quoted. Values containing spaces must be quoted.  Supported fields: - `name`: Filter by persona name (e.g., `name=Customer` or `name=\"Customer Support\"`) - `create_time`: Filter by creation time (e.g., `create_time>\"2025-01-01T00:00:00Z\"`) - `update_time`: Filter by update time  Examples: - `name=\"Customer Support\"` (quoted - contains space) - `create_time>\"2025-01-01T00:00:00Z\"` 
+        :param filter: Enclose names and timestamps in double quotes.  Supported fields: - `name`: Filter by persona name - `create_time`: Filter by creation time - `update_time`: Filter by update time 
         :type filter: str
         :param order_by: Field to order results by.  Supported fields: `create_time`, `update_time`, `name`  Formats: - Dash prefix: `-create_time` (descending) - Space separated: `create_time desc` (descending) - No prefix: `create_time` (ascending) 
         :type order_by: str
@@ -2660,7 +2660,7 @@ class PersonasApi:
         x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
         page_size: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Maximum number of personas to return (1-100)")] = None,
         page_token: Annotated[Optional[StrictStr], Field(description="Token for retrieving the next page of results")] = None,
-        filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax.  Values may be unquoted or double-quoted. Values containing spaces must be quoted.  Supported fields: - `name`: Filter by persona name (e.g., `name=Customer` or `name=\"Customer Support\"`) - `create_time`: Filter by creation time (e.g., `create_time>\"2025-01-01T00:00:00Z\"`) - `update_time`: Filter by update time  Examples: - `name=\"Customer Support\"` (quoted - contains space) - `create_time>\"2025-01-01T00:00:00Z\"` ")] = None,
+        filter: Annotated[Optional[StrictStr], Field(description="Enclose names and timestamps in double quotes.  Supported fields: - `name`: Filter by persona name - `create_time`: Filter by creation time - `update_time`: Filter by update time ")] = None,
         order_by: Annotated[Optional[StrictStr], Field(description="Field to order results by.  Supported fields: `create_time`, `update_time`, `name`  Formats: - Dash prefix: `-create_time` (descending) - Space separated: `create_time desc` (descending) - No prefix: `create_time` (ascending) ")] = None,
         tag_filters: Annotated[Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=200)]], Field(max_length=20)]], Field(description="Filter personas by tags. A resource matches when it has ALL the listed tags (AND-semantics).  Repeat the parameter for each tag (e.g., `?tag_filters=production&tag_filters=voice`). ")] = None,
         _request_timeout: Union[
@@ -2686,7 +2686,7 @@ class PersonasApi:
         :type page_size: int
         :param page_token: Token for retrieving the next page of results
         :type page_token: str
-        :param filter: Filter expression syntax.  Values may be unquoted or double-quoted. Values containing spaces must be quoted.  Supported fields: - `name`: Filter by persona name (e.g., `name=Customer` or `name=\"Customer Support\"`) - `create_time`: Filter by creation time (e.g., `create_time>\"2025-01-01T00:00:00Z\"`) - `update_time`: Filter by update time  Examples: - `name=\"Customer Support\"` (quoted - contains space) - `create_time>\"2025-01-01T00:00:00Z\"` 
+        :param filter: Enclose names and timestamps in double quotes.  Supported fields: - `name`: Filter by persona name - `create_time`: Filter by creation time - `update_time`: Filter by update time 
         :type filter: str
         :param order_by: Field to order results by.  Supported fields: `create_time`, `update_time`, `name`  Formats: - Dash prefix: `-create_time` (descending) - Space separated: `create_time desc` (descending) - No prefix: `create_time` (ascending) 
         :type order_by: str
@@ -2750,7 +2750,7 @@ class PersonasApi:
         x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
         page_size: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Maximum number of personas to return (1-100)")] = None,
         page_token: Annotated[Optional[StrictStr], Field(description="Token for retrieving the next page of results")] = None,
-        filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax.  Values may be unquoted or double-quoted. Values containing spaces must be quoted.  Supported fields: - `name`: Filter by persona name (e.g., `name=Customer` or `name=\"Customer Support\"`) - `create_time`: Filter by creation time (e.g., `create_time>\"2025-01-01T00:00:00Z\"`) - `update_time`: Filter by update time  Examples: - `name=\"Customer Support\"` (quoted - contains space) - `create_time>\"2025-01-01T00:00:00Z\"` ")] = None,
+        filter: Annotated[Optional[StrictStr], Field(description="Enclose names and timestamps in double quotes.  Supported fields: - `name`: Filter by persona name - `create_time`: Filter by creation time - `update_time`: Filter by update time ")] = None,
         order_by: Annotated[Optional[StrictStr], Field(description="Field to order results by.  Supported fields: `create_time`, `update_time`, `name`  Formats: - Dash prefix: `-create_time` (descending) - Space separated: `create_time desc` (descending) - No prefix: `create_time` (ascending) ")] = None,
         tag_filters: Annotated[Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=200)]], Field(max_length=20)]], Field(description="Filter personas by tags. A resource matches when it has ALL the listed tags (AND-semantics).  Repeat the parameter for each tag (e.g., `?tag_filters=production&tag_filters=voice`). ")] = None,
         _request_timeout: Union[
@@ -2776,7 +2776,7 @@ class PersonasApi:
         :type page_size: int
         :param page_token: Token for retrieving the next page of results
         :type page_token: str
-        :param filter: Filter expression syntax.  Values may be unquoted or double-quoted. Values containing spaces must be quoted.  Supported fields: - `name`: Filter by persona name (e.g., `name=Customer` or `name=\"Customer Support\"`) - `create_time`: Filter by creation time (e.g., `create_time>\"2025-01-01T00:00:00Z\"`) - `update_time`: Filter by update time  Examples: - `name=\"Customer Support\"` (quoted - contains space) - `create_time>\"2025-01-01T00:00:00Z\"` 
+        :param filter: Enclose names and timestamps in double quotes.  Supported fields: - `name`: Filter by persona name - `create_time`: Filter by creation time - `update_time`: Filter by update time 
         :type filter: str
         :param order_by: Field to order results by.  Supported fields: `create_time`, `update_time`, `name`  Formats: - Dash prefix: `-create_time` (descending) - Space separated: `create_time desc` (descending) - No prefix: `create_time` (ascending) 
         :type order_by: str

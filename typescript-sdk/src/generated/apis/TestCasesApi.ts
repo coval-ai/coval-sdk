@@ -156,7 +156,7 @@ export interface TestCasesApiInterface {
     /**
      * Creates request options for listTestCases without sending the request
      * @param {string} [xCovalWorkspaceId] Workspace that scopes this operation. When omitted, the organization\&#39;s active default workspace is used when one can be resolved.
-     * @param {string} [filter] Filter expression syntax. Values may be unquoted or double-quoted. Values containing spaces must be quoted. Example: &#x60;test_set_id&#x3D;abc12345&#x60; 
+     * @param {string} [filter] Filter expression syntax. Enclose each value in double quotes. Example: &#x60;test_set_id&#x3D;\&quot;abc12345\&quot;&#x60; 
      * @param {number} [pageSize] Maximum number of test cases to return (default 50, max 100)
      * @param {string} [pageToken] Token for retrieving the next page of results
      * @param {string} [orderBy] Field to order results by. Prefix with &#x60;-&#x60; for descending order. Example: &#x60;-create_time&#x60; for newest first 
@@ -169,7 +169,7 @@ export interface TestCasesApiInterface {
      * List test cases for your organization. 
      * @summary List test cases
      * @param {string} [xCovalWorkspaceId] Workspace that scopes this operation. When omitted, the organization\&#39;s active default workspace is used when one can be resolved.
-     * @param {string} [filter] Filter expression syntax. Values may be unquoted or double-quoted. Values containing spaces must be quoted. Example: &#x60;test_set_id&#x3D;abc12345&#x60; 
+     * @param {string} [filter] Filter expression syntax. Enclose each value in double quotes. Example: &#x60;test_set_id&#x3D;\&quot;abc12345\&quot;&#x60; 
      * @param {number} [pageSize] Maximum number of test cases to return (default 50, max 100)
      * @param {string} [pageToken] Token for retrieving the next page of results
      * @param {string} [orderBy] Field to order results by. Prefix with &#x60;-&#x60; for descending order. Example: &#x60;-create_time&#x60; for newest first 

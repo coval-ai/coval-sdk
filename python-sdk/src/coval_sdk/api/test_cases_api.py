@@ -917,7 +917,7 @@ class TestCasesApi:
     def list_test_cases(
         self,
         x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
-        filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax. Values may be unquoted or double-quoted. Values containing spaces must be quoted. Example: `test_set_id=abc12345` ")] = None,
+        filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax. Enclose each value in double quotes. Example: `test_set_id=\"abc12345\"` ")] = None,
         page_size: Annotated[Optional[Annotated[int, Field(le=100, strict=True)]], Field(description="Maximum number of test cases to return (default 50, max 100)")] = None,
         page_token: Annotated[Optional[StrictStr], Field(description="Token for retrieving the next page of results")] = None,
         order_by: Annotated[Optional[StrictStr], Field(description="Field to order results by. Prefix with `-` for descending order. Example: `-create_time` for newest first ")] = None,
@@ -940,7 +940,7 @@ class TestCasesApi:
 
         :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
         :type x_coval_workspace_id: str
-        :param filter: Filter expression syntax. Values may be unquoted or double-quoted. Values containing spaces must be quoted. Example: `test_set_id=abc12345` 
+        :param filter: Filter expression syntax. Enclose each value in double quotes. Example: `test_set_id=\"abc12345\"` 
         :type filter: str
         :param page_size: Maximum number of test cases to return (default 50, max 100)
         :type page_size: int
@@ -1002,7 +1002,7 @@ class TestCasesApi:
     def list_test_cases_with_http_info(
         self,
         x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
-        filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax. Values may be unquoted or double-quoted. Values containing spaces must be quoted. Example: `test_set_id=abc12345` ")] = None,
+        filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax. Enclose each value in double quotes. Example: `test_set_id=\"abc12345\"` ")] = None,
         page_size: Annotated[Optional[Annotated[int, Field(le=100, strict=True)]], Field(description="Maximum number of test cases to return (default 50, max 100)")] = None,
         page_token: Annotated[Optional[StrictStr], Field(description="Token for retrieving the next page of results")] = None,
         order_by: Annotated[Optional[StrictStr], Field(description="Field to order results by. Prefix with `-` for descending order. Example: `-create_time` for newest first ")] = None,
@@ -1025,7 +1025,7 @@ class TestCasesApi:
 
         :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
         :type x_coval_workspace_id: str
-        :param filter: Filter expression syntax. Values may be unquoted or double-quoted. Values containing spaces must be quoted. Example: `test_set_id=abc12345` 
+        :param filter: Filter expression syntax. Enclose each value in double quotes. Example: `test_set_id=\"abc12345\"` 
         :type filter: str
         :param page_size: Maximum number of test cases to return (default 50, max 100)
         :type page_size: int
@@ -1087,7 +1087,7 @@ class TestCasesApi:
     def list_test_cases_without_preload_content(
         self,
         x_coval_workspace_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=26)]], Field(description="Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.")] = None,
-        filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax. Values may be unquoted or double-quoted. Values containing spaces must be quoted. Example: `test_set_id=abc12345` ")] = None,
+        filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax. Enclose each value in double quotes. Example: `test_set_id=\"abc12345\"` ")] = None,
         page_size: Annotated[Optional[Annotated[int, Field(le=100, strict=True)]], Field(description="Maximum number of test cases to return (default 50, max 100)")] = None,
         page_token: Annotated[Optional[StrictStr], Field(description="Token for retrieving the next page of results")] = None,
         order_by: Annotated[Optional[StrictStr], Field(description="Field to order results by. Prefix with `-` for descending order. Example: `-create_time` for newest first ")] = None,
@@ -1110,7 +1110,7 @@ class TestCasesApi:
 
         :param x_coval_workspace_id: Workspace that scopes this operation. When omitted, the organization's active default workspace is used when one can be resolved.
         :type x_coval_workspace_id: str
-        :param filter: Filter expression syntax. Values may be unquoted or double-quoted. Values containing spaces must be quoted. Example: `test_set_id=abc12345` 
+        :param filter: Filter expression syntax. Enclose each value in double quotes. Example: `test_set_id=\"abc12345\"` 
         :type filter: str
         :param page_size: Maximum number of test cases to return (default 50, max 100)
         :type page_size: int

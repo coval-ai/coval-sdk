@@ -7484,7 +7484,7 @@ class MetricsApi:
         page_size: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Maximum results per page")] = None,
         page_token: Annotated[Optional[StrictStr], Field(description="Pagination token from previous response")] = None,
         order_by: Annotated[Optional[StrictStr], Field(description="Sort order (e.g., `create_time desc`, `metric_name asc`)")] = None,
-        filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax. Values may be unquoted or double-quoted. Values containing spaces must be quoted. Example: `metric_type=METRIC_LLM_BINARY` ")] = None,
+        filter: Annotated[Optional[StrictStr], Field(description="Filter by the exact metric name in double quotes. Replace the example name with one from your workspace.")] = None,
         include_builtin: Annotated[Optional[StrictBool], Field(description="Include active Coval-owned metric definitions when available. Organization-owned copies of built-in metrics already appear without this parameter. Automatically attached metrics may still be absent from the list. A known metric ID may be retrieved directly when the metric remains accessible. ")] = None,
         tag_filters: Annotated[Optional[Annotated[List[StrictStr], Field(max_length=20)]], Field(description="Filter metrics by tags. A resource matches when it has ALL the listed tags (AND-semantics).  Repeat the parameter for each tag (e.g., `?tag_filters=production&tag_filters=llm`). ")] = None,
         _request_timeout: Union[
@@ -7512,7 +7512,7 @@ class MetricsApi:
         :type page_token: str
         :param order_by: Sort order (e.g., `create_time desc`, `metric_name asc`)
         :type order_by: str
-        :param filter: Filter expression syntax. Values may be unquoted or double-quoted. Values containing spaces must be quoted. Example: `metric_type=METRIC_LLM_BINARY` 
+        :param filter: Filter by the exact metric name in double quotes. Replace the example name with one from your workspace.
         :type filter: str
         :param include_builtin: Include active Coval-owned metric definitions when available. Organization-owned copies of built-in metrics already appear without this parameter. Automatically attached metrics may still be absent from the list. A known metric ID may be retrieved directly when the metric remains accessible. 
         :type include_builtin: bool
@@ -7578,7 +7578,7 @@ class MetricsApi:
         page_size: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Maximum results per page")] = None,
         page_token: Annotated[Optional[StrictStr], Field(description="Pagination token from previous response")] = None,
         order_by: Annotated[Optional[StrictStr], Field(description="Sort order (e.g., `create_time desc`, `metric_name asc`)")] = None,
-        filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax. Values may be unquoted or double-quoted. Values containing spaces must be quoted. Example: `metric_type=METRIC_LLM_BINARY` ")] = None,
+        filter: Annotated[Optional[StrictStr], Field(description="Filter by the exact metric name in double quotes. Replace the example name with one from your workspace.")] = None,
         include_builtin: Annotated[Optional[StrictBool], Field(description="Include active Coval-owned metric definitions when available. Organization-owned copies of built-in metrics already appear without this parameter. Automatically attached metrics may still be absent from the list. A known metric ID may be retrieved directly when the metric remains accessible. ")] = None,
         tag_filters: Annotated[Optional[Annotated[List[StrictStr], Field(max_length=20)]], Field(description="Filter metrics by tags. A resource matches when it has ALL the listed tags (AND-semantics).  Repeat the parameter for each tag (e.g., `?tag_filters=production&tag_filters=llm`). ")] = None,
         _request_timeout: Union[
@@ -7606,7 +7606,7 @@ class MetricsApi:
         :type page_token: str
         :param order_by: Sort order (e.g., `create_time desc`, `metric_name asc`)
         :type order_by: str
-        :param filter: Filter expression syntax. Values may be unquoted or double-quoted. Values containing spaces must be quoted. Example: `metric_type=METRIC_LLM_BINARY` 
+        :param filter: Filter by the exact metric name in double quotes. Replace the example name with one from your workspace.
         :type filter: str
         :param include_builtin: Include active Coval-owned metric definitions when available. Organization-owned copies of built-in metrics already appear without this parameter. Automatically attached metrics may still be absent from the list. A known metric ID may be retrieved directly when the metric remains accessible. 
         :type include_builtin: bool
@@ -7672,7 +7672,7 @@ class MetricsApi:
         page_size: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Maximum results per page")] = None,
         page_token: Annotated[Optional[StrictStr], Field(description="Pagination token from previous response")] = None,
         order_by: Annotated[Optional[StrictStr], Field(description="Sort order (e.g., `create_time desc`, `metric_name asc`)")] = None,
-        filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax. Values may be unquoted or double-quoted. Values containing spaces must be quoted. Example: `metric_type=METRIC_LLM_BINARY` ")] = None,
+        filter: Annotated[Optional[StrictStr], Field(description="Filter by the exact metric name in double quotes. Replace the example name with one from your workspace.")] = None,
         include_builtin: Annotated[Optional[StrictBool], Field(description="Include active Coval-owned metric definitions when available. Organization-owned copies of built-in metrics already appear without this parameter. Automatically attached metrics may still be absent from the list. A known metric ID may be retrieved directly when the metric remains accessible. ")] = None,
         tag_filters: Annotated[Optional[Annotated[List[StrictStr], Field(max_length=20)]], Field(description="Filter metrics by tags. A resource matches when it has ALL the listed tags (AND-semantics).  Repeat the parameter for each tag (e.g., `?tag_filters=production&tag_filters=llm`). ")] = None,
         _request_timeout: Union[
@@ -7700,7 +7700,7 @@ class MetricsApi:
         :type page_token: str
         :param order_by: Sort order (e.g., `create_time desc`, `metric_name asc`)
         :type order_by: str
-        :param filter: Filter expression syntax. Values may be unquoted or double-quoted. Values containing spaces must be quoted. Example: `metric_type=METRIC_LLM_BINARY` 
+        :param filter: Filter by the exact metric name in double quotes. Replace the example name with one from your workspace.
         :type filter: str
         :param include_builtin: Include active Coval-owned metric definitions when available. Organization-owned copies of built-in metrics already appear without this parameter. Automatically attached metrics may still be absent from the list. A known metric ID may be retrieved directly when the metric remains accessible. 
         :type include_builtin: bool

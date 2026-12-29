@@ -37,7 +37,7 @@ class CovalMetricsAPISimpleMetricOutput(BaseModel):
     metric_version_ulid: Optional[Annotated[str, Field(min_length=26, strict=True, max_length=26)]] = Field(default=None, description="ULID of the metric version this output was scored against (null for outputs produced before metric versioning landed).")
     value: Optional[CovalMetricsAPISimpleMetricOutputValue] = None
     status: StrictStr = Field(description="Current status of the metric computation")
-    status_reason: Optional[StrictStr] = Field(default=None, description="Stored reason for the current status, including the actionable reason a metric was skipped or failed. Null when no reason was recorded.")
+    status_reason: Optional[StrictStr] = Field(default=None, description="Stored reason for the current status, including the actionable reason a metric was skipped or failed, and 'Waiting for traces' while an Include Traces metric is queued until the call's spans arrive. Null when no reason was recorded.")
     explanation: Optional[StrictStr] = Field(default=None, description="The LLM judge's reasoning for this metric output, as a flat string. Null for metrics that produce no explanation (non-judge metrics) or when the output is not yet computed.")
     evidence_references: Optional[List[CovalMetricsAPIAgentJudgeEvidenceReference]] = Field(default=None, description="Stable frame, trace-span, or metric-output identities supporting an Agent Judge decision.")
     subvalues_by_timestamp: Optional[List[CovalMetricsAPISubvalueByTimestamp]] = Field(default=None, description="Time-series metric values anchored to time ranges")

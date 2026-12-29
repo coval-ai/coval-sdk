@@ -72,7 +72,7 @@ export interface CovalSimulatedConversationsAPIMetricOutputResource {
      */
     status: CovalSimulatedConversationsAPIMetricOutputResourceStatusEnum;
     /**
-     * Stored reason for the current status, including the actionable reason a metric was skipped or failed. Null when no reason was recorded.
+     * Stored reason for the current status, including the actionable reason a metric was skipped or failed, and 'Waiting for traces' while an Include Traces metric is queued until the call's spans arrive. Null when no reason was recorded.
      * @type {string}
      * @memberof CovalSimulatedConversationsAPIMetricOutputResource
      */

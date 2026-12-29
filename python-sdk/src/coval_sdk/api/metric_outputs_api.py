@@ -331,7 +331,7 @@ class MetricOutputsApi:
     def list_simulated_conversation_metrics(
         self,
         simulation_id: Annotated[str, Field(min_length=22, strict=True, max_length=27, description="The simulation ID")],
-        filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax.  Supported fields: `status`, `metric_id`, `metric_name`, `value`, `create_time`, `start_time`, `end_time`  Operators: `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Values may be unquoted or double-quoted. Values containing spaces must be quoted (e.g., `status=\"IN PROGRESS\"`). ")] = None,
+        filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax.  Supported fields: `status`, `metric_id`, `metric_name`, `value`, `create_time`, `start_time`, `end_time`  Operators: `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Enclose each value in double quotes, including statuses and metric names. ")] = None,
         page_size: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="Maximum number of results per page")] = None,
         page_token: Annotated[Optional[StrictStr], Field(description="Opaque pagination token from previous response")] = None,
         view: Annotated[Optional[StrictStr], Field(description="Response detail level. `FULL` preserves the historical response including structured `result` and `runtime_metadata`; `BASIC` omits those heavy fields while retaining value, status, explanation, and bounded subvalues. ")] = None,
@@ -356,7 +356,7 @@ class MetricOutputsApi:
 
         :param simulation_id: The simulation ID (required)
         :type simulation_id: str
-        :param filter: Filter expression syntax.  Supported fields: `status`, `metric_id`, `metric_name`, `value`, `create_time`, `start_time`, `end_time`  Operators: `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Values may be unquoted or double-quoted. Values containing spaces must be quoted (e.g., `status=\"IN PROGRESS\"`). 
+        :param filter: Filter expression syntax.  Supported fields: `status`, `metric_id`, `metric_name`, `value`, `create_time`, `start_time`, `end_time`  Operators: `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Enclose each value in double quotes, including statuses and metric names. 
         :type filter: str
         :param page_size: Maximum number of results per page
         :type page_size: int
@@ -426,7 +426,7 @@ class MetricOutputsApi:
     def list_simulated_conversation_metrics_with_http_info(
         self,
         simulation_id: Annotated[str, Field(min_length=22, strict=True, max_length=27, description="The simulation ID")],
-        filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax.  Supported fields: `status`, `metric_id`, `metric_name`, `value`, `create_time`, `start_time`, `end_time`  Operators: `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Values may be unquoted or double-quoted. Values containing spaces must be quoted (e.g., `status=\"IN PROGRESS\"`). ")] = None,
+        filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax.  Supported fields: `status`, `metric_id`, `metric_name`, `value`, `create_time`, `start_time`, `end_time`  Operators: `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Enclose each value in double quotes, including statuses and metric names. ")] = None,
         page_size: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="Maximum number of results per page")] = None,
         page_token: Annotated[Optional[StrictStr], Field(description="Opaque pagination token from previous response")] = None,
         view: Annotated[Optional[StrictStr], Field(description="Response detail level. `FULL` preserves the historical response including structured `result` and `runtime_metadata`; `BASIC` omits those heavy fields while retaining value, status, explanation, and bounded subvalues. ")] = None,
@@ -451,7 +451,7 @@ class MetricOutputsApi:
 
         :param simulation_id: The simulation ID (required)
         :type simulation_id: str
-        :param filter: Filter expression syntax.  Supported fields: `status`, `metric_id`, `metric_name`, `value`, `create_time`, `start_time`, `end_time`  Operators: `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Values may be unquoted or double-quoted. Values containing spaces must be quoted (e.g., `status=\"IN PROGRESS\"`). 
+        :param filter: Filter expression syntax.  Supported fields: `status`, `metric_id`, `metric_name`, `value`, `create_time`, `start_time`, `end_time`  Operators: `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Enclose each value in double quotes, including statuses and metric names. 
         :type filter: str
         :param page_size: Maximum number of results per page
         :type page_size: int
@@ -521,7 +521,7 @@ class MetricOutputsApi:
     def list_simulated_conversation_metrics_without_preload_content(
         self,
         simulation_id: Annotated[str, Field(min_length=22, strict=True, max_length=27, description="The simulation ID")],
-        filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax.  Supported fields: `status`, `metric_id`, `metric_name`, `value`, `create_time`, `start_time`, `end_time`  Operators: `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Values may be unquoted or double-quoted. Values containing spaces must be quoted (e.g., `status=\"IN PROGRESS\"`). ")] = None,
+        filter: Annotated[Optional[StrictStr], Field(description="Filter expression syntax.  Supported fields: `status`, `metric_id`, `metric_name`, `value`, `create_time`, `start_time`, `end_time`  Operators: `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Enclose each value in double quotes, including statuses and metric names. ")] = None,
         page_size: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="Maximum number of results per page")] = None,
         page_token: Annotated[Optional[StrictStr], Field(description="Opaque pagination token from previous response")] = None,
         view: Annotated[Optional[StrictStr], Field(description="Response detail level. `FULL` preserves the historical response including structured `result` and `runtime_metadata`; `BASIC` omits those heavy fields while retaining value, status, explanation, and bounded subvalues. ")] = None,
@@ -546,7 +546,7 @@ class MetricOutputsApi:
 
         :param simulation_id: The simulation ID (required)
         :type simulation_id: str
-        :param filter: Filter expression syntax.  Supported fields: `status`, `metric_id`, `metric_name`, `value`, `create_time`, `start_time`, `end_time`  Operators: `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Values may be unquoted or double-quoted. Values containing spaces must be quoted (e.g., `status=\"IN PROGRESS\"`). 
+        :param filter: Filter expression syntax.  Supported fields: `status`, `metric_id`, `metric_name`, `value`, `create_time`, `start_time`, `end_time`  Operators: `=`, `!=`, `>`, `<`, `>=`, `<=`, `AND`, `OR`  Enclose each value in double quotes, including statuses and metric names. 
         :type filter: str
         :param page_size: Maximum number of results per page
         :type page_size: int
