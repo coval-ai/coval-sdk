@@ -30,6 +30,7 @@ import {
 } from '../models/CovalSofiaAPISofiaDelegationTokenResponse.js';
 
 export interface CreateSofiaDelegationTokenRequest {
+    xCovalWorkspaceId?: string;
     covalSofiaAPISofiaDelegationTokenRequest?: CovalSofiaAPISofiaDelegationTokenRequest;
 }
 
@@ -42,6 +43,7 @@ export interface CreateSofiaDelegationTokenRequest {
 export interface SofiaApiInterface {
     /**
      * Creates request options for createSofiaDelegationToken without sending the request
+     * @param {string} [xCovalWorkspaceId] Required for generate_notebook. Selects the workspace for research and storage.
      * @param {CovalSofiaAPISofiaDelegationTokenRequest} [covalSofiaAPISofiaDelegationTokenRequest] 
      * @throws {RequiredError}
      * @memberof SofiaApiInterface
@@ -49,8 +51,9 @@ export interface SofiaApiInterface {
     createSofiaDelegationTokenRequestOpts(requestParameters: CreateSofiaDelegationTokenRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Authenticate with a customer API key and mint a short-lived bearer token for the hosted Sofia service. The delegated token is read-only, bound to the authenticated organization, and must not be cached. 
+     * Authenticate with a customer API key and mint a short-lived bearer token for the hosted Sofia service. The token is single-use and must not be cached. The default operation is read-only. For generate_notebook, supply a USER key with sofia:read and sofia-artifacts:write and select a workspace the user can access. Verify the returned mode before posting a JSON object containing only a prompt to the delegation URL. Generation returns notebook_id, title and a nullable url when a link is available. 
      * @summary Create a Sofia delegation token
+     * @param {string} [xCovalWorkspaceId] Required for generate_notebook. Selects the workspace for research and storage.
      * @param {CovalSofiaAPISofiaDelegationTokenRequest} [covalSofiaAPISofiaDelegationTokenRequest] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -59,7 +62,7 @@ export interface SofiaApiInterface {
     createSofiaDelegationTokenRaw(requestParameters: CreateSofiaDelegationTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalSofiaAPISofiaDelegationTokenResponse>>;
 
     /**
-     * Authenticate with a customer API key and mint a short-lived bearer token for the hosted Sofia service. The delegated token is read-only, bound to the authenticated organization, and must not be cached. 
+     * Authenticate with a customer API key and mint a short-lived bearer token for the hosted Sofia service. The token is single-use and must not be cached. The default operation is read-only. For generate_notebook, supply a USER key with sofia:read and sofia-artifacts:write and select a workspace the user can access. Verify the returned mode before posting a JSON object containing only a prompt to the delegation URL. Generation returns notebook_id, title and a nullable url when a link is available. 
      * Create a Sofia delegation token
      */
     createSofiaDelegationToken(requestParameters: CreateSofiaDelegationTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalSofiaAPISofiaDelegationTokenResponse>;
@@ -81,6 +84,10 @@ export class SofiaApi extends runtime.BaseAPI implements SofiaApiInterface {
 
         headerParameters['Content-Type'] = 'application/json';
 
+        if (requestParameters['xCovalWorkspaceId'] != null) {
+            headerParameters['X-Coval-Workspace-Id'] = String(requestParameters['xCovalWorkspaceId']);
+        }
+
         if (this.configuration && this.configuration.apiKey) {
             headerParameters["X-API-Key"] = await this.configuration.apiKey("X-API-Key"); // Coval_Sofia_API_ApiKeyAuth authentication
         }
@@ -98,7 +105,7 @@ export class SofiaApi extends runtime.BaseAPI implements SofiaApiInterface {
     }
 
     /**
-     * Authenticate with a customer API key and mint a short-lived bearer token for the hosted Sofia service. The delegated token is read-only, bound to the authenticated organization, and must not be cached. 
+     * Authenticate with a customer API key and mint a short-lived bearer token for the hosted Sofia service. The token is single-use and must not be cached. The default operation is read-only. For generate_notebook, supply a USER key with sofia:read and sofia-artifacts:write and select a workspace the user can access. Verify the returned mode before posting a JSON object containing only a prompt to the delegation URL. Generation returns notebook_id, title and a nullable url when a link is available. 
      * Create a Sofia delegation token
      */
     async createSofiaDelegationTokenRaw(requestParameters: CreateSofiaDelegationTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CovalSofiaAPISofiaDelegationTokenResponse>> {
@@ -109,7 +116,7 @@ export class SofiaApi extends runtime.BaseAPI implements SofiaApiInterface {
     }
 
     /**
-     * Authenticate with a customer API key and mint a short-lived bearer token for the hosted Sofia service. The delegated token is read-only, bound to the authenticated organization, and must not be cached. 
+     * Authenticate with a customer API key and mint a short-lived bearer token for the hosted Sofia service. The token is single-use and must not be cached. The default operation is read-only. For generate_notebook, supply a USER key with sofia:read and sofia-artifacts:write and select a workspace the user can access. Verify the returned mode before posting a JSON object containing only a prompt to the delegation URL. Generation returns notebook_id, title and a nullable url when a link is available. 
      * Create a Sofia delegation token
      */
     async createSofiaDelegationToken(requestParameters: CreateSofiaDelegationTokenRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CovalSofiaAPISofiaDelegationTokenResponse> {

@@ -38,8 +38,8 @@ class CovalSofiaAPISofiaDelegationTokenResponse(BaseModel):
     @field_validator('mode')
     def mode_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['read_only']):
-            raise ValueError("must be one of enum values ('read_only')")
+        if value not in set(['read_only', 'generate_notebook']):
+            raise ValueError("must be one of enum values ('read_only', 'generate_notebook')")
         return value
 
     model_config = ConfigDict(

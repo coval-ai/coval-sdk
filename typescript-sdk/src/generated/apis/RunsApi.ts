@@ -14,6 +14,11 @@
 
 import * as runtime from '../runtime.js';
 import {
+    type CancelRun200Response,
+    CancelRun200ResponseFromJSON,
+    CancelRun200ResponseToJSON,
+} from '../models/CancelRun200Response.js';
+import {
     type CovalRunsAPILaunchRunRequest,
     CovalRunsAPILaunchRunRequestFromJSON,
     CovalRunsAPILaunchRunRequestToJSON,
@@ -54,6 +59,10 @@ import {
     UpdateRun200ResponseToJSON,
 } from '../models/UpdateRun200Response.js';
 
+export interface CancelRunRequest {
+    runId: string;
+}
+
 export interface DeleteRunRequest {
     runId: string;
 }
@@ -86,6 +95,30 @@ export interface UpdateRunRequest {
  * @interface RunsApiInterface
  */
 export interface RunsApiInterface {
+    /**
+     * Creates request options for cancelRun without sending the request
+     * @param {string} runId ID of the simulation run created by this attempt
+     * @throws {RequiredError}
+     * @memberof RunsApiInterface
+     */
+    cancelRunRequestOpts(requestParameters: CancelRunRequest): Promise<runtime.RequestOpts>;
+
+    /**
+     * Requires `runs:write` in the run\'s organization and resolved workspace. Cancels pending and queued simulations and their unfinished metrics. Conversations already in progress can finish. Cancellation preserves the existing run, results and evaluation evidence. Retry with the same run ID after an interrupted response. A repeat returns `already_cancelled`. If completion won the race, the action returns `not_active` and leaves the terminal result intact.  CI clients should persist their launch intent and the acknowledged run ID. If launch acknowledgement is lost, reconcile the unique attempt in the original workspace and verify its identity before cancellation. An unresolved or ambiguous match requires reconciliation. Reissuing the launch can create a second run. 
+     * @summary Cancel an active simulation run
+     * @param {string} runId ID of the simulation run created by this attempt
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof RunsApiInterface
+     */
+    cancelRunRaw(requestParameters: CancelRunRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CancelRun200Response>>;
+
+    /**
+     * Requires `runs:write` in the run\'s organization and resolved workspace. Cancels pending and queued simulations and their unfinished metrics. Conversations already in progress can finish. Cancellation preserves the existing run, results and evaluation evidence. Retry with the same run ID after an interrupted response. A repeat returns `already_cancelled`. If completion won the race, the action returns `not_active` and leaves the terminal result intact.  CI clients should persist their launch intent and the acknowledged run ID. If launch acknowledgement is lost, reconcile the unique attempt in the original workspace and verify its identity before cancellation. An unresolved or ambiguous match requires reconciliation. Reissuing the launch can create a second run. 
+     * Cancel an active simulation run
+     */
+    cancelRun(requestParameters: CancelRunRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CancelRun200Response>;
+
     /**
      * Creates request options for deleteRun without sending the request
      * @param {string} runId Unique identifier for the run
@@ -244,6 +277,57 @@ export interface RunsApiInterface {
  * 
  */
 export class RunsApi extends runtime.BaseAPI implements RunsApiInterface {
+
+    /**
+     * Creates request options for cancelRun without sending the request
+     */
+    async cancelRunRequestOpts(requestParameters: CancelRunRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['runId'] == null) {
+            throw new runtime.RequiredError(
+                'runId',
+                'Required parameter "runId" was null or undefined when calling cancelRun().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-Key"] = await this.configuration.apiKey("X-API-Key"); // Coval_Runs_API_ApiKeyAuth authentication
+        }
+
+
+        let urlPath = `/runs/{run_id}/cancel`;
+        urlPath = urlPath.replace('{run_id}', encodeURIComponent(String(requestParameters['runId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Requires `runs:write` in the run\'s organization and resolved workspace. Cancels pending and queued simulations and their unfinished metrics. Conversations already in progress can finish. Cancellation preserves the existing run, results and evaluation evidence. Retry with the same run ID after an interrupted response. A repeat returns `already_cancelled`. If completion won the race, the action returns `not_active` and leaves the terminal result intact.  CI clients should persist their launch intent and the acknowledged run ID. If launch acknowledgement is lost, reconcile the unique attempt in the original workspace and verify its identity before cancellation. An unresolved or ambiguous match requires reconciliation. Reissuing the launch can create a second run. 
+     * Cancel an active simulation run
+     */
+    async cancelRunRaw(requestParameters: CancelRunRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CancelRun200Response>> {
+        const requestOptions = await this.cancelRunRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => CancelRun200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Requires `runs:write` in the run\'s organization and resolved workspace. Cancels pending and queued simulations and their unfinished metrics. Conversations already in progress can finish. Cancellation preserves the existing run, results and evaluation evidence. Retry with the same run ID after an interrupted response. A repeat returns `already_cancelled`. If completion won the race, the action returns `not_active` and leaves the terminal result intact.  CI clients should persist their launch intent and the acknowledged run ID. If launch acknowledgement is lost, reconcile the unique attempt in the original workspace and verify its identity before cancellation. An unresolved or ambiguous match requires reconciliation. Reissuing the launch can create a second run. 
+     * Cancel an active simulation run
+     */
+    async cancelRun(requestParameters: CancelRunRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CancelRun200Response> {
+        const response = await this.cancelRunRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for deleteRun without sending the request

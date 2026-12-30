@@ -50,7 +50,8 @@ export interface CovalSofiaAPISofiaDelegationTokenResponse {
  * @export
  */
 export const CovalSofiaAPISofiaDelegationTokenResponseModeEnum = {
-    ReadOnly: 'read_only'
+    ReadOnly: 'read_only',
+    GenerateNotebook: 'generate_notebook'
 } as const;
 export type CovalSofiaAPISofiaDelegationTokenResponseModeEnum = typeof CovalSofiaAPISofiaDelegationTokenResponseModeEnum[keyof typeof CovalSofiaAPISofiaDelegationTokenResponseModeEnum];
 

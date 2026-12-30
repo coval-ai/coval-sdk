@@ -16,7 +16,9 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
+from pydantic import Field, StrictStr
 from typing import Optional
+from typing_extensions import Annotated
 from coval_sdk.models.coval_sofia_api_sofia_delegation_token_request import CovalSofiaAPISofiaDelegationTokenRequest
 from coval_sdk.models.coval_sofia_api_sofia_delegation_token_response import CovalSofiaAPISofiaDelegationTokenResponse
 
@@ -41,6 +43,7 @@ class SofiaApi:
     @validate_call
     def create_sofia_delegation_token(
         self,
+        x_coval_workspace_id: Annotated[Optional[StrictStr], Field(description="Required for generate_notebook. Selects the workspace for research and storage.")] = None,
         coval_sofia_api_sofia_delegation_token_request: Optional[CovalSofiaAPISofiaDelegationTokenRequest] = None,
         _request_timeout: Union[
             None,
@@ -57,8 +60,10 @@ class SofiaApi:
     ) -> CovalSofiaAPISofiaDelegationTokenResponse:
         """Create a Sofia delegation token
 
-        Authenticate with a customer API key and mint a short-lived bearer token for the hosted Sofia service. The delegated token is read-only, bound to the authenticated organization, and must not be cached. 
+        Authenticate with a customer API key and mint a short-lived bearer token for the hosted Sofia service. The token is single-use and must not be cached. The default operation is read-only. For generate_notebook, supply a USER key with sofia:read and sofia-artifacts:write and select a workspace the user can access. Verify the returned mode before posting a JSON object containing only a prompt to the delegation URL. Generation returns notebook_id, title and a nullable url when a link is available. 
 
+        :param x_coval_workspace_id: Required for generate_notebook. Selects the workspace for research and storage.
+        :type x_coval_workspace_id: str
         :param coval_sofia_api_sofia_delegation_token_request:
         :type coval_sofia_api_sofia_delegation_token_request: CovalSofiaAPISofiaDelegationTokenRequest
         :param _request_timeout: timeout setting for this request. If one
@@ -84,6 +89,7 @@ class SofiaApi:
         """ # noqa: E501
 
         _param = self._create_sofia_delegation_token_serialize(
+            x_coval_workspace_id=x_coval_workspace_id,
             coval_sofia_api_sofia_delegation_token_request=coval_sofia_api_sofia_delegation_token_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -113,6 +119,7 @@ class SofiaApi:
     @validate_call
     def create_sofia_delegation_token_with_http_info(
         self,
+        x_coval_workspace_id: Annotated[Optional[StrictStr], Field(description="Required for generate_notebook. Selects the workspace for research and storage.")] = None,
         coval_sofia_api_sofia_delegation_token_request: Optional[CovalSofiaAPISofiaDelegationTokenRequest] = None,
         _request_timeout: Union[
             None,
@@ -129,8 +136,10 @@ class SofiaApi:
     ) -> ApiResponse[CovalSofiaAPISofiaDelegationTokenResponse]:
         """Create a Sofia delegation token
 
-        Authenticate with a customer API key and mint a short-lived bearer token for the hosted Sofia service. The delegated token is read-only, bound to the authenticated organization, and must not be cached. 
+        Authenticate with a customer API key and mint a short-lived bearer token for the hosted Sofia service. The token is single-use and must not be cached. The default operation is read-only. For generate_notebook, supply a USER key with sofia:read and sofia-artifacts:write and select a workspace the user can access. Verify the returned mode before posting a JSON object containing only a prompt to the delegation URL. Generation returns notebook_id, title and a nullable url when a link is available. 
 
+        :param x_coval_workspace_id: Required for generate_notebook. Selects the workspace for research and storage.
+        :type x_coval_workspace_id: str
         :param coval_sofia_api_sofia_delegation_token_request:
         :type coval_sofia_api_sofia_delegation_token_request: CovalSofiaAPISofiaDelegationTokenRequest
         :param _request_timeout: timeout setting for this request. If one
@@ -156,6 +165,7 @@ class SofiaApi:
         """ # noqa: E501
 
         _param = self._create_sofia_delegation_token_serialize(
+            x_coval_workspace_id=x_coval_workspace_id,
             coval_sofia_api_sofia_delegation_token_request=coval_sofia_api_sofia_delegation_token_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -185,6 +195,7 @@ class SofiaApi:
     @validate_call
     def create_sofia_delegation_token_without_preload_content(
         self,
+        x_coval_workspace_id: Annotated[Optional[StrictStr], Field(description="Required for generate_notebook. Selects the workspace for research and storage.")] = None,
         coval_sofia_api_sofia_delegation_token_request: Optional[CovalSofiaAPISofiaDelegationTokenRequest] = None,
         _request_timeout: Union[
             None,
@@ -201,8 +212,10 @@ class SofiaApi:
     ) -> RESTResponseType:
         """Create a Sofia delegation token
 
-        Authenticate with a customer API key and mint a short-lived bearer token for the hosted Sofia service. The delegated token is read-only, bound to the authenticated organization, and must not be cached. 
+        Authenticate with a customer API key and mint a short-lived bearer token for the hosted Sofia service. The token is single-use and must not be cached. The default operation is read-only. For generate_notebook, supply a USER key with sofia:read and sofia-artifacts:write and select a workspace the user can access. Verify the returned mode before posting a JSON object containing only a prompt to the delegation URL. Generation returns notebook_id, title and a nullable url when a link is available. 
 
+        :param x_coval_workspace_id: Required for generate_notebook. Selects the workspace for research and storage.
+        :type x_coval_workspace_id: str
         :param coval_sofia_api_sofia_delegation_token_request:
         :type coval_sofia_api_sofia_delegation_token_request: CovalSofiaAPISofiaDelegationTokenRequest
         :param _request_timeout: timeout setting for this request. If one
@@ -228,6 +241,7 @@ class SofiaApi:
         """ # noqa: E501
 
         _param = self._create_sofia_delegation_token_serialize(
+            x_coval_workspace_id=x_coval_workspace_id,
             coval_sofia_api_sofia_delegation_token_request=coval_sofia_api_sofia_delegation_token_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -252,6 +266,7 @@ class SofiaApi:
 
     def _create_sofia_delegation_token_serialize(
         self,
+        x_coval_workspace_id,
         coval_sofia_api_sofia_delegation_token_request,
         _request_auth,
         _content_type,
@@ -276,6 +291,8 @@ class SofiaApi:
         # process the path parameters
         # process the query parameters
         # process the header parameters
+        if x_coval_workspace_id is not None:
+            _header_params['X-Coval-Workspace-Id'] = x_coval_workspace_id
         # process the form parameters
         # process the body parameter
         if coval_sofia_api_sofia_delegation_token_request is not None:

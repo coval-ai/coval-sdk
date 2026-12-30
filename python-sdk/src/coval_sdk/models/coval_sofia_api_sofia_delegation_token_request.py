@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
@@ -29,10 +29,21 @@ class CovalSofiaAPISofiaDelegationTokenRequest(BaseModel):
     """
     CovalSofiaAPISofiaDelegationTokenRequest
     """ # noqa: E501
+    mode: Optional[StrictStr] = 'read_only'
     client_id: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=80)]] = Field(default='coval-mcp', description="Hosted client identifier used for audit and cache scoping.")
     session_id: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=128)]] = Field(default=None, description="Optional caller session identifier; the server derives one when omitted.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["client_id", "session_id"]
+    __properties: ClassVar[List[str]] = ["mode", "client_id", "session_id"]
+
+    @field_validator('mode')
+    def mode_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['read_only', 'generate_notebook']):
+            raise ValueError("must be one of enum values ('read_only', 'generate_notebook')")
+        return value
 
     @field_validator('client_id')
     def client_id_validate_regular_expression(cls, value):
@@ -123,6 +134,7 @@ class CovalSofiaAPISofiaDelegationTokenRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "mode": obj.get("mode") if obj.get("mode") is not None else 'read_only',
             "client_id": obj.get("client_id") if obj.get("client_id") is not None else 'coval-mcp',
             "session_id": obj.get("session_id")
         })

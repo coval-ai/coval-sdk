@@ -274,6 +274,7 @@ Class | Method | HTTP request | Description
 *RunTemplatesApi* | [**get_run_template**](docs/RunTemplatesApi.md#get_run_template) | **GET** /run-templates/{run_template_id} | Get run template
 *RunTemplatesApi* | [**list_run_templates**](docs/RunTemplatesApi.md#list_run_templates) | **GET** /run-templates | List run templates
 *RunTemplatesApi* | [**update_run_template**](docs/RunTemplatesApi.md#update_run_template) | **PATCH** /run-templates/{run_template_id} | Update run template
+*RunsApi* | [**cancel_run**](docs/RunsApi.md#cancel_run) | **POST** /runs/{run_id}/cancel | Cancel an active simulation run
 *RunsApi* | [**delete_run**](docs/RunsApi.md#delete_run) | **DELETE** /runs/{run_id} | Delete run
 *RunsApi* | [**get_run**](docs/RunsApi.md#get_run) | **GET** /runs/{run_id} | Get run
 *RunsApi* | [**launch_run**](docs/RunsApi.md#launch_run) | **POST** /runs | Launch run
@@ -355,6 +356,7 @@ Class | Method | HTTP request | Description
 
 ## Documentation For Models
 
+ - [CancelRun200Response](docs/CancelRun200Response.md)
  - [CopyMetricCatalogEntry201Response](docs/CopyMetricCatalogEntry201Response.md)
  - [CovalAPIKeysAPIApiKeyResource](docs/CovalAPIKeysAPIApiKeyResource.md)
  - [CovalAPIKeysAPIApiKeyResourceUnmasked](docs/CovalAPIKeysAPIApiKeyResourceUnmasked.md)

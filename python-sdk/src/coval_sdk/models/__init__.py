@@ -14,6 +14,7 @@
 """  # noqa: E501
 
 # import models into model package
+from coval_sdk.models.cancel_run200_response import CancelRun200Response
 from coval_sdk.models.copy_metric_catalog_entry201_response import CopyMetricCatalogEntry201Response
 from coval_sdk.models.coval_api_keys_api_api_key_resource import CovalAPIKeysAPIApiKeyResource
 from coval_sdk.models.coval_api_keys_api_api_key_resource_unmasked import CovalAPIKeysAPIApiKeyResourceUnmasked

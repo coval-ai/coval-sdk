@@ -20,6 +20,12 @@ import { mapValues } from '../runtime.js';
  */
 export interface CovalSofiaAPISofiaDelegationTokenRequest {
     /**
+     * 
+     * @type {CovalSofiaAPISofiaDelegationTokenRequestModeEnum}
+     * @memberof CovalSofiaAPISofiaDelegationTokenRequest
+     */
+    mode?: CovalSofiaAPISofiaDelegationTokenRequestModeEnum;
+    /**
      * Hosted client identifier used for audit and cache scoping.
      * @type {string}
      * @memberof CovalSofiaAPISofiaDelegationTokenRequest
@@ -32,6 +38,17 @@ export interface CovalSofiaAPISofiaDelegationTokenRequest {
      */
     session_id?: string | null;
 }
+
+
+/**
+ * @export
+ */
+export const CovalSofiaAPISofiaDelegationTokenRequestModeEnum = {
+    ReadOnly: 'read_only',
+    GenerateNotebook: 'generate_notebook'
+} as const;
+export type CovalSofiaAPISofiaDelegationTokenRequestModeEnum = typeof CovalSofiaAPISofiaDelegationTokenRequestModeEnum[keyof typeof CovalSofiaAPISofiaDelegationTokenRequestModeEnum];
+
 
 /**
  * Check if a given object implements the CovalSofiaAPISofiaDelegationTokenRequest interface.
@@ -50,6 +67,7 @@ export function CovalSofiaAPISofiaDelegationTokenRequestFromJSONTyped(json: any,
     }
     return {
         
+        'mode': json['mode'] == null ? undefined : json['mode'],
         'client_id': json['client_id'] == null ? undefined : json['client_id'],
         'session_id': json['session_id'] == null ? undefined : json['session_id'],
     };
@@ -66,6 +84,7 @@ export function CovalSofiaAPISofiaDelegationTokenRequestToJSONTyped(value?: Cova
 
     return {
         
+        'mode': value['mode'],
         'client_id': value['client_id'],
         'session_id': value['session_id'],
     };
