@@ -18,7 +18,7 @@ from typing_extensions import Annotated
 
 from datetime import datetime
 from pydantic import Field, StrictBool, StrictStr, field_validator
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 from typing_extensions import Annotated
 from coval_sdk.models.coval_reviews_api_complete_review_conversation_request import CovalReviewsAPICompleteReviewConversationRequest
 from coval_sdk.models.coval_reviews_api_complete_review_conversation_response import CovalReviewsAPICompleteReviewConversationResponse
@@ -2506,6 +2506,7 @@ class ReviewProjectsApi:
         assignee: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=320)]], Field(description="Email of one reviewer. Return only that reviewer's answers, on conversations where they have a live answer. Matched without regard to case. Omit to return every reviewer's answers.")] = None,
         option_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True)]], Field(description="ID of one option of the project's form, live or deleted. Return only conversations where a returned answer picked this choice, has this Yes/No/Unknown value, or is a number meeting this condition. Every returned answer on those conversations comes back, not only the matching ones. An unknown option returns NOT_FOUND.")] = None,
         flag_status: Annotated[Optional[StrictStr], Field(description="Return only conversations where a returned answer is FLAGGED, or RESOLVED. Every returned answer on those conversations comes back, not only the matching ones.")] = None,
+        simulation_output_ids: Annotated[Optional[Annotated[List[Annotated[str, Field(min_length=1, strict=True)]], Field(min_length=1, max_length=100)]], Field(description="Comma-separated IDs of 1 to 100 conversations. Return only these conversations. Repeats and order do not matter. IDs that are not in the project, or have no answer to return, are left out. An empty value returns INVALID_ARGUMENT. Omit to return every conversation.")] = None,
         include_totals: Annotated[Optional[StrictBool], Field(description="Also return `conversation_count`, `response_count`, `flagged_answer_count` and `resolved_answer_count` for the whole filtered set.")] = None,
         page_size: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Most conversations to return on this page.")] = None,
         page_token: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2048)]], Field(description="`next_page_token` from the previous page, sent with the same filters. Omit, or send it empty, to start at the newest conversation.")] = None,
@@ -2542,6 +2543,8 @@ class ReviewProjectsApi:
         :type option_id: str
         :param flag_status: Return only conversations where a returned answer is FLAGGED, or RESOLVED. Every returned answer on those conversations comes back, not only the matching ones.
         :type flag_status: str
+        :param simulation_output_ids: Comma-separated IDs of 1 to 100 conversations. Return only these conversations. Repeats and order do not matter. IDs that are not in the project, or have no answer to return, are left out. An empty value returns INVALID_ARGUMENT. Omit to return every conversation.
+        :type simulation_output_ids: List[str]
         :param include_totals: Also return `conversation_count`, `response_count`, `flagged_answer_count` and `resolved_answer_count` for the whole filtered set.
         :type include_totals: bool
         :param page_size: Most conversations to return on this page.
@@ -2579,6 +2582,7 @@ class ReviewProjectsApi:
             assignee=assignee,
             option_id=option_id,
             flag_status=flag_status,
+            simulation_output_ids=simulation_output_ids,
             include_totals=include_totals,
             page_size=page_size,
             page_token=page_token,
@@ -2620,6 +2624,7 @@ class ReviewProjectsApi:
         assignee: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=320)]], Field(description="Email of one reviewer. Return only that reviewer's answers, on conversations where they have a live answer. Matched without regard to case. Omit to return every reviewer's answers.")] = None,
         option_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True)]], Field(description="ID of one option of the project's form, live or deleted. Return only conversations where a returned answer picked this choice, has this Yes/No/Unknown value, or is a number meeting this condition. Every returned answer on those conversations comes back, not only the matching ones. An unknown option returns NOT_FOUND.")] = None,
         flag_status: Annotated[Optional[StrictStr], Field(description="Return only conversations where a returned answer is FLAGGED, or RESOLVED. Every returned answer on those conversations comes back, not only the matching ones.")] = None,
+        simulation_output_ids: Annotated[Optional[Annotated[List[Annotated[str, Field(min_length=1, strict=True)]], Field(min_length=1, max_length=100)]], Field(description="Comma-separated IDs of 1 to 100 conversations. Return only these conversations. Repeats and order do not matter. IDs that are not in the project, or have no answer to return, are left out. An empty value returns INVALID_ARGUMENT. Omit to return every conversation.")] = None,
         include_totals: Annotated[Optional[StrictBool], Field(description="Also return `conversation_count`, `response_count`, `flagged_answer_count` and `resolved_answer_count` for the whole filtered set.")] = None,
         page_size: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Most conversations to return on this page.")] = None,
         page_token: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2048)]], Field(description="`next_page_token` from the previous page, sent with the same filters. Omit, or send it empty, to start at the newest conversation.")] = None,
@@ -2656,6 +2661,8 @@ class ReviewProjectsApi:
         :type option_id: str
         :param flag_status: Return only conversations where a returned answer is FLAGGED, or RESOLVED. Every returned answer on those conversations comes back, not only the matching ones.
         :type flag_status: str
+        :param simulation_output_ids: Comma-separated IDs of 1 to 100 conversations. Return only these conversations. Repeats and order do not matter. IDs that are not in the project, or have no answer to return, are left out. An empty value returns INVALID_ARGUMENT. Omit to return every conversation.
+        :type simulation_output_ids: List[str]
         :param include_totals: Also return `conversation_count`, `response_count`, `flagged_answer_count` and `resolved_answer_count` for the whole filtered set.
         :type include_totals: bool
         :param page_size: Most conversations to return on this page.
@@ -2693,6 +2700,7 @@ class ReviewProjectsApi:
             assignee=assignee,
             option_id=option_id,
             flag_status=flag_status,
+            simulation_output_ids=simulation_output_ids,
             include_totals=include_totals,
             page_size=page_size,
             page_token=page_token,
@@ -2734,6 +2742,7 @@ class ReviewProjectsApi:
         assignee: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=320)]], Field(description="Email of one reviewer. Return only that reviewer's answers, on conversations where they have a live answer. Matched without regard to case. Omit to return every reviewer's answers.")] = None,
         option_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True)]], Field(description="ID of one option of the project's form, live or deleted. Return only conversations where a returned answer picked this choice, has this Yes/No/Unknown value, or is a number meeting this condition. Every returned answer on those conversations comes back, not only the matching ones. An unknown option returns NOT_FOUND.")] = None,
         flag_status: Annotated[Optional[StrictStr], Field(description="Return only conversations where a returned answer is FLAGGED, or RESOLVED. Every returned answer on those conversations comes back, not only the matching ones.")] = None,
+        simulation_output_ids: Annotated[Optional[Annotated[List[Annotated[str, Field(min_length=1, strict=True)]], Field(min_length=1, max_length=100)]], Field(description="Comma-separated IDs of 1 to 100 conversations. Return only these conversations. Repeats and order do not matter. IDs that are not in the project, or have no answer to return, are left out. An empty value returns INVALID_ARGUMENT. Omit to return every conversation.")] = None,
         include_totals: Annotated[Optional[StrictBool], Field(description="Also return `conversation_count`, `response_count`, `flagged_answer_count` and `resolved_answer_count` for the whole filtered set.")] = None,
         page_size: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Most conversations to return on this page.")] = None,
         page_token: Annotated[Optional[Annotated[str, Field(strict=True, max_length=2048)]], Field(description="`next_page_token` from the previous page, sent with the same filters. Omit, or send it empty, to start at the newest conversation.")] = None,
@@ -2770,6 +2779,8 @@ class ReviewProjectsApi:
         :type option_id: str
         :param flag_status: Return only conversations where a returned answer is FLAGGED, or RESOLVED. Every returned answer on those conversations comes back, not only the matching ones.
         :type flag_status: str
+        :param simulation_output_ids: Comma-separated IDs of 1 to 100 conversations. Return only these conversations. Repeats and order do not matter. IDs that are not in the project, or have no answer to return, are left out. An empty value returns INVALID_ARGUMENT. Omit to return every conversation.
+        :type simulation_output_ids: List[str]
         :param include_totals: Also return `conversation_count`, `response_count`, `flagged_answer_count` and `resolved_answer_count` for the whole filtered set.
         :type include_totals: bool
         :param page_size: Most conversations to return on this page.
@@ -2807,6 +2818,7 @@ class ReviewProjectsApi:
             assignee=assignee,
             option_id=option_id,
             flag_status=flag_status,
+            simulation_output_ids=simulation_output_ids,
             include_totals=include_totals,
             page_size=page_size,
             page_token=page_token,
@@ -2843,6 +2855,7 @@ class ReviewProjectsApi:
         assignee,
         option_id,
         flag_status,
+        simulation_output_ids,
         include_totals,
         page_size,
         page_token,
@@ -2855,6 +2868,7 @@ class ReviewProjectsApi:
         _host = None
 
         _collection_formats: Dict[str, str] = {
+            'simulation_output_ids': 'csv',
         }
 
         _path_params: Dict[str, str] = {}
@@ -2911,6 +2925,10 @@ class ReviewProjectsApi:
         if flag_status is not None:
             
             _query_params.append(('flag_status', flag_status))
+            
+        if simulation_output_ids is not None:
+            
+            _query_params.append(('simulation_output_ids', simulation_output_ids))
             
         if include_totals is not None:
             

@@ -150,6 +150,7 @@ export interface ListReviewFormAnswersRequest {
     assignee?: string;
     optionId?: string;
     flagStatus?: ListReviewFormAnswersFlagStatusEnum;
+    simulationOutputIds?: Array<string>;
     includeTotals?: boolean;
     pageSize?: number;
     pageToken?: string;
@@ -411,6 +412,7 @@ export interface ReviewProjectsApiInterface {
      * @param {string} [assignee] Email of one reviewer. Return only that reviewer\&#39;s answers, on conversations where they have a live answer. Matched without regard to case. Omit to return every reviewer\&#39;s answers.
      * @param {string} [optionId] ID of one option of the project\&#39;s form, live or deleted. Return only conversations where a returned answer picked this choice, has this Yes/No/Unknown value, or is a number meeting this condition. Every returned answer on those conversations comes back, not only the matching ones. An unknown option returns NOT_FOUND.
      * @param {'FLAGGED' | 'RESOLVED'} [flagStatus] Return only conversations where a returned answer is FLAGGED, or RESOLVED. Every returned answer on those conversations comes back, not only the matching ones.
+     * @param {Array<string>} [simulationOutputIds] Comma-separated IDs of 1 to 100 conversations. Return only these conversations. Repeats and order do not matter. IDs that are not in the project, or have no answer to return, are left out. An empty value returns INVALID_ARGUMENT. Omit to return every conversation.
      * @param {boolean} [includeTotals] Also return &#x60;conversation_count&#x60;, &#x60;response_count&#x60;, &#x60;flagged_answer_count&#x60; and &#x60;resolved_answer_count&#x60; for the whole filtered set.
      * @param {number} [pageSize] Most conversations to return on this page.
      * @param {string} [pageToken] &#x60;next_page_token&#x60; from the previous page, sent with the same filters. Omit, or send it empty, to start at the newest conversation.
@@ -430,6 +432,7 @@ export interface ReviewProjectsApiInterface {
      * @param {string} [assignee] Email of one reviewer. Return only that reviewer\&#39;s answers, on conversations where they have a live answer. Matched without regard to case. Omit to return every reviewer\&#39;s answers.
      * @param {string} [optionId] ID of one option of the project\&#39;s form, live or deleted. Return only conversations where a returned answer picked this choice, has this Yes/No/Unknown value, or is a number meeting this condition. Every returned answer on those conversations comes back, not only the matching ones. An unknown option returns NOT_FOUND.
      * @param {'FLAGGED' | 'RESOLVED'} [flagStatus] Return only conversations where a returned answer is FLAGGED, or RESOLVED. Every returned answer on those conversations comes back, not only the matching ones.
+     * @param {Array<string>} [simulationOutputIds] Comma-separated IDs of 1 to 100 conversations. Return only these conversations. Repeats and order do not matter. IDs that are not in the project, or have no answer to return, are left out. An empty value returns INVALID_ARGUMENT. Omit to return every conversation.
      * @param {boolean} [includeTotals] Also return &#x60;conversation_count&#x60;, &#x60;response_count&#x60;, &#x60;flagged_answer_count&#x60; and &#x60;resolved_answer_count&#x60; for the whole filtered set.
      * @param {number} [pageSize] Most conversations to return on this page.
      * @param {string} [pageToken] &#x60;next_page_token&#x60; from the previous page, sent with the same filters. Omit, or send it empty, to start at the newest conversation.
@@ -1077,6 +1080,10 @@ export class ReviewProjectsApi extends runtime.BaseAPI implements ReviewProjects
 
         if (requestParameters['flagStatus'] != null) {
             queryParameters['flag_status'] = requestParameters['flagStatus'];
+        }
+
+        if (requestParameters['simulationOutputIds'] != null) {
+            queryParameters['simulation_output_ids'] = requestParameters['simulationOutputIds']!.join(runtime.COLLECTION_FORMATS["csv"]);
         }
 
         if (requestParameters['includeTotals'] != null) {

@@ -264,6 +264,7 @@ __all__ = [
     "CovalDashboardsAPIWidgetResource",
     "CovalDashboardsAPIWidgetType",
     "CovalMetricCatalogAPIAgentJudgeRuntimeTool",
+    "CovalMetricCatalogAPIAgentJudgeTraceField",
     "CovalMetricCatalogAPICatalogEntry",
     "CovalMetricCatalogAPIComparisonOperator",
     "CovalMetricCatalogAPICopyCatalogRequest",
@@ -290,6 +291,7 @@ __all__ = [
     "CovalMetricsAPIAgentJudgeMetricOutputEvidenceReference",
     "CovalMetricsAPIAgentJudgeRuntimeTool",
     "CovalMetricsAPIAgentJudgeTool",
+    "CovalMetricsAPIAgentJudgeTraceField",
     "CovalMetricsAPIAgentJudgeTraceSpanEvidenceReference",
     "CovalMetricsAPIAudioFilterConfig",
     "CovalMetricsAPIAudioSegmentFilter",
@@ -1049,6 +1051,7 @@ from coval_sdk.models.coval_dashboards_api_widget_config import CovalDashboardsA
 from coval_sdk.models.coval_dashboards_api_widget_resource import CovalDashboardsAPIWidgetResource as CovalDashboardsAPIWidgetResource
 from coval_sdk.models.coval_dashboards_api_widget_type import CovalDashboardsAPIWidgetType as CovalDashboardsAPIWidgetType
 from coval_sdk.models.coval_metric_catalog_api_agent_judge_runtime_tool import CovalMetricCatalogAPIAgentJudgeRuntimeTool as CovalMetricCatalogAPIAgentJudgeRuntimeTool
+from coval_sdk.models.coval_metric_catalog_api_agent_judge_trace_field import CovalMetricCatalogAPIAgentJudgeTraceField as CovalMetricCatalogAPIAgentJudgeTraceField
 from coval_sdk.models.coval_metric_catalog_api_catalog_entry import CovalMetricCatalogAPICatalogEntry as CovalMetricCatalogAPICatalogEntry
 from coval_sdk.models.coval_metric_catalog_api_comparison_operator import CovalMetricCatalogAPIComparisonOperator as CovalMetricCatalogAPIComparisonOperator
 from coval_sdk.models.coval_metric_catalog_api_copy_catalog_request import CovalMetricCatalogAPICopyCatalogRequest as CovalMetricCatalogAPICopyCatalogRequest
@@ -1075,6 +1078,7 @@ from coval_sdk.models.coval_metrics_api_agent_judge_frame_evidence_reference imp
 from coval_sdk.models.coval_metrics_api_agent_judge_metric_output_evidence_reference import CovalMetricsAPIAgentJudgeMetricOutputEvidenceReference as CovalMetricsAPIAgentJudgeMetricOutputEvidenceReference
 from coval_sdk.models.coval_metrics_api_agent_judge_runtime_tool import CovalMetricsAPIAgentJudgeRuntimeTool as CovalMetricsAPIAgentJudgeRuntimeTool
 from coval_sdk.models.coval_metrics_api_agent_judge_tool import CovalMetricsAPIAgentJudgeTool as CovalMetricsAPIAgentJudgeTool
+from coval_sdk.models.coval_metrics_api_agent_judge_trace_field import CovalMetricsAPIAgentJudgeTraceField as CovalMetricsAPIAgentJudgeTraceField
 from coval_sdk.models.coval_metrics_api_agent_judge_trace_span_evidence_reference import CovalMetricsAPIAgentJudgeTraceSpanEvidenceReference as CovalMetricsAPIAgentJudgeTraceSpanEvidenceReference
 from coval_sdk.models.coval_metrics_api_audio_filter_config import CovalMetricsAPIAudioFilterConfig as CovalMetricsAPIAudioFilterConfig
 from coval_sdk.models.coval_metrics_api_audio_segment_filter import CovalMetricsAPIAudioSegmentFilter as CovalMetricsAPIAudioSegmentFilter

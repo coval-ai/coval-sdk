@@ -69,6 +69,13 @@ import {
     CovalMetricsAPIAudioFilterConfigToJSON,
     CovalMetricsAPIAudioFilterConfigToJSONTyped,
 } from './CovalMetricsAPIAudioFilterConfig.js';
+import type { CovalMetricsAPIAgentJudgeTraceField } from './CovalMetricsAPIAgentJudgeTraceField.js';
+import {
+    CovalMetricsAPIAgentJudgeTraceFieldFromJSON,
+    CovalMetricsAPIAgentJudgeTraceFieldFromJSONTyped,
+    CovalMetricsAPIAgentJudgeTraceFieldToJSON,
+    CovalMetricsAPIAgentJudgeTraceFieldToJSONTyped,
+} from './CovalMetricsAPIAgentJudgeTraceField.js';
 import type { CovalMetricsAPIAgentJudgeTool } from './CovalMetricsAPIAgentJudgeTool.js';
 import {
     CovalMetricsAPIAgentJudgeToolFromJSON,
@@ -119,6 +126,12 @@ export interface CovalMetricsAPICreateMetricRequest {
      * @memberof CovalMetricsAPICreateMetricRequest
      */
     enabled_tools?: Array<CovalMetricsAPIAgentJudgeTool> | null;
+    /**
+     * Extra span fields shared with the Agentic Judge. Requires get_trace_spans. Omit or send null for none.
+     * @type {Array<CovalMetricsAPIAgentJudgeTraceField>}
+     * @memberof CovalMetricsAPICreateMetricRequest
+     */
+    trace_fields?: Array<CovalMetricsAPIAgentJudgeTraceField> | null;
     /**
      * Agent Judge metric dependencies. Omit for none; dependencies must be selected explicitly in runs.
      * @type {Array<string>}
@@ -648,6 +661,7 @@ export function CovalMetricsAPICreateMetricRequestFromJSONTyped(json: any, ignor
         'judge_mode': json['judge_mode'] == null ? undefined : CovalMetricsAPIJudgeModeFromJSON(json['judge_mode']),
         'prompt': json['prompt'] == null ? undefined : json['prompt'],
         'enabled_tools': json['enabled_tools'] == null ? undefined : ((json['enabled_tools'] as Array<any>).map(CovalMetricsAPIAgentJudgeToolFromJSON)),
+        'trace_fields': json['trace_fields'] == null ? undefined : ((json['trace_fields'] as Array<any>).map(CovalMetricsAPIAgentJudgeTraceFieldFromJSON)),
         'dependency_metric_ids': json['dependency_metric_ids'] == null ? undefined : json['dependency_metric_ids'],
         'categories': json['categories'] == null ? undefined : json['categories'],
         'min_value': json['min_value'] == null ? undefined : json['min_value'],
@@ -724,6 +738,7 @@ export function CovalMetricsAPICreateMetricRequestToJSONTyped(value?: CovalMetri
         'judge_mode': CovalMetricsAPIJudgeModeToJSON(value['judge_mode']),
         'prompt': value['prompt'],
         'enabled_tools': value['enabled_tools'] == null ? undefined : ((value['enabled_tools'] as Array<any>).map(CovalMetricsAPIAgentJudgeToolToJSON)),
+        'trace_fields': value['trace_fields'] == null ? undefined : ((value['trace_fields'] as Array<any>).map(CovalMetricsAPIAgentJudgeTraceFieldToJSON)),
         'dependency_metric_ids': value['dependency_metric_ids'],
         'categories': value['categories'],
         'min_value': value['min_value'],

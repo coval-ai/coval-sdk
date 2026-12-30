@@ -22,6 +22,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, Stri
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from coval_sdk.models.coval_metrics_api_agent_judge_tool import CovalMetricsAPIAgentJudgeTool
+from coval_sdk.models.coval_metrics_api_agent_judge_trace_field import CovalMetricsAPIAgentJudgeTraceField
 from coval_sdk.models.coval_metrics_api_audio_filter_config import CovalMetricsAPIAudioFilterConfig
 from coval_sdk.models.coval_metrics_api_create_metric_request_expected_body import CovalMetricsAPICreateMetricRequestExpectedBody
 from coval_sdk.models.coval_metrics_api_ivr_flow import CovalMetricsAPIIvrFlow
@@ -44,6 +45,7 @@ class CovalMetricsAPICreateMetricRequest(BaseModel):
     judge_mode: Optional[CovalMetricsAPIJudgeMode] = Field(default='STANDARD', description="LLM Judge execution mode. Agentic mode is available for text LLM Judges only.")
     prompt: Optional[StrictStr] = Field(default=None, description="LLM evaluation prompt. Required for LLM-based metrics.")
     enabled_tools: Optional[List[CovalMetricsAPIAgentJudgeTool]] = Field(default=None, description="Agentic LLM Judge tools. Omit to use V1 defaults; pass an empty list to disable all tools.")
+    trace_fields: Optional[Annotated[List[CovalMetricsAPIAgentJudgeTraceField], Field(max_length=8)]] = Field(default=None, description="Extra span fields shared with the Agentic Judge. Requires get_trace_spans. Omit or send null for none.")
     dependency_metric_ids: Optional[Annotated[List[Annotated[str, Field(min_length=1, strict=True)]], Field(max_length=10)]] = Field(default=None, description="Agent Judge metric dependencies. Omit for none; dependencies must be selected explicitly in runs.")
     categories: Optional[Annotated[List[StrictStr], Field(min_length=2, max_length=50)]] = Field(default=None, description="Categories for classification. Required for categorical metrics.")
     min_value: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Minimum score. Required for numerical metrics.")
@@ -101,7 +103,7 @@ class CovalMetricsAPICreateMetricRequest(BaseModel):
     threshold_preset: Optional[StrictStr] = Field(default=None, description="METRIC_VOLUME threshold preset (recommended). 'strict' flags more level outliers, 'normal' is the default, 'lenient' flags fewer. Omit to use 'normal'.")
     value_source: Optional[StrictStr] = Field(default=None, description="Source of the aggregated value for METRIC_CUSTOM_TRACE: 'attribute' (default) reads the configured span attribute; 'duration' aggregates the span's own duration in seconds.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["metric_name", "description", "metric_type", "judge_mode", "prompt", "enabled_tools", "dependency_metric_ids", "categories", "min_value", "max_value", "metadata_field_type", "metadata_field_key", "regex_pattern", "role", "min_pause_duration_seconds", "tazo_window_seconds", "max_silence_duration_seconds", "min_silence_gap_seconds", "frequency_threshold", "direction", "success_sentiments", "percent_above", "success_end_reasons", "observation_name", "expected_body", "match_path", "min_volume_change_for_pitch_misalignment", "threshold", "operator", "ivr_flow", "sql_query", "aggregation_method", "unit", "criteria_source", "criteria_path", "criteria", "reporting_method", "base_prompt_template", "include_traces", "audio_filter", "runtime_config", "target_condition", "tags", "case_insensitive", "detection_preset", "harmonics_to_noise_ratio_threshold_offset_db", "jitter_threshold_multiplier", "loud_threshold_db", "low_pitch_threshold_multiplier", "mad_z_score_threshold", "match_mode", "metric_attribute", "metric_metadata", "min_fry_segment_seconds", "pause_detection_preset", "pitch_change_threshold_hz", "position", "significant_changes_threshold_hz", "soft_threshold_db", "span_name", "threshold_preset", "value_source"]
+    __properties: ClassVar[List[str]] = ["metric_name", "description", "metric_type", "judge_mode", "prompt", "enabled_tools", "trace_fields", "dependency_metric_ids", "categories", "min_value", "max_value", "metadata_field_type", "metadata_field_key", "regex_pattern", "role", "min_pause_duration_seconds", "tazo_window_seconds", "max_silence_duration_seconds", "min_silence_gap_seconds", "frequency_threshold", "direction", "success_sentiments", "percent_above", "success_end_reasons", "observation_name", "expected_body", "match_path", "min_volume_change_for_pitch_misalignment", "threshold", "operator", "ivr_flow", "sql_query", "aggregation_method", "unit", "criteria_source", "criteria_path", "criteria", "reporting_method", "base_prompt_template", "include_traces", "audio_filter", "runtime_config", "target_condition", "tags", "case_insensitive", "detection_preset", "harmonics_to_noise_ratio_threshold_offset_db", "jitter_threshold_multiplier", "loud_threshold_db", "low_pitch_threshold_multiplier", "mad_z_score_threshold", "match_mode", "metric_attribute", "metric_metadata", "min_fry_segment_seconds", "pause_detection_preset", "pitch_change_threshold_hz", "position", "significant_changes_threshold_hz", "soft_threshold_db", "span_name", "threshold_preset", "value_source"]
 
     @field_validator('role')
     def role_validate_enum(cls, value):
@@ -266,6 +268,13 @@ class CovalMetricsAPICreateMetricRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in trace_fields (list)
+        _items = []
+        if self.trace_fields:
+            for _item_trace_fields in self.trace_fields:
+                if _item_trace_fields:
+                    _items.append(_item_trace_fields.to_dict())
+            _dict['trace_fields'] = _items
         # override the default output from pydantic by calling `to_dict()` of expected_body
         if self.expected_body:
             _dict['expected_body'] = self.expected_body.to_dict()
@@ -290,6 +299,11 @@ class CovalMetricsAPICreateMetricRequest(BaseModel):
         # and model_fields_set contains the field
         if self.enabled_tools is None and "enabled_tools" in self.model_fields_set:
             _dict['enabled_tools'] = None
+
+        # set to None if trace_fields (nullable) is None
+        # and model_fields_set contains the field
+        if self.trace_fields is None and "trace_fields" in self.model_fields_set:
+            _dict['trace_fields'] = None
 
         # set to None if dependency_metric_ids (nullable) is None
         # and model_fields_set contains the field
@@ -439,6 +453,7 @@ class CovalMetricsAPICreateMetricRequest(BaseModel):
             "judge_mode": obj.get("judge_mode") if obj.get("judge_mode") is not None else 'STANDARD',
             "prompt": obj.get("prompt"),
             "enabled_tools": obj.get("enabled_tools"),
+            "trace_fields": [CovalMetricsAPIAgentJudgeTraceField.from_dict(_item) for _item in obj["trace_fields"]] if obj.get("trace_fields") is not None else None,
             "dependency_metric_ids": obj.get("dependency_metric_ids"),
             "categories": obj.get("categories"),
             "min_value": obj.get("min_value"),

@@ -20,6 +20,34 @@ import {
     CovalMetricsAPIMetricRuntimeConfigToJSON,
     CovalMetricsAPIMetricRuntimeConfigToJSONTyped,
 } from './CovalMetricsAPIMetricRuntimeConfig.js';
+import type { CovalMetricsAPIAgentJudgeRuntimeTool } from './CovalMetricsAPIAgentJudgeRuntimeTool.js';
+import {
+    CovalMetricsAPIAgentJudgeRuntimeToolFromJSON,
+    CovalMetricsAPIAgentJudgeRuntimeToolFromJSONTyped,
+    CovalMetricsAPIAgentJudgeRuntimeToolToJSON,
+    CovalMetricsAPIAgentJudgeRuntimeToolToJSONTyped,
+} from './CovalMetricsAPIAgentJudgeRuntimeTool.js';
+import type { CovalMetricsAPIIvrFlow } from './CovalMetricsAPIIvrFlow.js';
+import {
+    CovalMetricsAPIIvrFlowFromJSON,
+    CovalMetricsAPIIvrFlowFromJSONTyped,
+    CovalMetricsAPIIvrFlowToJSON,
+    CovalMetricsAPIIvrFlowToJSONTyped,
+} from './CovalMetricsAPIIvrFlow.js';
+import type { CovalMetricsAPIMetricThresholdResource } from './CovalMetricsAPIMetricThresholdResource.js';
+import {
+    CovalMetricsAPIMetricThresholdResourceFromJSON,
+    CovalMetricsAPIMetricThresholdResourceFromJSONTyped,
+    CovalMetricsAPIMetricThresholdResourceToJSON,
+    CovalMetricsAPIMetricThresholdResourceToJSONTyped,
+} from './CovalMetricsAPIMetricThresholdResource.js';
+import type { CovalMetricsAPIAgentJudgeTraceField } from './CovalMetricsAPIAgentJudgeTraceField.js';
+import {
+    CovalMetricsAPIAgentJudgeTraceFieldFromJSON,
+    CovalMetricsAPIAgentJudgeTraceFieldFromJSONTyped,
+    CovalMetricsAPIAgentJudgeTraceFieldToJSON,
+    CovalMetricsAPIAgentJudgeTraceFieldToJSONTyped,
+} from './CovalMetricsAPIAgentJudgeTraceField.js';
 import type { CovalMetricsAPIJudgeMode } from './CovalMetricsAPIJudgeMode.js';
 import {
     CovalMetricsAPIJudgeModeFromJSON,
@@ -69,27 +97,6 @@ import {
     CovalMetricsAPIMetricTypeToJSON,
     CovalMetricsAPIMetricTypeToJSONTyped,
 } from './CovalMetricsAPIMetricType.js';
-import type { CovalMetricsAPIAgentJudgeRuntimeTool } from './CovalMetricsAPIAgentJudgeRuntimeTool.js';
-import {
-    CovalMetricsAPIAgentJudgeRuntimeToolFromJSON,
-    CovalMetricsAPIAgentJudgeRuntimeToolFromJSONTyped,
-    CovalMetricsAPIAgentJudgeRuntimeToolToJSON,
-    CovalMetricsAPIAgentJudgeRuntimeToolToJSONTyped,
-} from './CovalMetricsAPIAgentJudgeRuntimeTool.js';
-import type { CovalMetricsAPIIvrFlow } from './CovalMetricsAPIIvrFlow.js';
-import {
-    CovalMetricsAPIIvrFlowFromJSON,
-    CovalMetricsAPIIvrFlowFromJSONTyped,
-    CovalMetricsAPIIvrFlowToJSON,
-    CovalMetricsAPIIvrFlowToJSONTyped,
-} from './CovalMetricsAPIIvrFlow.js';
-import type { CovalMetricsAPIMetricThresholdResource } from './CovalMetricsAPIMetricThresholdResource.js';
-import {
-    CovalMetricsAPIMetricThresholdResourceFromJSON,
-    CovalMetricsAPIMetricThresholdResourceFromJSONTyped,
-    CovalMetricsAPIMetricThresholdResourceToJSON,
-    CovalMetricsAPIMetricThresholdResourceToJSONTyped,
-} from './CovalMetricsAPIMetricThresholdResource.js';
 import type { CovalMetricsAPIPythonMetricConfiguration } from './CovalMetricsAPIPythonMetricConfiguration.js';
 import {
     CovalMetricsAPIPythonMetricConfigurationFromJSON,
@@ -188,6 +195,12 @@ export interface CovalMetricsAPIMetricResource {
      * @memberof CovalMetricsAPIMetricResource
      */
     enabled_tools?: Array<CovalMetricsAPIAgentJudgeRuntimeTool> | null;
+    /**
+     * Extra span fields shared with the Agentic Judge. Null means no fields have been configured.
+     * @type {Array<CovalMetricsAPIAgentJudgeTraceField>}
+     * @memberof CovalMetricsAPIMetricResource
+     */
+    trace_fields?: Array<CovalMetricsAPIAgentJudgeTraceField> | null;
     /**
      * Configured Agent Judge metric dependencies. Null preserves legacy absence; an empty list means none.
      * @type {Array<string>}
@@ -693,6 +706,7 @@ export function CovalMetricsAPIMetricResourceFromJSONTyped(json: any, ignoreDisc
         'evaluation': json['evaluation'] == null ? undefined : CovalMetricsAPIMetricEvaluationResourceFromJSON(json['evaluation']),
         'prompt': json['prompt'] == null ? undefined : json['prompt'],
         'enabled_tools': json['enabled_tools'] == null ? undefined : ((json['enabled_tools'] as Array<any>).map(CovalMetricsAPIAgentJudgeRuntimeToolFromJSON)),
+        'trace_fields': json['trace_fields'] == null ? undefined : ((json['trace_fields'] as Array<any>).map(CovalMetricsAPIAgentJudgeTraceFieldFromJSON)),
         'dependency_metric_ids': json['dependency_metric_ids'] == null ? undefined : json['dependency_metric_ids'],
         'categories': json['categories'] == null ? undefined : json['categories'],
         'min_value': json['min_value'] == null ? undefined : json['min_value'],
@@ -776,6 +790,7 @@ export function CovalMetricsAPIMetricResourceToJSONTyped(value?: Omit<CovalMetri
         'evaluation': CovalMetricsAPIMetricEvaluationResourceToJSON(value['evaluation']),
         'prompt': value['prompt'],
         'enabled_tools': value['enabled_tools'] == null ? undefined : ((value['enabled_tools'] as Array<any>).map(CovalMetricsAPIAgentJudgeRuntimeToolToJSON)),
+        'trace_fields': value['trace_fields'] == null ? undefined : ((value['trace_fields'] as Array<any>).map(CovalMetricsAPIAgentJudgeTraceFieldToJSON)),
         'dependency_metric_ids': value['dependency_metric_ids'],
         'categories': value['categories'],
         'min_value': value['min_value'],
