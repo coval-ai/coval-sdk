@@ -38,7 +38,7 @@ class TestSetsAPITestSetRecordResource(BaseModel):
     id: StrictStr
     input: StrictStr = Field(description="Test case input string.")
     input_type: Optional[StrictStr] = None
-    additional_participants: Optional[Annotated[List[TestSetsAPIAdditionalParticipant], Field(max_length=2)]] = Field(default=None, description="Ordered, distinct extra personas for one voice SCENARIO. Keep the primary persona on the run. Omit or send [] for no extras. Null and script turns are invalid with participants. Execution with additional participants is not yet supported.")
+    additional_participants: Optional[Annotated[List[TestSetsAPIAdditionalParticipant], Field(max_length=2)]] = Field(default=None, description="Ordered, distinct extra personas for one voice SCENARIO. Keep the primary persona on the run. Omit or send [] for no extras. Null and script turns are invalid with participants. If your organization has access to this feature, you can run unscripted Agent SDK voice scenarios with up to two additional participants.")
     agent_response_wait_timeout_seconds: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="Seconds to wait for an agent response. Zero waits indefinitely within the simulation duration limit. Null uses the global default of 20 seconds.")
     expected_behaviors: Optional[List[StrictStr]] = None
     expected_output: Optional[Any] = Field(default=None, description="Expected output specification, if set.")

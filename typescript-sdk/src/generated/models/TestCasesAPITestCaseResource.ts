@@ -107,7 +107,7 @@ export interface TestCasesAPITestCaseResource {
      */
     input_type?: TestCasesAPITestCaseResourceInputTypeEnum | null;
     /**
-     * Ordered, distinct extra personas for one voice SCENARIO. Keep the primary persona on the run. Omit on create for no extras. Omit on PATCH to preserve the list, supply a replacement or send [] to clear. Null and script turns are invalid with participants. Execution with additional participants is not yet supported.
+     * Ordered, distinct extra personas for one voice SCENARIO. Keep the primary persona on the run. Omit on create for no extras. Omit on PATCH to preserve the list, supply a replacement or send [] to clear. Null and script turns are invalid with participants. If your organization has access to this feature, you can run unscripted Agent SDK voice scenarios with up to two additional participants.
      * @type {Array<TestCasesAPIAdditionalParticipant>}
      * @memberof TestCasesAPITestCaseResource
      */

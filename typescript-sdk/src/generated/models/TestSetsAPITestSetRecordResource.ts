@@ -70,7 +70,7 @@ export interface TestSetsAPITestSetRecordResource {
      */
     input_type?: string | null;
     /**
-     * Ordered, distinct extra personas for one voice SCENARIO. Keep the primary persona on the run. Omit or send [] for no extras. Null and script turns are invalid with participants. Execution with additional participants is not yet supported.
+     * Ordered, distinct extra personas for one voice SCENARIO. Keep the primary persona on the run. Omit or send [] for no extras. Null and script turns are invalid with participants. If your organization has access to this feature, you can run unscripted Agent SDK voice scenarios with up to two additional participants.
      * @type {Array<TestSetsAPIAdditionalParticipant>}
      * @memberof TestSetsAPITestSetRecordResource
      */
